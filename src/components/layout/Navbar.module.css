@@ -54,9 +54,7 @@
   pointer-events: none;
   object-fit: contain;
   width: auto;
-  max-width: 100%;
-  height: auto;
-  max-height: 150px;
+  height: 56px;
 }
 
 /* ===== Navigation Menu ===== */
@@ -299,15 +297,23 @@
 
   .innerContainer {
     flex-direction: column;
+    flex-wrap: nowrap;
     align-items: stretch;
+    width: 100%;
     gap: 0;
   }
 
   .navLink {
+    height: auto;
+    width: 100%;
     padding: 1rem 0;
     border-bottom: 1px solid var(--color-grey-mid);
     border-top: none;
     justify-content: space-between;
+  }
+
+  .dropdown {
+    height: auto;
   }
 
   .navLink:hover {
@@ -349,7 +355,7 @@
   }
 
   .badge {
-    max-height: 80px;
+    height: 44px;
   }
 }
 
@@ -360,6 +366,6 @@
   }
 
   .badge {
-    max-height: 60px;
+    height: 36px;
   }
 }

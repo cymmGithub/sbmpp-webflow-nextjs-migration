@@ -1,62 +1,120 @@
-.section {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+/*
+ * Historia — dark centennial timeline.
+ * Palette extracted from the original Webflow page:
+ *   ground       #161616
+ *   spine track  #413F3E
+ *   progress     #7B6E4C (aged brass)
+ *   text         #FFFFFF on dark
+ */
+
+.page {
+  --hist-bg: #161616;
+  --hist-track: #413f3e;
+  --hist-brass: #7b6e4c;
+  --hist-text: #ffffff;
+  --hist-text-soft: rgba(255, 255, 255, 0.78);
+  background-color: var(--hist-bg);
+  color: var(--hist-text);
   width: 100%;
-  padding-top: 12.5rem;
-  padding-bottom: 5rem;
 }
 
-.header {
+/* ===== Hero ===== */
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
   text-align: center;
-  margin-bottom: 3rem;
+  min-height: 32rem;
+  padding: 10rem 2rem 6rem;
+  background-color: var(--hist-bg);
+  background-image: url("/images/historia/historia-background.svg");
+  background-position: 50% 100%;
+  background-repeat: no-repeat;
+  background-size: cover;
 }
 
 .heading {
-  font-size: 3.5rem;
-  line-height: 1.07em;
-  margin-bottom: 1rem;
+  font-family: var(--font-display);
+  font-size: 5.2rem;
+  font-weight: 600;
+  line-height: 1.05em;
+  text-transform: uppercase;
+  color: var(--hist-text);
+  margin-bottom: 1.5rem;
 }
 
 .subtitle {
-  font-size: 1.125rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
   line-height: 1.5em;
-  color: var(--color-text-medium);
-  max-width: 40rem;
-  margin: 0 auto;
+  color: var(--hist-text);
+  max-width: 44rem;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
 }
 
-/* ===== Timeline ===== */
+/* ===== Timeline section ===== */
+.timelineSection {
+  position: relative;
+  padding: 0 2rem 5rem;
+  background-color: var(--hist-bg);
+}
+
+.legend {
+  position: sticky;
+  top: var(--nav-height);
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  gap: 3.5rem;
+  padding: 0.5rem 0;
+  background-image: linear-gradient(
+    to bottom,
+    var(--hist-bg) 60%,
+    transparent
+  );
+  font-size: 0.85rem;
+  color: var(--hist-text-soft);
+}
+
+.legendLeft,
+.legendRight {
+  letter-spacing: 0.02em;
+}
+
 .timeline {
   position: relative;
-  width: 100%;
-  padding: 2rem 0;
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 3rem 0;
 }
 
 .progressBarTrack {
   position: absolute;
-  left: 1.5rem;
+  left: 50%;
   top: 0;
   bottom: 0;
   width: 2px;
-  background-color: var(--color-grey-mid);
+  transform: translateX(-50%);
+  background-color: var(--hist-track);
 }
 
 .progressBarFill {
   position: absolute;
-  left: 1.5rem;
+  left: 50%;
   top: 0;
   width: 2px;
-  background-color: var(--color-text-primary);
+  transform: translateX(-50%);
+  background-color: var(--hist-brass);
   transition: height 0.1s linear;
 }
 
 .timelineEntry {
   display: grid;
-  grid-template-columns: 5rem 2rem 1fr;
-  gap: 0;
+  grid-template-columns: 1fr 5rem 1fr;
   align-items: start;
-  margin-bottom: 3rem;
+  margin-bottom: 6rem;
   position: relative;
   opacity: 0;
   transform: translateY(30px);
@@ -68,44 +126,75 @@
   transform: translateY(0);
 }
 
-.yearLabel {
-  font-family: var(--font-serif);
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--color-text-primary);
+/* ----- left column: year + editorial quote ----- */
+.entryLeft {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2.5rem;
   text-align: right;
-  padding-right: 0.75rem;
-  padding-top: 0.25rem;
-  line-height: 1.4;
+  padding-top: 0.2rem;
+}
+
+.yearLabel {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 600;
+  line-height: 1.1em;
+  color: var(--hist-text);
+}
+
+.sideNote {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.45em;
+  color: var(--hist-text);
+  max-width: 24rem;
+  text-align: center;
+  align-self: flex-start;
+  margin-right: auto;
+}
+
+/* ----- center column: spine dot ----- */
+.entryCenter {
+  display: flex;
+  justify-content: center;
+  padding-top: 1.1rem;
 }
 
 .dot {
-  position: relative;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  padding-top: 0.45rem;
-}
-
-.dot::before {
-  content: "";
-  width: 12px;
-  height: 12px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
-  background-color: var(--color-text-primary);
-  border: 2px solid var(--color-tan-light);
-  box-shadow: 0 0 0 2px var(--color-text-primary);
-  flex-shrink: 0;
+  background-color: var(--hist-text);
+  border: 3px solid var(--hist-bg);
+  box-shadow: 0 0 0 2px var(--hist-brass);
 }
 
-.entryContent {
-  padding-left: 1rem;
+/* ----- right column: caption + framed photo + description ----- */
+.entryRight {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.25rem;
+}
+
+.entryTitle {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 1.2em;
+  color: var(--hist-text);
 }
 
 .entryImage {
   width: 100%;
-  max-width: 28rem;
-  border-radius: 4px;
+  max-width: 35rem;
+  height: auto;
+  border: 1px solid rgba(255, 255, 255, 0.85);
   cursor: pointer;
   transition: opacity 0.3s;
   object-fit: cover;
@@ -115,36 +204,17 @@
   opacity: 0.85;
 }
 
-.entryTitle {
-  font-size: 1.3rem;
-  font-weight: 500;
-  margin-top: 0.75rem;
-  margin-bottom: 0.5rem;
-  line-height: 1.2em;
-}
-
 .entryDescription {
-  font-size: 0.95rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
   line-height: 1.6em;
-  color: var(--color-text-medium);
-  max-width: 36rem;
+  color: var(--hist-text-soft);
+  max-width: 34rem;
 }
 
-.sideNote {
-  font-size: 0.85rem;
-  font-style: italic;
-  color: var(--color-text-medium);
-  line-height: 1.5em;
-  margin-top: 1.5rem;
-  padding: 1rem;
-  border-left: 3px solid var(--color-green-dark);
-  background-color: var(--color-green-bg);
-  max-width: 36rem;
-}
-
-/* ===== Map Section ===== */
+/* ===== Map section ===== */
 .mapSection {
-  margin-top: 4rem;
+  margin-top: 6rem;
   text-align: center;
   width: 100%;
 }
@@ -152,8 +222,9 @@
 .mapImage {
   width: 100%;
   max-width: 56rem;
+  height: auto;
   margin: 0 auto 1.5rem;
-  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
   cursor: pointer;
   transition: opacity 0.3s;
 }
@@ -163,89 +234,132 @@
 }
 
 .mapDescription {
-  font-size: 1rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
   line-height: 1.6em;
-  color: var(--color-text-medium);
+  color: var(--hist-text-soft);
   max-width: 40rem;
   margin: 0 auto;
 }
 
+/* ===== Bottom illustration band ===== */
+.bottomBand {
+  height: 28rem;
+  background-color: var(--hist-bg);
+  background-image: url("/images/historia/historia-background-bottom.svg");
+  background-position: 50% 0%;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
 /* ===== Responsive ===== */
 @media screen and (max-width: 991px) {
-  .section {
-    padding-top: 10rem;
-  }
-
   .heading {
-    font-size: 2.8rem;
+    font-size: 3.6rem;
   }
 
-  .progressBarTrack,
-  .progressBarFill {
-    left: 1rem;
+  .hero {
+    min-height: 26rem;
+    padding-top: 8rem;
   }
 
   .timelineEntry {
-    grid-template-columns: 4rem 1.5rem 1fr;
+    grid-template-columns: 1fr 3.5rem 1fr;
+    margin-bottom: 4.5rem;
   }
 
   .yearLabel {
-    font-size: 0.95rem;
+    font-size: 2.2rem;
+  }
+
+  .sideNote {
+    font-size: 1.2rem;
+  }
+
+  .entryTitle {
+    font-size: 1.4rem;
   }
 }
 
 @media screen and (max-width: 767px) {
-  .section {
-    padding-top: 8rem;
+  .hero {
+    min-height: 20rem;
+    padding: 7rem 1.25rem 4rem;
   }
 
   .heading {
-    font-size: 2.5rem;
+    font-size: 2.6rem;
   }
 
-  .timeline {
-    padding-left: 0;
+  .subtitle {
+    font-size: 1.05rem;
   }
 
+  .timelineSection {
+    padding: 0 1.25rem 3rem;
+  }
+
+  /* single column: spine on the left, content to its right */
   .progressBarTrack,
   .progressBarFill {
-    left: 0.5rem;
+    left: 0.75rem;
+    transform: none;
+  }
+
+  .legend {
+    justify-content: flex-start;
+    gap: 1.5rem;
+    padding-left: 2.5rem;
   }
 
   .timelineEntry {
-    grid-template-columns: 3rem 1.5rem 1fr;
-    margin-bottom: 2rem;
+    grid-template-columns: 2.5rem 1fr;
+    margin-bottom: 3.5rem;
+  }
+
+  .entryCenter {
+    grid-column: 1;
+    grid-row: 1;
+    justify-content: flex-start;
+    padding-top: 0.9rem;
+    padding-left: 0.32rem;
+  }
+
+  .entryLeft {
+    grid-column: 2;
+    grid-row: 1;
+    align-items: flex-start;
+    text-align: left;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .sideNote {
+    text-align: left;
+    margin-right: 0;
+    font-size: 1.05rem;
   }
 
   .yearLabel {
-    font-size: 0.8rem;
-    padding-right: 0.4rem;
+    font-size: 1.8rem;
+  }
+
+  .entryRight {
+    grid-column: 2;
+    grid-row: 2;
+    align-items: flex-start;
+    text-align: left;
   }
 
   .entryTitle {
-    font-size: 1.1rem;
+    font-size: 1.25rem;
   }
 
   .entryDescription {
-    font-size: 0.875rem;
+    font-size: 0.95rem;
   }
 
-  .entryImage {
-    max-width: 100%;
-  }
-}
-
-@media screen and (max-width: 479px) {
-  .timelineEntry {
-    grid-template-columns: 2.5rem 1.25rem 1fr;
-  }
-
-  .yearLabel {
-    font-size: 0.75rem;
-  }
-
-  .progressBarTrack,
-  .progressBarFill {
-    left: 0.25rem;
+  .bottomBand {
+    height: 14rem;
   }
 }

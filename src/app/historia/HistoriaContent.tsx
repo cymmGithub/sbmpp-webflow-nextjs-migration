@@ -87,14 +87,19 @@ export function HistoriaContent() {
   const renderedYears = new Set<string>();
 
   return (
-    <section className={styles.section}>
-      <div className="container">
-        <div className={styles.header}>
-          <h1 className={styles.heading}>Historia Spółdzielni</h1>
-          <p className={styles.subtitle}>
-            Poznaj stuletnią historię spółdzielni mieszkaniowej SBMPP w Lublinie,
-            od 1927 roku do chwili obecnej.
-          </p>
+    <div className={styles.page}>
+      <section className={styles.hero}>
+        <h1 className={styles.heading}>Historia</h1>
+        <p className={styles.subtitle}>
+          Przesuń w dół, aby prześledzić stuletnią oś czasu naszych budynków
+          &ndash; od historycznych kamienic po współczesne projekty.
+        </p>
+      </section>
+
+      <section className={styles.timelineSection}>
+        <div className={styles.legend}>
+          <span className={styles.legendLeft}>Rok budowy</span>
+          <span className={styles.legendRight}>Dziś</span>
         </div>
 
         <div className={styles.timeline} ref={timelineRef}>
@@ -117,27 +122,34 @@ export function HistoriaContent() {
                   entryRefs.current[i] = el;
                 }}
               >
-                <div className={styles.yearLabel}>
-                  {showYear ? entry.year : ""}
+                <div className={styles.entryLeft}>
+                  {showYear && (
+                    <div className={styles.yearLabel}>{entry.year}</div>
+                  )}
+                  {sideNote && (
+                    <p className={styles.sideNote}>{sideNote}</p>
+                  )}
                 </div>
-                <div className={styles.dot} />
-                <div className={styles.entryContent}>
+
+                <div className={styles.entryCenter}>
+                  <div className={styles.dot} />
+                </div>
+
+                <div className={styles.entryRight}>
+                  <h3 className={styles.entryTitle}>{entry.title}</h3>
                   <Image
                     src={entry.image}
                     alt={entry.title}
                     width={448}
                     height={300}
+                    priority={i === 0}
                     className={styles.entryImage}
                     onClick={() => openLightbox(i)}
                   />
-                  <h3 className={styles.entryTitle}>{entry.title}</h3>
                   {entry.description && (
                     <p className={styles.entryDescription}>
                       {entry.description}
                     </p>
-                  )}
-                  {sideNote && (
-                    <div className={styles.sideNote}>{sideNote}</div>
                   )}
                 </div>
               </div>
@@ -156,7 +168,9 @@ export function HistoriaContent() {
           />
           <p className={styles.mapDescription}>{mapDescription}</p>
         </div>
-      </div>
+      </section>
+
+      <section className={styles.bottomBand} aria-hidden="true" />
 
       {lightbox.open && (
         <Lightbox
@@ -165,6 +179,6 @@ export function HistoriaContent() {
           onClose={() => setLightbox({ open: false, index: 0 })}
         />
       )}
-    </section>
+    </div>
   );
 }

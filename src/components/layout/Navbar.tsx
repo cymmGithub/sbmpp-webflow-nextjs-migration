@@ -26,6 +26,7 @@ export function Navbar() {
             width={80}
             height={64}
             priority
+            style={{ width: "auto", height: "auto" }}
             className={styles.logoImage}
           />
         </Link>

@@ -57,13 +57,14 @@ export function DokumentyContent() {
             </p>
           </div>
         ) : (
-          filtered.map((doc) => (
+          filtered.map((doc, index) => (
             <div key={doc.id} className={styles.documentCard}>
               <Image
                 src={doc.previewImage}
                 alt={`Podgląd: ${doc.title}`}
                 width={280}
                 height={380}
+                priority={index < 3}
                 className={styles.documentPreview}
               />
               <h2 className={styles.documentTitle}>{doc.title}</h2>

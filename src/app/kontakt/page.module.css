@@ -57,8 +57,9 @@
   align-self: flex-start;
   margin-right: 1rem;
   color: var(--color-text-primary);
-  width: 1.5rem;
-  height: 1.5rem;
+  min-width: 1.5rem;
+  min-height: 1.5rem;
+  white-space: nowrap;
 }
 
 .contactLink {
