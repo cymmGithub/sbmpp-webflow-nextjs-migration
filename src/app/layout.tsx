@@ -27,8 +27,15 @@ const playfairDisplay = Playfair_Display({
   display: "swap",
 });
 
+// Index only the real production domain; staging (*.vercel.app) and local builds
+// stay noindex. Flips on automatically once sbmpp.lublin.pl is the production domain.
+const isIndexable =
+  process.env.VERCEL_ENV === "production" &&
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "").endsWith("sbmpp.lublin.pl");
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://sbmpp.lublin.pl"),
+  ...(isIndexable ? {} : { robots: { index: false, follow: false } }),
   title: {
     default: "SBMPP | Strona główna",
     template: "SBMPP | %s",

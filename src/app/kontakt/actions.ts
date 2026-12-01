@@ -20,8 +20,9 @@ export async function submitContactForm(formData: FormData) {
     return { success: false, error: "Podaj poprawny adres email." };
   }
 
-  // Log to console (Turnstile and email integration skipped for now)
-  console.log("Contact form submission:", data);
-
-  return { success: true };
+  // No email delivery is wired yet: never report a message as sent.
+  return {
+    success: false,
+    error: "Formularz kontaktowy nie jest jeszcze aktywny. Prosimy o kontakt mailowy lub telefoniczny.",
+  };
 }

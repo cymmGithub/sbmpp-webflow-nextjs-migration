@@ -2,8 +2,12 @@
 
 import { useState } from "react";
 import { submitContactForm } from "@/app/kontakt/actions";
+import { contactNumbers } from "@/lib/data/contact";
 import { Toast } from "./Toast";
 import styles from "./ContactForm.module.css";
+
+const email = contactNumbers.find((c) => c.value.startsWith("sekretariat@"))!;
+const phone = contactNumbers.find((c) => c.icon === "phone")!;
 
 export function ContactForm() {
   const [toast, setToast] = useState<{
@@ -44,7 +48,14 @@ export function ContactForm() {
 
   return (
     <>
-      <form id="contact-form" action={handleSubmit} className={styles.grid}>
+      <p className={styles.notice} role="status">
+        Formularz kontaktowy nie jest jeszcze aktywny. Prosimy o kontakt
+        mailowy: <a href={email.href}>{email.value}</a> lub telefoniczny:{" "}
+        {/* data shows "+81…" like the live site; 81 is Lublin's area code */}
+        <a href={phone.href}>{phone.value.replace(/^\+/, "")}</a>.
+      </p>
+      <form id="contact-form" action={handleSubmit}>
+        <fieldset disabled className={styles.grid}>
         <div className={styles.field}>
           <label htmlFor="imie" className={styles.label}>
             Imię*
@@ -122,6 +133,7 @@ export function ContactForm() {
             {pending ? "Wysyłam..." : "Wyślij Wiadomość"}
           </button>
         </div>
+        </fieldset>
       </form>
       {toast && (
         <Toast

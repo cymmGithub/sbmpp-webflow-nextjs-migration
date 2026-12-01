@@ -1,9 +1,32 @@
+.notice {
+  margin-top: 10px;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--color-action);
+  background-color: rgba(0, 0, 0, 0.04);
+  font-size: 1rem;
+  line-height: 1.5em;
+  text-align: left;
+}
+
+.notice a {
+  font-weight: 600;
+  text-decoration: underline;
+}
+
 .grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0;
   width: 100%;
   margin-top: 10px;
+  /* reset fieldset defaults */
+  border: 0;
+  padding: 0;
+  min-inline-size: 0;
+}
+
+.grid:disabled {
+  opacity: 0.55;
 }
 
 .field {
