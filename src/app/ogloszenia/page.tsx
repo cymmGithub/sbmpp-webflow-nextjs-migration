@@ -35,7 +35,8 @@ export default function OgloszeniaPage() {
               alt={featured.title}
               fill
               className={styles.featuredImage}
-              sizes="(max-width: 767px) 100vw, 60vw"
+              sizes="(max-width: 767px) 100vw, (max-width: 991px) 600px, 60vw"
+              quality={90}
               priority
             />
           </div>
@@ -110,6 +111,7 @@ export default function OgloszeniaPage() {
                     fill
                     className={styles.rowThumb}
                     sizes="(max-width: 767px) 100vw, 192px"
+                    quality={90}
                   />
                 </div>
               </Link>

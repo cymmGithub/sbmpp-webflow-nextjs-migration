@@ -8,17 +8,17 @@
 }
 
 /* ===== Banner ===== */
+/* Native aspect ratio, never wider than live's 840px column. */
 .bannerWrapper {
-  position: relative;
   width: 100%;
-  aspect-ratio: 16 / 6;
-  margin-bottom: 2.5rem;
-  border-radius: 6px;
-  overflow: hidden;
+  max-width: 52.5rem;
+  margin: 0 auto 2.5rem;
 }
 
 .bannerImage {
-  object-fit: cover;
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 /* ===== Article Header ===== */
@@ -85,12 +85,26 @@
   white-space: pre-line;
 }
 
+.contentFigure {
+  margin: 1.25rem 0;
+}
+
+/* 80% of the column like live; real aspect ratio; capped at intrinsic width via inline max-width. */
 .contentImage {
-  width: 100%;
+  display: block;
+  width: 80%;
+  height: auto;
+  margin: 0 auto;
   border-radius: 4px;
-  margin: 1.5rem 0;
   cursor: pointer;
   transition: opacity 0.3s;
+}
+
+.contentCaption {
+  font-size: 0.8rem;
+  line-height: 1.5rem;
+  color: var(--color-link);
+  text-align: center;
 }
 
 .contentImage:hover {
@@ -174,10 +188,6 @@
   .articleTitle {
     font-size: 2rem;
   }
-
-  .bannerWrapper {
-    aspect-ratio: 16 / 7;
-  }
 }
 
 @media screen and (max-width: 767px) {
@@ -187,11 +197,6 @@
 
   .articleTitle {
     font-size: 1.75rem;
-  }
-
-  .bannerWrapper {
-    aspect-ratio: 16 / 9;
-    border-radius: 0;
   }
 
   .contentHeading {
