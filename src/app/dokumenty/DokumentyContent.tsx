@@ -137,10 +137,14 @@ export function DokumentyContent() {
                 alt={`Podgląd: ${doc.title}`}
                 width={280}
                 height={380}
+                sizes="(max-width: 599px) 72px, 280px"
                 priority={index < 3}
                 className={styles.documentPreview}
               />
               <h2 className={styles.documentTitle}>{doc.title}</h2>
+              <span className={styles.documentFormat}>
+                {doc.format.toUpperCase()}
+              </span>
               <p className={styles.documentDescription}>{doc.description}</p>
               <div className={styles.buttonGroup}>
                 <button
