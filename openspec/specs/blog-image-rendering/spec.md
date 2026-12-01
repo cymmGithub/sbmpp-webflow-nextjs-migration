@@ -15,7 +15,7 @@ At a 1440×900 viewport with DPR 1, every image on `/ogloszenia` and `/ogloszeni
 - **THEN** for each `<img>`, including the featured card, the decoded pixel width of the delivered file is ≥ min(rendered width, source width)
 
 #### Scenario: Source-limited image
-- **WHEN** an image's source is narrower than its rendered width (as of 2026-12-01: `walne-zgromadzenie.jpg`, 700 px, in the 840 px banner and the 776 px featured card)
+- **WHEN** an image's source is narrower than its rendered width (as of the `blog-layout-parity` change: `walne-zgromadzenie.jpg`, 700 px, in the 840 px article banner only; the featured card box is about 648 px, so it is no longer source-limited there)
 - **THEN** it is listed in `measurements.md` with its upscale factor and live's rendered size for the same image, and its DPR-1 upscale factor is ≤ 1.25
 
 ### Requirement: Banner keeps its native aspect ratio
