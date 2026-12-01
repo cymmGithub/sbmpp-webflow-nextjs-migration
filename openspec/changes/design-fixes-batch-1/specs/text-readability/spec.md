@@ -17,3 +17,10 @@ Description text on tan (#ebe9d2) surfaces SHALL have at least 4.5:1 contrast.
 #### Scenario: Featured announcement description
 - **WHEN** `/ogloszenia` is loaded
 - **THEN** the featured card's description has contrast ≥ 4.5:1 against the card background
+
+### Requirement: Listing descriptions match across views
+Description text in the `/dokumenty` list view and the `/ogloszenia` archive rows SHALL use the primary text colour, the same as the grid-view and featured descriptions.
+
+#### Scenario: List-view and archive-row descriptions
+- **WHEN** `/dokumenty` is switched to list view, or `/ogloszenia` is loaded
+- **THEN** every list-row and archive-row description has computed colour rgb(48, 47, 45) (#302f2d), the same as the `/dokumenty` grid-view card descriptions

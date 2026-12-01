@@ -46,7 +46,7 @@ export default function StrefaMieszkancaPage() {
           <p className={`${styles.cardText} ${styles.greyText}`}>
             Osoby zainteresowane uzyskaniem dostępu do tej funkcjonalności
             prosimy o kontakt z biurem Spółdzielni, telefon{" "}
-            <strong className={styles.phone}>+ 81 532 84 43</strong> lub poczta
+            <strong className={styles.phone}>81 532 84 43</strong> lub poczta
             elektroniczna{" "}
             <a href="mailto:sekretariat@sbmpp.lublin.pl">
               <strong>sekretariat@sbmpp.lublin.pl</strong>

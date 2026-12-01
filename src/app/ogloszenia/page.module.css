@@ -227,7 +227,7 @@
 .rowDescription {
   font-size: 1rem;
   line-height: 1.5em;
-  color: var(--color-text-medium);
+  color: var(--color-text-primary);
   margin-bottom: 0;
 }
 

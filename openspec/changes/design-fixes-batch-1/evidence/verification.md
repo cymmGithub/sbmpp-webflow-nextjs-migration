@@ -20,16 +20,17 @@ Measured 2026-12-01 against `next start` (production build) on :3111, in headles
 | Same rule, `/ogloszenia/walne-zgromadzenie` (the only article with lists) | PASS: 32 p/li, rgb(48, 47, 45), 13.37:1 |
 | Document card description, `/dokumenty` | PASS: 20 cards, rgb(48, 47, 45) on #ebe9d2, 10.9:1 (was 4.26:1) |
 | Featured announcement description, `/ogloszenia` | PASS: rgb(48, 47, 45) on #ebe9d2, 10.9:1 (was 4.26:1) |
+| List-view and archive-row descriptions (follow-up) | PASS: `/dokumenty` list view, 20 rows, and `/ogloszenia` archive rows, 1 row: rgb(48, 47, 45) on white, 13.37:1 (was #6f6c67, 5.23:1), the same colour as the grid cards |
 | Org chart 360×800 | PASS: innerWidth 360, scrollWidth 360 (was 405). Titles 20.8px; "RADA NADZORCZA SBMPP" wraps to 2 lines, inside its box on all four edges |
 | Org chart 390×844 | PASS: innerWidth 390, scrollWidth 390 (was 405). Both titles on 1 line, inside their boxes |
 | Width sweep 360–1280 (15 widths) | PASS: no horizontal overflow at any width; titles inside their boxes |
 | Org chart desktop unchanged, 1440×900 | PASS: `compare -metric AE` before vs after = 0 px |
 | Contact page numbers, `/kontakt` | PASS: "81 532 84 43", "81 534 29 93" and "81 744 23 45" shown; no "+81" on the page |
 | Links unchanged | PASS: all 8 `tel:` hrefs on `/kontakt` identical, in the same order |
-| "No visible text on the site starts a phone number with +81" | **FAIL, outside this change's files:** `/strefa-mieszkanca` hardcodes `+ 81 532 84 43` in `src/app/strefa-mieszkanca/page.tsx:49` |
+| "No visible text on the site starts a phone number with +81" | PASS: a `\+ ?81` scan of the visible text on all 11 routes finds nothing. Follow-up: `/strefa-mieszkanca` had `+ 81 532 84 43` hardcoded at `src/app/strefa-mieszkanca/page.tsx:49`; it now reads `81 532 84 43` (a `<strong>`, not a link) |
 
 Note: from 480 to 499 px, "RADA NADZORCZA SBMPP" now wraps to 2 lines at 27.2px with the existing 24px line-height (`schemat-organizacyjny-480-after.webp`). Before the change, the single line ran 7.6–17.6 px past the content edge into the box's 20 px padding: off-centre, but inside the border. This is a trade, not a fix, and no spec scenario covers the band. From 500 px up the title is on one line.
 
 ## Screenshots
 
-`*-before.webp` / `*-after.webp`. `/dokumenty` is cropped to the top 1500 px and `/ogloszenia/jubileusz` to y 700–2100; the rest are full page.
+`*-before.webp` / `*-after.webp`. `/dokumenty` is cropped to the top 1500 px and `/ogloszenia/jubileusz` to y 700–2100; the rest are full page. The follow-up added after-shots only (`dokumenty-list-1440-after.webp`, `strefa-mieszkanca-1440-after.webp`) and refreshed `ogloszenia-1440-after.webp`. There are no before-shots for the list view or `/strefa-mieszkanca`. Their before state was #6f6c67 text and "+ 81 532 84 43", as the table above records. `ogloszenia-1440-before.webp` shows the old grey archive row.
