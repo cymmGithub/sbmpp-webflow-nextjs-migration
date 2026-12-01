@@ -7,6 +7,17 @@ import type { Announcement, ContentBlock } from "@/lib/data/announcements";
 import { Lightbox } from "@/components/ui/Lightbox";
 import styles from "./page.module.css";
 
+/* Intrinsic pixel sizes, so images keep their real aspect ratio and reserve space before load.
+   Files missing here fall back to FALLBACK_SIZE; CSS `height: auto` still corrects the ratio on load. */
+const IMAGE_SIZES: Record<string, { width: number; height: number }> = {
+  "/images/ogloszenia/jubileusz-100.jpg": { width: 1920, height: 1215 },
+  "/images/ogloszenia/zyczenia-2026.jpg": { width: 1200, height: 655 },
+  "/images/ogloszenia/lublin-lata-20.png": { width: 835, height: 535 },
+  "/images/ogloszenia/powojenny-lublin.jpg": { width: 1280, height: 862 },
+};
+const FALLBACK_SIZE = { width: 1200, height: 800 };
+const imageSize = (src: string) => IMAGE_SIZES[src] ?? FALLBACK_SIZE;
+
 interface ArticleContentProps {
   article: Announcement;
   relatedArticles: Announcement[];
@@ -45,9 +56,10 @@ export function ArticleContent({ article, relatedArticles }: ArticleContentProps
           <Image
             src={article.bannerImage}
             alt={article.title}
-            fill
+            {...imageSize(article.bannerImage)}
             className={styles.bannerImage}
-            sizes="(max-width: 767px) 100vw, (max-width: 1200px) 90vw, 1200px"
+            sizes="(max-width: 767px) 100vw, (max-width: 991px) 600px, 840px"
+            quality={90}
             priority
           />
         </div>
@@ -61,6 +73,7 @@ export function ArticleContent({ article, relatedArticles }: ArticleContentProps
               alt="SBMPP"
               width={36}
               height={36}
+              quality={90}
               className={styles.authorLogo}
             />
             <div className={styles.metaText}>
@@ -92,16 +105,23 @@ export function ArticleContent({ article, relatedArticles }: ArticleContentProps
             if (block.type === "image" && block.src) {
               const currentImageIndex = imageCounter;
               imageCounter++;
+              const size = imageSize(block.src);
               return (
-                <Image
-                  key={i}
-                  src={block.src}
-                  alt={block.alt || article.title}
-                  width={768}
-                  height={500}
-                  className={styles.contentImage}
-                  onClick={() => openLightbox(currentImageIndex)}
-                />
+                <figure key={i} className={styles.contentFigure}>
+                  <Image
+                    src={block.src}
+                    alt={block.alt || article.title}
+                    {...size}
+                    sizes="(max-width: 767px) 80vw, (max-width: 991px) 480px, 615px"
+                    quality={90}
+                    style={{ maxWidth: size.width }}
+                    className={styles.contentImage}
+                    onClick={() => openLightbox(currentImageIndex)}
+                  />
+                  {block.alt && (
+                    <figcaption className={styles.contentCaption}>{block.alt}</figcaption>
+                  )}
+                </figure>
               );
             }
 
@@ -127,6 +147,7 @@ export function ArticleContent({ article, relatedArticles }: ArticleContentProps
                       fill
                       className={styles.relatedImage}
                       sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 400px"
+                      quality={90}
                     />
                   </div>
                   <div className={styles.relatedBody}>
