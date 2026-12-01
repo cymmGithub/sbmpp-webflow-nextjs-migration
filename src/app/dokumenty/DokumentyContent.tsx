@@ -186,6 +186,9 @@ export function DokumentyContent() {
               </button>
               <div className={styles.rowText}>
                 <h2 className={styles.rowTitle}>{doc.title}</h2>
+                <span className={styles.documentFormat}>
+                  {doc.format.toUpperCase()}
+                </span>
                 <p className={`${styles.rowDescription} text-clamp-2`}>
                   {doc.description}
                 </p>

@@ -15,23 +15,26 @@ Measured on `next build && next start -p 3114`: the baseline from the unmodified
 | Viewport | View | scrollHeight before | after | card min / avg / max after | scrollWidth | elements past right edge |
 |---|---|---|---|---|---|---|
 | 390×844 @3 | grid (default) | 16,313 | **4,939** | 175 / 203 / 243 | 390 | 0 |
-| 390×844 @3 | list | 4,446 | 4,446 | 168 / 186 / 208 | 390 | 0 |
+| 390×844 @3 | list | 4,446 | **4,925** | 193 / 210 / 237 | 390 | 0 |
 | 360×800 @3 | grid (default) | 15,887 | **5,032** | 175 / 207 / 266 | 360 | 0 |
-| 360×800 @3 | list | 4,582 | 4,582 | 168 / 192 / 230 | 360 | 0 |
+| 360×800 @3 | list | 4,582 | **5,080** | 193 / 217 / 258 | 360 | 0 |
 | 320×568 @2 | grid (default) | (not measured) | 5,452 | 175 / 225 / 312 | 320 | 0 |
-| 320×568 @2 | list | (not measured) | 4,682 | | 320 | 0 |
+| 320×568 @2 | list | (not measured) | **5,200** | 193 / 220 / 258 | 320 | 0 |
 | 599×900 @3 | grid (default) | 20,198 | 4,473 | 175 / 183 / 198 | 599 | 0 |
+| 599×900 @3 | list | 4,204 | 4,653 | 193 / 199 / 215 | 599 | 0 |
 | 600×900 @2 | grid / list | 20,225 / 4,204 | 20,225 / 4,204 | unchanged | 600 | 0 |
 | 768×1024 @1 and @2 | grid / list | 7,628 / 3,275 | 7,628 / 3,275 | unchanged | 768 | 0 |
 | 1440×900 @1 and @2 | grid / list | 6,362 / 3,007 | 6,362 / 3,007 | unchanged | 1440 | 0 |
 
 All 20 documents are present at every width. Outside the grid (navbar, header, toolbar, section padding, footer) the page takes 718 px at 390 and 742 px at 360, so the row budget was (5,500 − chrome) / 20 ≈ 239 px per row, gap included.
 
-**List view (task 2.3).** It is 4,446 px at 390 and 4,582 px at 360. Both are under 5,500, so per design decision 4 it is unchanged, and its per-row heights and control sizes are identical to the baseline.
+**List view (task 2.3, then the coordinator's follow-up).** The list was 4,446 px at 390 and 4,582 px at 360, both under 5,500, so per design decision 4 the first commit left it unchanged.
+
+The coordinator then ruled that "Every document stays actionable on phones" covers the list view as well ("any document row"). Below 600 px, list rows now show the same format span, and their preview and download controls have a 44 px minimum height. That applies to the thumbnail button too: the landscape preview, row 20, rendered it only 56×39.55. Each row grows by about 24 px, and the list stays at or below 5,500 px at 390, 360 and 320 (4,925, 5,080 and 5,200).
 
 ## Per-document checks (grid, at 390, 360, 320 and 599)
 
-All 20 cards pass, with no exceptions:
+All 20 cards pass in the grid, with no exceptions:
 
 - **Title.** Visible and wrapped. `scrollHeight` is never more than `clientHeight`, so nothing is truncated.
 - **Format label.** Visible: DOC, ODT, PDF or PNG.
@@ -41,9 +44,22 @@ All 20 cards pass, with no exceptions:
 - **Thumbnail.** `elementFromPoint` at its centre resolves to the card's preview button, through the button's `::after` hit area.
 - **Thumbnail delivery.** The box is 72×101.8 CSS px, which needs 216 device px at DPR 3. The delivered file decodes to 256×361, a `w=256` candidate. The baseline delivered `w=640`. Across the 20 previews the AVIF transfer drops from 1,507,829 to 203,903 bytes (7.4×).
 
+**List view (spec: "List-view controls"), at 390, 360, 320 and 599.** All 20 rows pass, with no exceptions.
+
+- **Title.** Visible and not truncated.
+- **Format label.** Visible.
+- **Description.** Its colour is `rgb(48, 47, 45)`.
+- **Download `href`s.** Identical to the 1440 list.
+- **Thumbnail.** Its centre resolves to the row's preview button.
+- **Download link.** 175×44 at 390, 160×44 at 360 and 140×44 at 320.
+- **"Podgląd" button.** The same sizes as the download link.
+- **Thumbnail button.** At least 56×44, and 56×78 for A4 previews.
+
+The smallest side of any preview or download control is 44.
+
 ## Preview Modal (spec: "Preview still opens")
 
-At 390 @3 with touch emulation, the harness sent a real touch tap to cards 1, 2, 10, 18 and 20. Card 20 is the landscape preview. Both the thumbnail and the "Podgląd" control were tapped. All 10 taps opened `[role=dialog]` with that document's own preview image (`modal.json`).
+At 390 @3 with touch emulation, the harness sent a real touch tap to cards 1, 2, 10, 18 and 20. Card 20 is the landscape preview. Both the thumbnail and the "Podgląd" control were tapped. All 10 taps opened `[role=dialog]` with that document's own preview image (`modal.json`). The same 10 taps in list view, on the thumbnail button and on "Podgląd", also opened the right image (`modal-list.json`).
 
 ## No hydration jump
 
@@ -55,7 +71,7 @@ At 390 @3, the harness loaded the page twice:
 
 ## Larger screens unchanged (600 px and up)
 
-Full-page PNGs were pixel-diffed with ImageMagick `compare -metric AE` at DPR 1:
+Re-run after the list follow-up, against the original baseline PNGs. The format span is hidden in both views at 600, 768 and 1440. Full-page PNGs were pixel-diffed with ImageMagick `compare -metric AE` at DPR 1:
 
 | | before vs after | before vs after, second take | before vs before, second take (noise floor) |
 |---|---|---|---|

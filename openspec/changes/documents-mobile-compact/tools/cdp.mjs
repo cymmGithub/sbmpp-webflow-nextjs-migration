@@ -1,7 +1,8 @@
 // Private headless Chrome over raw CDP for /dokumenty measurements.
 // usage: node cdp.mjs measure   <baseUrl> <phase> <outDir> <evidenceDir>
 //        node cdp.mjs hydration <baseUrl> <outJson>
-//        node cdp.mjs modal     <baseUrl> <outJson>
+//        node cdp.mjs modal     <baseUrl> <outJson>     (VIEW=list for the list view)
+// ONLY='[{"name":..,"width":..,"height":..,"dpr":..,"mobile":true}]' limits measure to those viewports
 import { spawn } from "node:child_process";
 import { mkdtempSync, readFileSync, writeFileSync, rmSync, mkdirSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -137,6 +138,7 @@ const VIEWPORTS = [
   { name: "1440@2", width: 1440, height: 900, dpr: 2 },
 ];
 
+if (process.env.ONLY) VIEWPORTS.splice(0, VIEWPORTS.length, ...JSON.parse(process.env.ONLY));
 try {
   if (mode === "measure") {
     const [phase, outDir, evidenceDir] = rest;
@@ -202,11 +204,13 @@ try {
     const results = [];
     const { s, close } = await openPage(VIEWPORTS[0]);
     await navigate(s, baseUrl + PAGE);
-    const n = await evaluate(s, `document.querySelector('[class*="documentsGrid"]').children.length`);
+    if (process.env.VIEW === "list") await showList(s);
+    const LIST = process.env.VIEW === "list" ? "documentsList" : "documentsGrid";
+    const n = await evaluate(s, `document.querySelector('[class*="${LIST}"]').children.length`);
     for (const idx of [0, 1, 9, 17, n - 1]) {
       for (const target of ["thumbnail", "previewControl"]) {
         const pt = await evaluate(s, `(() => {
-          const card = document.querySelector('[class*="documentsGrid"]').children[${idx}];
+          const card = document.querySelector('[class*="${LIST}"]').children[${idx}];
           const el = ${target === "thumbnail"} ? card.querySelector("img")
             : [...card.querySelectorAll("button")].find((b) => b.getBoundingClientRect().width > 0 && !b.querySelector("img")) || card.querySelector("button");
           el.scrollIntoView({ block: "center" });

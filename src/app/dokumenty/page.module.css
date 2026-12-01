@@ -406,4 +406,12 @@
     aspect-ratio: 1 / 1.414;
     cursor: zoom-in;
   }
+
+  /* List rows: same format label (above), 44 px preview and download targets
+     (the thumbnail button too: a landscape preview renders only ~40 px tall) */
+  .rowThumbButton,
+  .rowActions .previewButton,
+  .rowActions .downloadButton {
+    min-height: 2.75rem;
+  }
 }
