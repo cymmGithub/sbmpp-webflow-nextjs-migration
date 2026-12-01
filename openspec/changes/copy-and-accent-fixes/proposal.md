@@ -22,8 +22,8 @@ The audience skews older and relies on these documents, so a credible, readable 
 - `content-accuracy`: corrections to mirrored live copy are sourced, recorded and handed to the cooperative
 
 ### Modified Capabilities
-<!-- text-readability gains requirements: added as ADDED in its delta -->
 - `text-readability`: adds accent-colour contrast requirements for the kontakt LPEC heading and the historia source link
+- `live-content-parity`: page copy may now differ from live where the difference is deliberate and recorded (correction lists, archived drift reports, or specs such as `contact-details`)
 
 ## Impact
 
