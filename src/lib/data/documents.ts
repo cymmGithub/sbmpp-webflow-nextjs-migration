@@ -21,7 +21,7 @@ export const documents: Document[] = [
   {
     id: "regulamin-monitoringu",
     title: "Regulamin funkcjonowania monitoringu wizyjnego nieruchomości wraz z otoczeniem",
-    description: "Regulamin określa zasady funkcjonowania monitoringu wizyjnego w budynkach wraz z otoczeniem w zasobach Spółdzielni Budowlano-Mieszkaniowej Pracowników Państwowych w Lublinie, reguły rejestracji i zapisu informacji oraz sposób zabezpieczenia, a także możliw",
+    description: "Regulamin określa zasady funkcjonowania monitoringu wizyjnego w budynkach wraz z otoczeniem w zasobach Spółdzielni Budowlano-Mieszkaniowej Pracowników Państwowych w Lublinie, reguły rejestracji i zapisu informacji oraz sposób zabezpieczenia, a także możliwość udostępniania zgromadzonych danych.",
     previewImage: "/images/dokumenty/mon-cop.png",
     downloadUrl: "/documents/regulamin-monitoring.doc",
     format: "doc",
@@ -53,7 +53,7 @@ export const documents: Document[] = [
   {
     id: "regulamin-organizowania-przetargow",
     title: "Regulamin organizowania przetargów",
-    description: "Regulamin organizowania przetargów na roboty budowlane, prace remontowe i usługi w Spółdzielni Budowlano-Mieszkaniow...",
+    description: "Regulamin organizowania przetargów na roboty budowlane, prace remontowe i usługi w Spółdzielni Budowlano-Mieszkaniowej Pracowników Państwowych w Lublinie",
     previewImage: "/images/dokumenty/regulamin-organizowania-przetargow-18.05.2020.png",
     downloadUrl: "/documents/regulamin-organizowania-przetargow-18.05.2020.doc",
     format: "doc",
@@ -77,7 +77,7 @@ export const documents: Document[] = [
   {
     id: "regulamin-dzialalnosci-reklamowej",
     title: "Regulamin prowadzenia działalności reklamowej związanej z dzierżawą powierzchni",
-    description: "Regulamin prowadzenia działalności reklamowej związanej z dzierżawą powierzchni na obiektach budowlanych będących własnością Spółdzielni Budowlano Mieszkaniowej Pracowników Państwowych w Lublinie",
+    description: "Regulamin prowadzenia działalności reklamowej związanej z dzierżawą powierzchni na obiektach budowlanych będących własnością Spółdzielni Budowlano-Mieszkaniowej Pracowników Państwowych w Lublinie",
     previewImage: "/images/dokumenty/reg-wod-cop.png",
     downloadUrl: "/documents/regulamin-reklam.doc",
     format: "doc",
@@ -109,7 +109,7 @@ export const documents: Document[] = [
   {
     id: "statut-2008",
     title: "Statut 2008",
-    description: "Statut Spółdzielni Budowlano-Mieszkaniowej Pracowników Państwowych w Lublinie, przyjęty przez Zarząd SBMPP w 2008 roku.",
+    description: "Tekst jednolity Statutu Spółdzielni Budowlano-Mieszkaniowej Pracowników Państwowych w Lublinie, przyjęty przez Zarząd SBMPP w 2008 roku.",
     previewImage: "/images/dokumenty/Statut_ob_09.07.08-preview.png",
     downloadUrl: "/documents/Statut_ob_09.07.08.doc",
     format: "doc",
@@ -117,7 +117,7 @@ export const documents: Document[] = [
   {
     id: "statut-2010",
     title: "Statut 2010",
-    description: "Statut Spółdzielni Budowlano-Mieszkaniowej Pracowników Państwowych w Lublinie, przyjęty przez Zarząd SBMPP w 2010 roku.",
+    description: "Tekst jednolity Statutu Spółdzielni Budowlano-Mieszkaniowej Pracowników Państwowych w Lublinie, przyjęty przez Zarząd SBMPP w 2010 roku.",
     previewImage: "/images/dokumenty/Statut_ob_21.06.10-preview.png",
     downloadUrl: "/documents/Statut_ob_21.06.10.doc",
     format: "doc",
@@ -125,7 +125,7 @@ export const documents: Document[] = [
   {
     id: "statut-2013",
     title: "Statut 2013",
-    description: "Statut Spółdzielni Budowlano-Mieszkaniowej Pracowników Państwowych w Lublinie, przyjęty przez Zarząd SBMPP w 2013 roku.",
+    description: "Tekst jednolity Statutu Spółdzielni Budowlano-Mieszkaniowej Pracowników Państwowych w Lublinie, przyjęty przez Zarząd SBMPP w 2013 roku.",
     previewImage: "/images/dokumenty/Statut_ob_29.04.2013-preview.png",
     downloadUrl: "/documents/Statut_ob_29.04.2013.doc",
     format: "doc",
@@ -133,7 +133,7 @@ export const documents: Document[] = [
   {
     id: "statut-2018",
     title: "Statut 2018",
-    description: "Statut Spółdzielni Budowlano-Mieszkaniowej Pracowników Państwowych w Lublinie, przyjęty przez Zarząd SBMPP w 2018 roku.",
+    description: "Tekst jednolity Statutu Spółdzielni Budowlano-Mieszkaniowej Pracowników Państwowych w Lublinie, przyjęty przez Zarząd SBMPP w 2018 roku.",
     previewImage: "/images/dokumenty/statut-Tekst-jednolity-2018-bez-koloru-preview.png",
     downloadUrl: "/documents/statut-Tekst-jednolity-2018-bez-koloru.pdf",
     format: "pdf",
@@ -141,7 +141,7 @@ export const documents: Document[] = [
   {
     id: "uchwala-fotowoltaika",
     title: "Uchwała Rady Nadzorczej montaż instalacji fotowoltaicznej",
-    description: "Rada Nadzorcza SBMPP w Lublinie nie zezwala na montaż instalacji fotowoltaicznych na nieruchomościach pozostających w zasobach SBMPP w Lublinie, z wyjątkiem instalacji zaprojektowanych na zlecenie Zarządu Spółdzielni na potrzeby części wspólnych nieruchomo",
+    description: "Rada Nadzorcza SBMPP w Lublinie nie zezwala na montaż instalacji fotowoltaicznych na nieruchomościach pozostających w zasobach SBMPP w Lublinie, z wyjątkiem instalacji zaprojektowanych na zlecenie Zarządu Spółdzielni na potrzeby części wspólnych nieruchomości, na których zostaną zainstalowane.",
     previewImage: "/images/dokumenty/foto-pdf.png",
     downloadUrl: "/documents/foto-pdf.png",
     format: "png",
@@ -164,7 +164,7 @@ export const documents: Document[] = [
   },
   {
     id: "wzory-pelnomocnictwa-walne-zgromadzenie",
-    title: "Wzory pełnomocnitwa i oświadczenia na Walne Zgromadzenie",
+    title: "Wzory pełnomocnictwa i oświadczenia na Walne Zgromadzenie",
     description: "Pełnomocnictwo oraz Oświadczenie pełnomocnika — wzory potrzebne, jeżeli chcą Państwo, aby na Walnym Zgromadzeniu reprezentował Państwa pełnomocnik. Oświadczenie należy dołączyć, gdy pełnomocnikiem jest osoba bliska, bez niego pełnomocnictwo jest nieważne.",
     previewImage: "/images/dokumenty/wzor-pelnomocnictwa-i-oswiadczenia-walne-zgromadzenie.png",
     downloadUrl: "/documents/wzor-pelnomocnictwa-i-oswiadczenia-walne-zgromadzenie.odt",
