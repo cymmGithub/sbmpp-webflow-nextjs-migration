@@ -19,7 +19,7 @@ Files owned: `src/app/layout.tsx`, `src/components/ui/ContactForm.tsx`, `src/com
 
 ## 3. Redeploy as workstreams land
 
-- [ ] 3.1 After merging `blog-image-quality` and `sync-live-content`: build, redeploy, re-verify 2.4
+- [x] 3.1 After merging `blog-image-quality` and `sync-live-content`: build, redeploy, re-verify 2.4
 
 ## Notes
 
