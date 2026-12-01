@@ -30,7 +30,7 @@ Zasada, którą się kierowaliśmy:
 | 12 | „Uwaga” | przed terminem WalnegoZgromadzenia. | przed terminem Walnego Zgromadzenia. |
 | 13 | „Uwaga” | zapoznać się ztymi dokumentami | zapoznać się z tymi dokumentami |
 
-Do poz. 9: sprawdziliśmy, że chodzi o art. 89 (a nie np. art. 8⁹). Art. 89 Prawa spółdzielczego dotyczy wyłożenia rocznego sprawozdania w lokalu spółdzielni, co zgadza się z treścią zdania.
+Do poz. 9: sprawdziliśmy, że numer artykułu (89) jest właściwy. Ustawa Prawo spółdzielcze (tekst jednolity: Dz.U. 2024 poz. 593), art. 89 § 1: „Roczne sprawozdanie z działalności spółdzielni, łącznie ze sprawozdaniem finansowym i sprawozdaniem z badania, jeżeli podlega ono obowiązkowemu badaniu, wykłada się w lokalu spółdzielni co najmniej na 14 dni przed terminem walnego zgromadzenia w celu umożliwienia członkom spółdzielni zapoznania się z nim.” Zgadza się to z treścią zdania w ogłoszeniu. Poprawka dodaje tylko spację.
 
 ### B. Dokumenty (`/dokumenty`)
 
