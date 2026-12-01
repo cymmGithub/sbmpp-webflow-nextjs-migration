@@ -10,6 +10,8 @@ Owner: worker `fixes` (herdr worktree, branch `change/design-fixes-batch-1`). Se
 - [x] 2.2 D2: tan-surface descriptions on `/dokumenty` and the `/ogloszenia` featured card → `--color-text-primary`
 - [x] 2.3 D3: org chart box titles wrap or scale so there's no horizontal overflow at 360/390; desktop unchanged
 - [x] 2.4 D5: the three "+81" values in `contact.ts` → "81 532 84 43", "81 534 29 93", "81 744 23 45"; grep `src/` for any other "+81"
+- [x] 2.5 Follow-up: D2 extended to the `/dokumenty` list view and the `/ogloszenia` archive rows; `/strefa-mieszkanca` "+ 81 532 84 43" → "81 532 84 43"
+- [x] 2.6 D12: footer `.text` colour → live's #49494b; every footer text element ≥ 4.5:1 on tan; 1440 layout pixel-identical apart from colour
 
 ## 3. Verify and hand back
 

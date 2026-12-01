@@ -24,3 +24,10 @@ Description text in the `/dokumenty` list view and the `/ogloszenia` archive row
 #### Scenario: List-view and archive-row descriptions
 - **WHEN** `/dokumenty` is switched to list view, or `/ogloszenia` is loaded
 - **THEN** every list-row and archive-row description has computed colour rgb(48, 47, 45) (#302f2d), the same as the `/dokumenty` grid-view card descriptions
+
+### Requirement: Footer text passes WCAG AA
+Every text element in the site footer SHALL have at least 4.5:1 contrast against the footer's tan (#ebe9d2) background, using live's colours.
+
+#### Scenario: Footer contrast
+- **WHEN** `/`, `/kontakt` or `/dokumenty` is loaded
+- **THEN** every footer text element has contrast ≥ 4.5:1 against the footer background, and "©", "SBMPP." and "Lublin 2026" have computed colour rgb(73, 73, 75) (#49494b)

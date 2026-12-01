@@ -29,8 +29,19 @@ Measured 2026-12-01 against `next start` (production build) on :3111, in headles
 | Links unchanged | PASS: all 8 `tel:` hrefs on `/kontakt` identical, in the same order |
 | "No visible text on the site starts a phone number with +81" | PASS: a `\+ ?81` scan of the visible text on all 11 routes finds nothing. Follow-up: `/strefa-mieszkanca` had `+ 81 532 84 43` hardcoded at `src/app/strefa-mieszkanca/page.tsx:49`; it now reads `81 532 84 43` (a `<strong>`, not a link) |
 
+## D12: footer contrast
+
+Live (`/` and `/kontakt`, 1440): the email is rgb(48, 47, 45), the credit link rgb(99, 69, 51), and "©", "SBMPP." and "Lublin 2026" rgb(73, 73, 75) (#49494b). Locally the last three were #6f6c67 at 4.26:1. All three inherit from `.text`, so the fix is one rule: `.text { color: #49494b }`.
+
+| Spec scenario | Result |
+|---|---|
+| Footer contrast, `/`, `/kontakt` and `/dokumenty` | PASS on all 3: email 10.9:1, credit link 7.05:1, "©" / "SBMPP." / "Lublin 2026" rgb(73, 73, 75) at 7.32:1 on #ebe9d2. Each element's computed colour matches live |
+| 1440 layout identical apart from colour | PASS on all 3: page size and every footer element rect are identical before and after. Changed pixels: 1243 per route, all inside the 3 recoloured elements, except 2 px at value 1/255 in the column just past "Lublin 2026"'s right edge (glyph antialiasing overhang). On `/`, the hero (y 88–470) also differs between two loads of the *same* build, so it is nondeterministic; everything between the hero and the footer is identical |
+
+After D12 the full scenario suite was re-run on the rebuilt site: all 11 checks above still pass.
+
 Note: from 480 to 499 px, "RADA NADZORCZA SBMPP" now wraps to 2 lines at 27.2px with the existing 24px line-height (`schemat-organizacyjny-480-after.webp`). Before the change, the single line ran 7.6–17.6 px past the content edge into the box's 20 px padding: off-centre, but inside the border. This is a trade, not a fix, and no spec scenario covers the band. From 500 px up the title is on one line.
 
 ## Screenshots
 
-`*-before.webp` / `*-after.webp`. `/dokumenty` is cropped to the top 1500 px and `/ogloszenia/jubileusz` to y 700–2100; the rest are full page. The follow-up added after-shots only (`dokumenty-list-1440-after.webp`, `strefa-mieszkanca-1440-after.webp`) and refreshed `ogloszenia-1440-after.webp`. There are no before-shots for the list view or `/strefa-mieszkanca`. Their before state was #6f6c67 text and "+ 81 532 84 43", as the table above records. `ogloszenia-1440-before.webp` shows the old grey archive row.
+`*-before.webp` / `*-after.webp`. `/dokumenty` is cropped to the top 1500 px and `/ogloszenia/jubileusz` to y 700–2100; the rest are full page. The follow-up added after-shots only (`dokumenty-list-1440-after.webp`, `strefa-mieszkanca-1440-after.webp`) and refreshed `ogloszenia-1440-after.webp`. There are no before-shots for the list view or `/strefa-mieszkanca`. Their before state was #6f6c67 text and "+ 81 532 84 43", as the table above records. `ogloszenia-1440-before.webp` shows the old grey archive row. D12: `footer-kontakt-1440-before.webp` / `-after.webp` (footer strip only).
