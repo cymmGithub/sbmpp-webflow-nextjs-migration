@@ -110,3 +110,10 @@
     display: none;
   }
 }
+
+/* Live's phone title size; the title may wrap onto two lines at 360 px */
+@media screen and (max-width: 479px) {
+  .boxHeading {
+    font-size: 1.3rem;
+  }
+}

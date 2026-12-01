@@ -1,0 +1,35 @@
+# Verification — design-fixes-batch-1
+
+Measured 2026-12-01 against `next start` (production build) on :3111, in headless Google Chrome 155 driven by playwright-core with an isolated profile. The chrome-devtools MCP profile was locked by another session. Mobile widths were emulated with `isMobile`/`hasTouch` at DPR 1. In that mode Chrome widens the layout viewport to fit overflowing content: the baseline reported `innerWidth` 405 at 360 and at 390. The mobile check therefore asserts `innerWidth === scrollWidth === emulated width`.
+
+## Live reference (www.sbmpp.lublin.pl, 1440)
+
+| Element | Live colour |
+|---|---|
+| Article body paragraphs (`/ogloszenia/jubileusz`, `.text-block-12`) | rgb(48, 47, 45) |
+| Article paragraphs and list items (`/ogloszenia/walne-zgromadzenie`) | rgb(48, 47, 45) |
+| Announcement descriptions (`/ogloszenia`) | rgb(48, 47, 45) |
+| Document descriptions (`/dokumenty`) | rgb(48, 47, 45) |
+| Org chart box title at < 480 px | 20.8px / 24px (27.2px from 480 up) |
+
+## Scenarios
+
+| Spec scenario | Result |
+|---|---|
+| Article paragraph colour, `/ogloszenia/jubileusz` | PASS: 16 paragraphs, rgb(48, 47, 45) on white, 13.37:1 (was 5.23:1) |
+| Same rule, `/ogloszenia/walne-zgromadzenie` (the only article with lists) | PASS: 32 p/li, rgb(48, 47, 45), 13.37:1 |
+| Document card description, `/dokumenty` | PASS: 20 cards, rgb(48, 47, 45) on #ebe9d2, 10.9:1 (was 4.26:1) |
+| Featured announcement description, `/ogloszenia` | PASS: rgb(48, 47, 45) on #ebe9d2, 10.9:1 (was 4.26:1) |
+| Org chart 360×800 | PASS: innerWidth 360, scrollWidth 360 (was 405). Titles 20.8px; "RADA NADZORCZA SBMPP" wraps to 2 lines, inside its box on all four edges |
+| Org chart 390×844 | PASS: innerWidth 390, scrollWidth 390 (was 405). Both titles on 1 line, inside their boxes |
+| Width sweep 360–1280 (15 widths) | PASS: no horizontal overflow at any width; titles inside their boxes |
+| Org chart desktop unchanged, 1440×900 | PASS: `compare -metric AE` before vs after = 0 px |
+| Contact page numbers, `/kontakt` | PASS: "81 532 84 43", "81 534 29 93" and "81 744 23 45" shown; no "+81" on the page |
+| Links unchanged | PASS: all 8 `tel:` hrefs on `/kontakt` identical, in the same order |
+| "No visible text on the site starts a phone number with +81" | **FAIL, outside this change's files:** `/strefa-mieszkanca` hardcodes `+ 81 532 84 43` in `src/app/strefa-mieszkanca/page.tsx:49` |
+
+Note: from 480 to 499 px, "RADA NADZORCZA SBMPP" now wraps to 2 lines at 27.2px with the existing 24px line-height (`schemat-organizacyjny-480-after.webp`). Before the change, the single line ran 7.6–17.6 px past the content edge into the box's 20 px padding: off-centre, but inside the border. This is a trade, not a fix, and no spec scenario covers the band. From 500 px up the title is on one line.
+
+## Screenshots
+
+`*-before.webp` / `*-after.webp`. `/dokumenty` is cropped to the top 1500 px and `/ogloszenia/jubileusz` to y 700–2100; the rest are full page.

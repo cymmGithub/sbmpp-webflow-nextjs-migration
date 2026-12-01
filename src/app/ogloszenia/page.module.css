@@ -116,7 +116,7 @@
 .featuredDescription {
   font-size: 1.2rem;
   line-height: 1.5em;
-  color: var(--color-text-medium);
+  color: var(--color-text-primary);
   margin-bottom: 2rem;
 }
 
