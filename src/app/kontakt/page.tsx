@@ -93,7 +93,7 @@ export default function KontaktPage() {
         </div>
 
         <div className={styles.formContainer}>
-          <ContactForm />
+          <ContactForm active={Boolean(process.env.RESEND_API_KEY)} />
         </div>
       </div>
 

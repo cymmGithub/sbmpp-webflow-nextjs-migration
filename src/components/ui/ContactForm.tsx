@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { submitContactForm } from "@/app/kontakt/actions";
 import { contactNumbers } from "@/lib/data/contact";
 import { Toast } from "./Toast";
@@ -8,15 +8,20 @@ import styles from "./ContactForm.module.css";
 
 const email = contactNumbers.find((c) => c.value.startsWith("sekretariat@"))!;
 const phone = contactNumbers.find((c) => c.icon === "phone")!;
+const fallback = `W razie problemów prosimy o kontakt mailowy: ${email.value} lub telefoniczny: ${phone.value}.`;
 
-export function ContactForm() {
+export function ContactForm({ active }: { active: boolean }) {
   const [toast, setToast] = useState<{
     message: string;
     type: "success" | "error";
   } | null>(null);
   const [pending, setPending] = useState(false);
 
-  async function handleSubmit(formData: FormData) {
+  // onSubmit rather than <form action>: React 19 resets a form after its action
+  // resolves, which would wipe the visitor's message on a failed send.
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
     setPending(true);
     try {
       const result = await submitContactForm(formData);
@@ -29,16 +34,11 @@ export function ContactForm() {
         const form = document.getElementById("contact-form") as HTMLFormElement;
         form?.reset();
       } else {
-        setToast({
-          message:
-            "Przepraszamy, wystąpił błąd podczas wysyłania wiadomości. Prosimy spróbować ponownie za chwilę.",
-          type: "error",
-        });
+        setToast({ message: `${result.error} ${fallback}`, type: "error" });
       }
     } catch {
       setToast({
-        message:
-          "Przepraszamy, wystąpił błąd podczas wysyłania wiadomości. Prosimy spróbować ponownie za chwilę.",
+        message: `Nie udało się wysłać wiadomości. ${fallback}`,
         type: "error",
       });
     } finally {
@@ -48,14 +48,21 @@ export function ContactForm() {
 
   return (
     <>
-      <p className={styles.notice} role="status">
-        Formularz kontaktowy nie jest jeszcze aktywny. Prosimy o kontakt
-        mailowy: <a href={email.href}>{email.value}</a> lub telefoniczny:{" "}
-        {/* data shows "+81…" like the live site; 81 is Lublin's area code */}
-        <a href={phone.href}>{phone.value.replace(/^\+/, "")}</a>.
-      </p>
-      <form id="contact-form" action={handleSubmit}>
-        <fieldset disabled className={styles.grid}>
+      {!active && (
+        <p className={styles.notice} role="status">
+          Formularz kontaktowy nie jest jeszcze aktywny. Prosimy o kontakt
+          mailowy: <a href={email.href}>{email.value}</a> lub telefoniczny:{" "}
+          <a href={phone.href}>{phone.value}</a>.
+        </p>
+      )}
+      <form id="contact-form" method="post" onSubmit={handleSubmit}>
+        {/* Honeypot: hidden from people and assistive tech; bots fill it.
+            Kept outside the fieldset so the grid's nth-child rules still apply. */}
+        <div className={styles.honeypot} aria-hidden="true">
+          <label htmlFor="strona">Nie wypełniaj tego pola</label>
+          <input id="strona" name="strona" type="text" tabIndex={-1} autoComplete="off" />
+        </div>
+        <fieldset disabled={!active} className={styles.grid}>
         <div className={styles.field}>
           <label htmlFor="imie" className={styles.label}>
             Imię*
