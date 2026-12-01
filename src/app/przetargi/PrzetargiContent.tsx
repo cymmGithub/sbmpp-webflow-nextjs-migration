@@ -29,7 +29,10 @@ export function PrzetargiContent() {
           />
         </svg>
         <p className={styles.noTendersText}>
-          Aktualnie nie ma otwartych postępowań przetargowych.
+          Obecnie nie prowadzimy żadnych otwartych postępowań przetargowych.
+          <br />
+          Zapraszamy do sprawdzenia tej sekcji wkrótce lub kontaktu z biurem
+          spółdzielni.
         </p>
       </div>
     );

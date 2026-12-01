@@ -4,8 +4,18 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Announcement, ContentBlock } from "@/lib/data/announcements";
+import { parseInline } from "@/lib/data/richText";
 import { Lightbox } from "@/components/ui/Lightbox";
 import styles from "./page.module.css";
+
+/* Inline emphasis as React elements; text is never parsed as HTML */
+function renderInline(text = "") {
+  return parseInline(text).map((segment, i) => {
+    if (segment.bold) return <strong key={i}>{segment.text}</strong>;
+    if (segment.italic) return <em key={i}>{segment.text}</em>;
+    return segment.text;
+  });
+}
 
 interface ArticleContentProps {
   article: Announcement;
@@ -76,7 +86,7 @@ export function ArticleContent({ article, relatedArticles }: ArticleContentProps
             if (block.type === "heading") {
               return (
                 <h4 key={i} className={styles.contentHeading}>
-                  {block.text}
+                  {renderInline(block.text)}
                 </h4>
               );
             }
@@ -84,8 +94,23 @@ export function ArticleContent({ article, relatedArticles }: ArticleContentProps
             if (block.type === "paragraph") {
               return (
                 <p key={i} className={styles.contentParagraph}>
-                  {block.text}
+                  {renderInline(block.text)}
                 </p>
+              );
+            }
+
+            if (block.type === "list" && block.items) {
+              const items = block.items.map((item, j) => (
+                <li key={j}>{renderInline(item)}</li>
+              ));
+              return block.ordered ? (
+                <ol key={i} start={block.start} className={styles.contentList}>
+                  {items}
+                </ol>
+              ) : (
+                <ul key={i} className={styles.contentList}>
+                  {items}
+                </ul>
               );
             }
 

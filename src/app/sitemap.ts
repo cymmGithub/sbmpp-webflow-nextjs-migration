@@ -11,14 +11,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/dokumenty`, lastModified: new Date(), priority: 0.7 },
     { url: `${BASE_URL}/ogloszenia`, lastModified: new Date(), priority: 0.7 },
     {
-      url: `${BASE_URL}/ogloszenia/jubileusz`,
+      url: `${BASE_URL}/ogloszenia/walne-zgromadzenie`,
       lastModified: new Date(),
       priority: 0.6,
     },
     {
-      url: `${BASE_URL}/ogloszenia/nowy-rok-2026`,
+      url: `${BASE_URL}/ogloszenia/jubileusz`,
       lastModified: new Date(),
-      priority: 0.5,
+      priority: 0.6,
     },
     {
       url: `${BASE_URL}/schemat-organizacyjny`,

@@ -1,8 +1,12 @@
+/* `text` and list `items` support inline `**bold**` and `_italic_` (see richText.ts) */
 export interface ContentBlock {
-  type: "paragraph" | "heading" | "image";
+  type: "paragraph" | "heading" | "image" | "list";
   text?: string;
   src?: string;
   alt?: string;
+  ordered?: boolean;
+  start?: number;
+  items?: string[];
 }
 
 export interface Announcement {
@@ -18,10 +22,127 @@ export interface Announcement {
 
 export const announcements: Announcement[] = [
   {
+    slug: "walne-zgromadzenie",
+    title: "Walne Zgromadzenie",
+    date: "01.01.2026",
+    author: "Zarząd SBMPP",
+    description:
+      "Zawiadomienie o Walnym Zgromadzeniu SBMPP w Lublinie dnia 29 czerwca 2026 r. o godz. 16.30",
+    bannerImage: "/images/ogloszenia/walne-zgromadzenie.jpg",
+    content: [
+      {
+        type: "paragraph",
+        text: "Na podstawie § 53 i § 55ust. 1 Statutu Spółdzielni Zarząd zwołuje **nadzień 29 czerwca 2026 r. o godz. 16.30** Walne Zgromadzenie Członków Spółdzielni Budowlano–Mieszkaniowej Pracowników Państwowych w Lublinie, które odbędzie się w Sali Konferencyjnej **budynku Polskich Kolei Państwowych, ul. Okopowa 5, I piętro.**",
+      },
+      {
+        type: "paragraph",
+        text: "**Porządek obrad**",
+      },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Otwarcie zebrania i wybór Prezydium.",
+          "Wybór komisji:",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "a) mandatowo–skrutacyjnej,",
+      },
+      {
+        type: "paragraph",
+        text: "b) uchwał i wniosków",
+      },
+      {
+        type: "list",
+        ordered: true,
+        start: 3,
+        items: [
+          "Sprawdzenie przez Przewodniczącego Zgromadzenia czy Walne Zgromadzenie zostało \u00a0zwołane zgodnie z przepisami Prawa spółdzielczego i Statutu.",
+          "Odczytanie listy pełnomocnictw.",
+          "Przyjęcie porządku obrad.",
+          "Przyjęcie protokołu z poprzedniego Walnego Zgromadzenia.",
+          "Sprawozdanie z działalności Zarządu Spółdzielni za 2025 r.",
+          "Informacja z realizacji wniosków przyjętych na poprzednim Walnym Zgromadzeniu.",
+          "Sprawozdanie z wyników finansowych Spółdzielni za rok 2025.",
+          "Przedstawienie sprawozdania Rady Nadzorczej za rok 2025.",
+          "Dyskusja dotycząca pkt. 6, 7, 8, 9 i 10.",
+          "Podjęcie uchwał w następujących sprawach:",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "a) zatwierdzenia sprawozdaniaZarządu Spółdzielni z działalności za 2025r.",
+      },
+      {
+        type: "paragraph",
+        text: "b) zatwierdzeniasprawozdania finansowego za \u00a02025 r.",
+      },
+      {
+        type: "paragraph",
+        text: "c) zatwierdzenia sprawozdaniaRady Nadzorczej za 2025 r.",
+      },
+      {
+        type: "paragraph",
+        text: "d) podziału nadwyżki przychodu nad kosztami \u00a0za 2025 r.",
+      },
+      {
+        type: "paragraph",
+        text: "e) udzielenia absolutoriumczłonkom Zarządu Spółdzielni za 2025 r.",
+      },
+      {
+        type: "paragraph",
+        text: "f) zmian w Statucie.",
+      },
+      {
+        type: "paragraph",
+        text: "g) zmian w RegulaminieRady Nadzorczej Spółdzielni Budowlano-Mieszkaniowej Pracowników Państwowych w Lublinie.",
+      },
+      {
+        type: "paragraph",
+        text: "13. \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Wybór członków Rady Nadzorczej.",
+      },
+      {
+        type: "paragraph",
+        text: "14. \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Przedstawienie zgłoszonych w toku zebrania wniosków.",
+      },
+      {
+        type: "paragraph",
+        text: "15. \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Sprawozdanie komisji mandatowo – skrutacyjnej.",
+      },
+      {
+        type: "paragraph",
+        text: "16. \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Sprawozdanie komisji uchwał i wniosków.",
+      },
+      {
+        type: "paragraph",
+        text: "17. \u00a0\u00a0\u00a0\u00a0\u00a0 \u00a0\u00a0Zakończenie obrad.",
+      },
+      {
+        type: "paragraph",
+        text: "**Uwaga:** Wszelkie sprawozdania \u00a0i projekty uchwał, o których mowa \u00a0w art. 89ustawy \u00a0Prawo spółdzielcze oraz art. 8³ ust. 6 i ust. 10 zdanie 2 ustawy o spółdzielniach \u00a0mieszkaniowych, a które będąprzedmiotem obrad, wykłada się w biurze Spółdzielni przy ul.Granicznej 23 w Lublinie, na 14 dni przed terminem WalnegoZgromadzenia. Każdy członek spółdzielni ma prawo zapoznać się ztymi dokumentami.\n\n\nW sekcji **Dokumenty** pod hasłem **\"Wzory\"** udostępniliśmy wymagane dokumenty: pełnomocnictwo oraz oświadczenie pełnomocnika. Pobierz je, aby wziąć udział w obradach lub ustanowić pełnomocnika.",
+      },
+      {
+        type: "paragraph",
+        text: "\u200d",
+      },
+      {
+        type: "paragraph",
+        text: "Z wyrazami szacunku,",
+      },
+      {
+        type: "paragraph",
+        text: "_Administracja SBMPP_",
+      },
+    ],
+    relatedSlugs: ["jubileusz"],
+  },
+  {
     slug: "jubileusz",
     title: "Jubileusz 100-lecia",
     date: "01.01.2026",
-    author: "SBMPP",
+    author: "Zarząd SBMPP",
     description: "100 lat tradycji, bezpieczeństwa i wspólnoty",
     bannerImage: "/images/ogloszenia/jubileusz-100.jpg",
     content: [
@@ -84,7 +205,7 @@ export const announcements: Announcement[] = [
       },
       {
         type: "paragraph",
-        text: "Zadbano także o wypoczynek. Spółdzielnia kupiła również z państwowego majątku Ruda Czechowska pod Puławami 33 parcele o powierzchni od 1 500 do 2 000 m2 na letniskową kolonię urzędniczą, które przydzielono członkom. Było to odzwierciedlenie stylu życia przedwojennej inteligencji, która ceniła kontakt z naturą. Działki te zostały zabudowane z funduszów własnych zainteresowanych członków. Jak wynika z powyższego, działalność spółdzielni nie ograniczała się tylko do budowy domów mieszkalnych, ale kreowała cały styl życia swoich członków.",
+        text: "Zadbano także o wypoczynek. Spółdzielnia kupiła również z państwowego majątku Ruda Czechowska pod Puławami 33 parcele o powierzchni od 1 500 do 2 000 m2 na letniskową kolonię urzędniczą, które przydzielono członkom. Było to odzwierciedleniem stylu życia przedwojennej inteligencji, która ceniła kontakt z naturą. Działki te zostały zabudowane z funduszów własnych zainteresowanych członków. Jak wynika z powyższego, działalność spółdzielni nie ograniczała się tylko do budowy domów mieszkalnych, ale kreowała cały styl życia swoich członków.",
       },
       {
         type: "heading",
@@ -124,22 +245,6 @@ export const announcements: Announcement[] = [
         text: "Ostatni budynek oddany był do użytku w 2000 r. Data ta wyznacza koniec ery inwestycyjnej. Od tego czasu Spółdzielnia, z uwagi na brak placów pod budowę w ścisłym śródmieściu Lublina, zajmuje się jedynie administrowaniem wybudowanych do tej pory budynków. Dziś jej rola polega na dbałości o obecne zasoby mieszkaniowe, które stanowią nie tylko majątek członków, ale są też żywym pomnikiem historii lubelskiej architektury i samorządności.",
       },
     ],
-    relatedSlugs: ["nowy-rok-2026"],
-  },
-  {
-    slug: "nowy-rok-2026",
-    title: "Życzenia Nowy Rok 2026",
-    date: "31.12.2025",
-    author: "SBMPP",
-    description:
-      "Drodzy Mieszkańcy, Życzymy, aby te Święta wypełniły Wasze domy spokojem i radością. Niech nadchodzący Nowy Rok 2026 przyniesie wiele zdrowia i pomyślności w rodzinnym gronie.",
-    bannerImage: "/images/ogloszenia/zyczenia-2026.jpg",
-    content: [
-      {
-        type: "paragraph",
-        text: "Drodzy Mieszkańcy, Życzymy, aby te Święta wypełniły Wasze domy spokojem i radością. Niech nadchodzący Nowy Rok 2026 przyniesie wiele zdrowia i pomyślności w rodzinnym gronie.",
-      },
-    ],
-    relatedSlugs: ["jubileusz"],
+    relatedSlugs: ["walne-zgromadzenie"],
   },
 ];

@@ -15,9 +15,8 @@ export default function PrzetargiPage() {
         <div className={styles.header}>
           <h1 className={styles.heading}>Postępowania przetargowe</h1>
           <p className={styles.subtitle}>
-            Poniżej znajdują się aktualne postępowania przetargowe prowadzone
-            przez Spółdzielnię Budowlano-Mieszkaniową Pracowników Państwowych
-            w Lublinie. Zapoznaj się z dokumentacją i złóż swoją ofertę.
+            Poniżej znajdują się szczegółowe wymagania, terminy oraz
+            dokumentacja niezbędna do złożenia oferty.
           </p>
           <div className={styles.doubleRule} aria-hidden="true" />
         </div>

@@ -31,7 +31,7 @@ export const timelineItems: TimelineItem[] = [
       "Na czele organizacji stanęli ludzie cieszący się powszechnym szacunkiem. Pierwszym prezesem zarządu był inż. Adam Kaniowski, sekretarzem dr Wiktor Horodyski, skarbnikiem Lucjan Pełczyński. W skład Rady Nadzorczej Stowarzyszenia wchodzili: Stanisław Mostowski, Bronisław Szwarczyk, Roman Skalski, Stanisław Szramowicz i inni.",
     photos: [
       {
-        title: "Tak to się zaczęło…",
+        title: "Tak to się zaczęło...",
         image: "/images/historia/statut-framed.avif",
         lightboxImage: "/images/historia/statut-1.jpg",
         caption:
