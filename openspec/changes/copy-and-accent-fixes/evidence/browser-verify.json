@@ -1,0 +1,132 @@
+{
+ "desktop": {
+  "notFound": {
+   "status": 404,
+   "h1": "404",
+   "h2": "Nie znaleziono",
+   "p": "Strona której szukasz nie istnieje",
+   "link": {
+    "textContent": "Strona główna",
+    "innerText": "STRONA GŁÓWNA",
+    "href": "/",
+    "transform": "uppercase",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(10, 10, 10)",
+    "weight": "400",
+    "padding": "16px 32px",
+    "radius": "0px",
+    "contrast": 19.8
+   },
+   "oldCopyGone": true
+  },
+  "kontakt": [
+   {
+    "text": "LPEC zgłoszenia nieprawidłowości c.o. i c.w.u",
+    "color": "rgb(125, 92, 30)",
+    "bg": "rgb(235, 233, 210)",
+    "bgEl": "DIV.page_contactList__w6rXX",
+    "contrast": 5,
+    "hue": 39.2,
+    "hueRef": 39.8,
+    "bgImages": []
+   }
+  ],
+  "historia": [
+   {
+    "text": "Źródło",
+    "color": "rgb(74, 155, 230)",
+    "bg": "rgb(22, 22, 22)",
+    "bgEl": "SECTION.page_timelineSection__mFnTT",
+    "contrast": 6.14,
+    "hue": 208.8,
+    "hueRef": 208.1,
+    "bgImages": []
+   }
+  ],
+  "walne": {
+   "status": 200,
+   "missing": [],
+   "stillBad": [],
+   "camelHits": []
+  },
+  "dokumenty": {
+   "status": 200,
+   "pelnomocnictwaTitle": true,
+   "typoGone": true,
+   "unhyphenated": 0,
+   "hyphenated": 18,
+   "completions": {
+    "monitoring": true,
+    "przetargi": true,
+    "fotowoltaika": true
+   },
+   "statutes": 4,
+   "titleVisible": true
+  }
+ },
+ "mobile": {
+  "notFound": {
+   "status": 404,
+   "h1": "404",
+   "h2": "Nie znaleziono",
+   "p": "Strona której szukasz nie istnieje",
+   "link": {
+    "textContent": "Strona główna",
+    "innerText": "STRONA GŁÓWNA",
+    "href": "/",
+    "transform": "uppercase",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(10, 10, 10)",
+    "weight": "400",
+    "padding": "16px 32px",
+    "radius": "0px",
+    "contrast": 19.8
+   },
+   "oldCopyGone": true
+  },
+  "kontakt": [
+   {
+    "text": "LPEC zgłoszenia nieprawidłowości c.o. i c.w.u",
+    "color": "rgb(125, 92, 30)",
+    "bg": "rgb(235, 233, 210)",
+    "bgEl": "DIV.page_contactList__w6rXX",
+    "contrast": 5,
+    "hue": 39.2,
+    "hueRef": 39.8,
+    "bgImages": []
+   }
+  ],
+  "historia": [
+   {
+    "text": "Źródło",
+    "color": "rgb(74, 155, 230)",
+    "bg": "rgb(22, 22, 22)",
+    "bgEl": "SECTION.page_timelineSection__mFnTT",
+    "contrast": 6.14,
+    "hue": 208.8,
+    "hueRef": 208.1,
+    "bgImages": []
+   }
+  ],
+  "walne": {
+   "status": 200,
+   "missing": [],
+   "stillBad": [],
+   "camelHits": []
+  },
+  "dokumenty": {
+   "status": 200,
+   "pelnomocnictwaTitle": true,
+   "typoGone": true,
+   "unhyphenated": 0,
+   "hyphenated": 18,
+   "completions": {
+    "monitoring": true,
+    "przetargi": true,
+    "fotowoltaika": true
+   },
+   "statutes": 4,
+   "titleVisible": true
+  }
+ }
+}

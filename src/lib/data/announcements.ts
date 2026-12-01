@@ -32,7 +32,7 @@ export const announcements: Announcement[] = [
     content: [
       {
         type: "paragraph",
-        text: "Na podstawie § 53 i § 55ust. 1 Statutu Spółdzielni Zarząd zwołuje **nadzień 29 czerwca 2026 r. o godz. 16.30** Walne Zgromadzenie Członków Spółdzielni Budowlano–Mieszkaniowej Pracowników Państwowych w Lublinie, które odbędzie się w Sali Konferencyjnej **budynku Polskich Kolei Państwowych, ul. Okopowa 5, I piętro.**",
+        text: "Na podstawie § 53 i § 55 ust. 1 Statutu Spółdzielni Zarząd zwołuje **na dzień 29 czerwca 2026 r. o godz. 16.30** Walne Zgromadzenie Członków Spółdzielni Budowlano–Mieszkaniowej Pracowników Państwowych w Lublinie, które odbędzie się w Sali Konferencyjnej **budynku Polskich Kolei Państwowych, ul. Okopowa 5, I piętro.**",
       },
       {
         type: "paragraph",
@@ -73,15 +73,15 @@ export const announcements: Announcement[] = [
       },
       {
         type: "paragraph",
-        text: "a) zatwierdzenia sprawozdaniaZarządu Spółdzielni z działalności za 2025r.",
+        text: "a) zatwierdzenia sprawozdania Zarządu Spółdzielni z działalności za 2025 r.",
       },
       {
         type: "paragraph",
-        text: "b) zatwierdzeniasprawozdania finansowego za \u00a02025 r.",
+        text: "b) zatwierdzenia sprawozdania finansowego za \u00a02025 r.",
       },
       {
         type: "paragraph",
-        text: "c) zatwierdzenia sprawozdaniaRady Nadzorczej za 2025 r.",
+        text: "c) zatwierdzenia sprawozdania Rady Nadzorczej za 2025 r.",
       },
       {
         type: "paragraph",
@@ -89,7 +89,7 @@ export const announcements: Announcement[] = [
       },
       {
         type: "paragraph",
-        text: "e) udzielenia absolutoriumczłonkom Zarządu Spółdzielni za 2025 r.",
+        text: "e) udzielenia absolutorium członkom Zarządu Spółdzielni za 2025 r.",
       },
       {
         type: "paragraph",
@@ -97,7 +97,7 @@ export const announcements: Announcement[] = [
       },
       {
         type: "paragraph",
-        text: "g) zmian w RegulaminieRady Nadzorczej Spółdzielni Budowlano-Mieszkaniowej Pracowników Państwowych w Lublinie.",
+        text: "g) zmian w Regulaminie Rady Nadzorczej Spółdzielni Budowlano-Mieszkaniowej Pracowników Państwowych w Lublinie.",
       },
       {
         type: "paragraph",
@@ -121,7 +121,7 @@ export const announcements: Announcement[] = [
       },
       {
         type: "paragraph",
-        text: "**Uwaga:** Wszelkie sprawozdania \u00a0i projekty uchwał, o których mowa \u00a0w art. 89ustawy \u00a0Prawo spółdzielcze oraz art. 8³ ust. 6 i ust. 10 zdanie 2 ustawy o spółdzielniach \u00a0mieszkaniowych, a które będąprzedmiotem obrad, wykłada się w biurze Spółdzielni przy ul.Granicznej 23 w Lublinie, na 14 dni przed terminem WalnegoZgromadzenia. Każdy członek spółdzielni ma prawo zapoznać się ztymi dokumentami.\n\n\nW sekcji **Dokumenty** pod hasłem **\"Wzory\"** udostępniliśmy wymagane dokumenty: pełnomocnictwo oraz oświadczenie pełnomocnika. Pobierz je, aby wziąć udział w obradach lub ustanowić pełnomocnika.",
+        text: "**Uwaga:** Wszelkie sprawozdania \u00a0i projekty uchwał, o których mowa \u00a0w art. 89 ustawy \u00a0Prawo spółdzielcze oraz art. 8³ ust. 6 i ust. 10 zdanie 2 ustawy o spółdzielniach \u00a0mieszkaniowych, a które będą przedmiotem obrad, wykłada się w biurze Spółdzielni przy ul. Granicznej 23 w Lublinie, na 14 dni przed terminem Walnego Zgromadzenia. Każdy członek spółdzielni ma prawo zapoznać się z tymi dokumentami.\n\n\nW sekcji **Dokumenty** pod hasłem **\"Wzory\"** udostępniliśmy wymagane dokumenty: pełnomocnictwo oraz oświadczenie pełnomocnika. Pobierz je, aby wziąć udział w obradach lub ustanowić pełnomocnika.",
       },
       {
         type: "paragraph",
