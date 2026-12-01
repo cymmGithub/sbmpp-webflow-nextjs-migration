@@ -1,133 +1,104 @@
+/*
+ * Schemat Organizacyjny — document-like org chart.
+ * Measured from the original Webflow page at 1440px:
+ *   section padding 128px 0 64px, h1 48px/700 left-aligned,
+ *   white board with 3px black frame, inner boxes 2px black,
+ *   member text 16px/24px "Name - Role", dotted Komisja box.
+ */
+
 .section {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
   width: 100%;
-  padding-top: 12.5rem;
-  padding-bottom: 5rem;
+  padding-top: 8rem;
+  padding-bottom: 4rem;
 }
 
 .header {
-  text-align: center;
-  margin-bottom: 3rem;
+  text-align: left;
+  margin-top: 3.75rem;
+  margin-bottom: 3.5rem;
 }
 
 .heading {
-  font-size: 3.5rem;
-  line-height: 1.07em;
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1.2em;
 }
 
-/* Org chart */
-.orgChart {
-  width: 100%;
-  max-width: 64rem;
-  margin: 0 auto;
+/* Outer chart board */
+.chartBoard {
   display: flex;
   flex-direction: column;
   align-items: center;
+  width: 100%;
+  padding: 2.5rem;
+  background-color: #fff;
+  border: 3px solid #000;
 }
 
 .orgBox {
   width: 100%;
-  border: 2px solid var(--color-text-primary);
-  background-color: var(--color-tan-darker);
+  padding: 1.25rem;
+  border: 2px solid #000;
 }
 
-.orgBoxHeading {
-  background-color: var(--color-action);
-  color: var(--color-tan-light);
+.boxHeading {
+  font-size: 1.7rem;
+  font-weight: 600;
+  line-height: 1.5rem;
   text-align: center;
-  font-size: 1.25rem;
-  font-weight: 700;
-  padding: 1rem 1.5rem;
-  letter-spacing: 0.03em;
+  margin-bottom: 1.25rem;
 }
 
-.orgBoxContent {
-  padding: 2rem 1.5rem;
-}
-
-/* Members grid */
 .membersGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
-.memberCard {
-  text-align: center;
-  padding: 0.75rem;
-}
-
-.memberName {
+.memberText {
   font-size: 1rem;
-  font-weight: 700;
-  margin-bottom: 0.25rem;
-  color: var(--color-text-primary);
-}
-
-.memberRole {
-  font-size: 0.875rem;
-  color: var(--color-text-medium);
-}
-
-/* Komisja Rewizyjna subsection */
-.komisjaSection {
-  margin-top: 2rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--color-grey-mid);
-}
-
-.komisjaHeading {
+  line-height: 1.5rem;
   text-align: center;
-  font-size: 1rem;
+  margin: 0;
+}
+
+.komisjaBox {
+  border: 1px dotted #000;
+  padding: 5px;
+}
+
+.komisjaTitle {
+  font-size: 1.2rem;
   font-weight: 700;
-  margin-bottom: 1rem;
-  color: var(--color-text-primary);
 }
 
-.komisjaGrid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
-}
-
-/* Connector */
 .connector {
   width: 3px;
-  height: 3rem;
+  height: 2.5rem;
   background-color: var(--color-text-primary);
-}
-
-/* Zarzad details */
-.memberSeparator {
-  color: var(--color-text-light);
-  font-size: 0.8rem;
-  margin: 0.25rem 0;
-  letter-spacing: 0.05em;
-}
-
-.memberDetails {
-  font-size: 0.8rem;
-  line-height: 1.4em;
-  color: var(--color-text-medium);
-  white-space: pre-line;
 }
 
 @media screen and (max-width: 991px) {
   .section {
-    padding-top: 10rem;
+    padding-top: 6rem;
+  }
+
+  .header {
+    margin-top: 2.5rem;
   }
 }
 
 @media screen and (max-width: 767px) {
   .section {
-    padding-top: 8rem;
+    padding-top: 5rem;
   }
 
   .heading {
     font-size: 2.5rem;
+  }
+
+  .chartBoard {
+    padding: 1.25rem;
   }
 
   .membersGrid {
@@ -135,12 +106,7 @@
     gap: 1rem;
   }
 
-  .komisjaGrid {
-    grid-template-columns: 1fr;
-    gap: 0.75rem;
-  }
-
-  .orgBoxContent {
-    padding: 1.5rem 1rem;
+  .membersGrid > div:empty {
+    display: none;
   }
 }

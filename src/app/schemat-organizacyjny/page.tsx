@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import {
   radaNadzorcza,
   komisjaRewizyjna,
@@ -12,6 +13,13 @@ export const metadata: Metadata = {
     "Schemat organizacyjny Spółdzielni Budowlano-Mieszkaniowej Pracowników Państwowych w Lublinie. Rada Nadzorcza, Komisja Rewizyjna i Zarząd SBMPP.",
 };
 
+/* Column split of Rada Nadzorcza members, mirroring the original layout */
+const radaColumns = [
+  radaNadzorcza.slice(0, 3),
+  radaNadzorcza.slice(3, 5),
+  radaNadzorcza.slice(5, 7),
+];
+
 export default function SchematOrganizacyjnyPage() {
   return (
     <section className={styles.section}>
@@ -20,55 +28,37 @@ export default function SchematOrganizacyjnyPage() {
           <h1 className={styles.heading}>Schemat Organizacyjny</h1>
         </div>
 
-        <div className={styles.orgChart}>
+        <div className={styles.chartBoard}>
           {/* Rada Nadzorcza */}
           <div className={styles.orgBox}>
-            <div className={styles.orgBoxHeading}>RADA NADZORCZA SBMPP</div>
-            <div className={styles.orgBoxContent}>
-              <div className={styles.membersGrid}>
-                {/* Column 1 */}
-                <div>
-                  {radaNadzorcza.slice(0, 3).map((member) => (
-                    <div key={member.name} className={styles.memberCard}>
-                      <div className={styles.memberName}>{member.name}</div>
-                      <div className={styles.memberRole}>{member.role}</div>
-                    </div>
+            <div className={styles.boxHeading}>RADA&nbsp;NADZORCZA&nbsp;SBMPP</div>
+            <div className={styles.membersGrid}>
+              {radaColumns.map((column, c) => (
+                <p key={c} className={styles.memberText}>
+                  {column.map((member, i) => (
+                    <Fragment key={member.name}>
+                      {i > 0 && <br />}
+                      <strong>{member.name}</strong> - {member.role}
+                    </Fragment>
                   ))}
-                </div>
-                {/* Column 2 */}
-                <div>
-                  {radaNadzorcza.slice(3, 5).map((member) => (
-                    <div key={member.name} className={styles.memberCard}>
-                      <div className={styles.memberName}>{member.name}</div>
-                      <div className={styles.memberRole}>{member.role}</div>
-                    </div>
-                  ))}
-                </div>
-                {/* Column 3 */}
-                <div>
-                  {radaNadzorcza.slice(5, 7).map((member) => (
-                    <div key={member.name} className={styles.memberCard}>
-                      <div className={styles.memberName}>{member.name}</div>
-                      <div className={styles.memberRole}>{member.role}</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
+                </p>
+              ))}
 
-              {/* Komisja Rewizyjna */}
-              <div className={styles.komisjaSection}>
-                <div className={styles.komisjaHeading}>
-                  Komisja Rewizyjna Rady Nadzorczej
-                </div>
-                <div className={styles.komisjaGrid}>
+              <div />
+              <div className={styles.komisjaBox}>
+                <p className={styles.memberText}>
+                  <strong className={styles.komisjaTitle}>
+                    Komisja Rewizyjna Rady Nadzorczej
+                  </strong>
                   {komisjaRewizyjna.map((member) => (
-                    <div key={member.name} className={styles.memberCard}>
-                      <div className={styles.memberName}>{member.name}</div>
-                      <div className={styles.memberRole}>{member.role}</div>
-                    </div>
+                    <Fragment key={member.name}>
+                      <br />
+                      {member.name} - {member.role}
+                    </Fragment>
                   ))}
-                </div>
+                </p>
               </div>
+              <div />
             </div>
           </div>
 
@@ -77,24 +67,27 @@ export default function SchematOrganizacyjnyPage() {
 
           {/* Zarząd */}
           <div className={styles.orgBox}>
-            <div className={styles.orgBoxHeading}>ZARZĄD SBMPP</div>
-            <div className={styles.orgBoxContent}>
-              <div className={styles.membersGrid}>
-                {zarzad.map((member) => (
-                  <div key={member.name} className={styles.memberCard}>
-                    <div className={styles.memberName}>{member.name}</div>
-                    <div className={styles.memberRole}>{member.role}</div>
-                    {member.details && (
-                      <>
-                        <div className={styles.memberSeparator}>----------</div>
-                        <div className={styles.memberDetails}>
-                          {member.details}
-                        </div>
-                      </>
-                    )}
-                  </div>
-                ))}
-              </div>
+            <div className={styles.boxHeading}>ZARZĄD SBMPP</div>
+            <div className={styles.membersGrid}>
+              {zarzad.map((member) => (
+                <p key={member.name} className={styles.memberText}>
+                  <strong>{member.name}</strong>
+                  <br />
+                  {member.role}
+                  {member.details && (
+                    <>
+                      <br />
+                      -----------
+                      {member.details.split("\n").map((line) => (
+                        <Fragment key={line}>
+                          <br />
+                          {line}
+                        </Fragment>
+                      ))}
+                    </>
+                  )}
+                </p>
+              ))}
             </div>
           </div>
         </div>

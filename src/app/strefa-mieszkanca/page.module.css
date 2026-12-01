@@ -1,138 +1,117 @@
-.section {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  padding-top: 12.5rem;
-  padding-bottom: 5rem;
-}
+/*
+ * Strefa Mieszkańca — full-viewport split login section.
+ * Measured from the original Webflow page at 1440px:
+ *   100vh grid 50/50, dark photo panel #302F2D, beige right panel
+ *   #EBE9D2, white card 480px with 1px black border and 48px padding,
+ *   centered 19.2px/28.8px text, black uppercase login button.
+ *   The page has no footer on the original site.
+ */
 
-.grid {
+.section {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 4rem;
-  align-items: center;
+  min-height: 100vh;
+  background-color: var(--color-tan-darker);
 }
 
-.imageWrapper {
-  width: 100%;
-  overflow: hidden;
+.imagePanel {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--color-text-primary);
+  padding: 8.5rem 3rem 3rem;
 }
 
 .heroImage {
-  width: 100%;
+  width: 424px;
+  max-width: 100%;
   height: auto;
-  object-fit: cover;
 }
 
-.infoCard {
-  background-color: var(--color-tan-darker);
-  border: 1px solid var(--color-grey-mid);
-  padding: 3rem 2.5rem;
+.cardPanel {
   display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
+  justify-content: center;
+  align-items: center;
+  padding: 8.5rem 3rem 3rem;
 }
 
-.infoHeading {
-  font-size: 2rem;
-  font-weight: 600;
-  line-height: 1.2em;
-  color: var(--color-text-primary);
+.card {
+  width: 100%;
+  max-width: 480px;
+  background-color: #fff;
+  border: 1px solid #000;
+  padding: 3rem;
+  margin-bottom: 15px;
+  display: grid;
+  row-gap: 24px;
 }
 
-.infoText {
-  font-size: 1.05rem;
-  line-height: 1.6em;
-  color: var(--color-text-medium);
-  margin-bottom: 0;
+.cardText {
+  font-size: 1.2rem;
+  line-height: 1.5em;
+  text-align: center;
+  color: #000;
+  margin: 0;
+}
+
+.greyText {
+  color: #49494b;
+}
+
+.buttonWrap {
+  display: flex;
+  justify-content: center;
 }
 
 .loginButton {
-  display: inline-flex;
+  display: flex;
   justify-content: center;
   align-items: center;
-  background-color: var(--color-action);
-  color: var(--color-tan-light);
+  background-color: #000;
+  color: #fff;
   font-size: 1rem;
   font-weight: 600;
+  line-height: 1.5em;
   text-transform: uppercase;
   padding: 1rem 2rem;
-  border: 1.5px solid transparent;
+  border: 1px solid var(--color-text-medium);
   text-decoration: none;
   transition: background-color 0.2s;
-  align-self: flex-start;
 }
 
 .loginButton:hover {
-  background-color: var(--color-action-hover);
-  color: var(--color-tan-light);
+  background-color: var(--color-text-primary);
+  color: #fff;
 }
 
-.contactInfo {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--color-grey-mid);
-}
-
-.contactLabel {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--color-text-primary);
-}
-
-.contactItem {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.95rem;
-  color: var(--color-text-medium);
-}
-
-.contactIcon {
-  width: 1.1rem;
-  height: 1.1rem;
-  flex-shrink: 0;
-  color: var(--color-text-primary);
-}
-
-.contactLink {
-  color: var(--color-action);
-  text-decoration: none;
-  font-family: var(--font-body);
-  font-weight: 300;
-  transition: opacity 0.2s;
-}
-
-.contactLink:hover {
-  opacity: 0.8;
-  text-decoration: underline;
+.phone {
+  color: #000;
 }
 
 @media screen and (max-width: 991px) {
   .section {
-    padding-top: 10rem;
+    grid-template-columns: 1fr;
   }
 
-  .grid {
-    grid-template-columns: 1fr;
-    gap: 2rem;
+  .imagePanel {
+    padding: 7.5rem 2rem 2rem;
+  }
+
+  .heroImage {
+    width: 320px;
+  }
+
+  .cardPanel {
+    padding: 2rem;
   }
 }
 
 @media screen and (max-width: 767px) {
-  .section {
-    padding-top: 8rem;
-  }
-
-  .infoCard {
+  .card {
     padding: 2rem 1.5rem;
   }
 
-  .infoHeading {
-    font-size: 1.5rem;
+  .cardText {
+    font-size: 1.05rem;
   }
 }

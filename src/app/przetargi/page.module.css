@@ -9,46 +9,58 @@
 }
 
 .header {
-  text-align: center;
-  max-width: 60rem;
-  margin: 0 auto 4rem;
+  text-align: left;
+  width: 100%;
+  margin: 0 0 3rem;
 }
 
 .heading {
-  font-size: 3.5rem;
-  line-height: 1.07em;
-  margin-bottom: 1rem;
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1.2em;
+  margin-bottom: 0.75rem;
 }
 
 .subtitle {
-  font-size: 1.125rem;
-  line-height: 1.5em;
+  font-size: 1.2rem;
+  line-height: 1.4em;
   color: var(--color-text-medium);
+  max-width: 50rem;
+  margin-bottom: 1.75rem;
 }
 
-/* Tender card */
+/* Classic gazette double rule (matches /ogloszenia) */
+.doubleRule {
+  border-top: 3px solid var(--color-pure-black);
+  border-bottom: 1px solid var(--color-pure-black);
+  height: 5px;
+}
+
+/* Tender card — official notice document */
 .tenderCard {
-  background-color: var(--color-tan-darker);
-  border: 1px solid var(--color-grey-mid);
-  border-radius: 0;
+  background-color: #fff;
+  border: 1px solid #000;
   padding: 2.5rem;
   margin-bottom: 3rem;
   text-align: left;
 }
 
+/* Deadline as an ink-stamp tag */
 .tenderBadge {
   display: inline-block;
-  background-color: var(--color-green-dark);
-  color: var(--color-tan-light);
-  font-size: 0.875rem;
+  color: #8b1212;
+  border: 1px solid #8b1212;
+  background: none;
+  font-size: 0.8rem;
   font-weight: 600;
-  padding: 0.4rem 1rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 0.45rem 0.9rem;
   margin-bottom: 1.5rem;
-  letter-spacing: 0.02em;
 }
 
 .tenderTitle {
-  font-size: 1.5rem;
+  font-size: 1.6rem;
   font-weight: 600;
   line-height: 1.3em;
   margin-bottom: 1.5rem;
@@ -58,7 +70,7 @@
 .tenderDescription {
   list-style: disc;
   padding-left: 1.5rem;
-  margin-bottom: 2rem;
+  margin-bottom: 2.5rem;
 }
 
 .tenderDescription li {
@@ -68,30 +80,44 @@
   margin-bottom: 0.75rem;
 }
 
-/* Attachments section */
+.tenderDescription li::marker {
+  color: #7b6e4c;
+}
+
+/* Attachments section — beige document panel */
 .attachmentsCard {
-  background-color: var(--color-pure-black);
-  color: var(--color-tan-light);
-  padding: 2.5rem;
-  border-radius: 0;
+  background-color: var(--color-tan-darker);
+  border: 1px solid #000;
+  padding: 2rem;
 }
 
 .attachmentsHeading {
-  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  font-size: 0.8rem;
   font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-text-medium);
   margin-bottom: 1.5rem;
-  color: var(--color-tan-light);
+}
+
+.attachmentsHeading::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--color-grey-dark);
 }
 
 .attachmentsGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
+  gap: 1.5rem;
 }
 
 .attachmentCard {
-  background-color: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: #fff;
+  border: 1px solid #000;
   padding: 1.5rem;
   display: flex;
   flex-direction: column;
@@ -103,14 +129,19 @@
   width: 100%;
   height: auto;
   margin-bottom: 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--color-grey-mid);
 }
 
 .attachmentTitle {
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   font-weight: 600;
   margin-bottom: 1rem;
-  color: var(--color-tan-light);
+  color: var(--color-text-primary);
+}
+
+/* Pin actions to the card bottom so rows of cards align */
+.attachmentCard .buttonGroup {
+  margin-top: auto;
 }
 
 .buttonGroup {
@@ -145,13 +176,13 @@
 }
 
 .downloadButton {
-  background-color: var(--color-tan-light);
-  color: var(--color-pure-black);
+  background-color: var(--color-action);
+  color: var(--color-tan-light);
 }
 
 .downloadButton:hover {
   opacity: 0.85;
-  color: var(--color-pure-black);
+  color: var(--color-tan-light);
 }
 
 /* No tenders fallback */

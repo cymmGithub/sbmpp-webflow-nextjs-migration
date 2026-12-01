@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import { ContactForm } from "@/components/ui/ContactForm";
 import { EmailIcon } from "@/components/icons/EmailIcon";
 import { PhoneIcon } from "@/components/icons/PhoneIcon";
@@ -18,7 +19,7 @@ export default function KontaktPage() {
         <div className={styles.sideContainer}>
           <h1 className={styles.heading}>Kontakt</h1>
           <p className={styles.paragraph}>
-            Skontaktuj się z nami wypełniając formularz lub zadzwoń bezprośrednio,
+            Skontaktuj się z nami wypełniając formularz lub zadzwoń bezpośrednio,
             godziny pracy biura:
           </p>
           {officeHours.map((h) => (
@@ -52,18 +53,24 @@ export default function KontaktPage() {
 
           <div className={styles.contactList}>
             <div className={styles.contactItem}>
-              <strong>{emergencyNumbers.title}</strong>
+              <strong className={styles.alarmTitle}>
+                {emergencyNumbers.title}
+              </strong>
             </div>
             {emergencyNumbers.sections.map((section, i) => (
-              <div key={i}>
+              <Fragment key={i}>
                 {section.title && (
-                  <div className={styles.sectionTitle}>
+                  <div
+                    className={`${styles.alarmLine} ${
+                      section.gold ? styles.alarmGold : ""
+                    }`}
+                  >
                     <strong>{section.title}</strong>
                   </div>
                 )}
                 {section.hours?.map((h) => (
-                  <div key={h.day} className={styles.hours}>
-                    <strong>{h.day}</strong>: {h.hours}
+                  <div key={h.day} className={styles.alarmLine}>
+                    <strong>{h.day}:</strong> {h.hours}
                   </div>
                 ))}
                 {section.phones.map((p) => (
@@ -80,7 +87,7 @@ export default function KontaktPage() {
                     )}
                   </div>
                 ))}
-              </div>
+              </Fragment>
             ))}
           </div>
         </div>
@@ -88,19 +95,19 @@ export default function KontaktPage() {
         <div className={styles.formContainer}>
           <ContactForm />
         </div>
+      </div>
 
-        <div className={styles.mapContainer}>
-          <iframe
-            src={`https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1000!2d${mapCoordinates.lng}!3d${mapCoordinates.lat}!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNTHCsDE0JzMzLjEiTiAyMsKwMzMnMzMuNiJF!5e1!3m2!1spl!2spl!4v1700000000000!5m2!1spl!2spl`}
-            width="100%"
-            height="400"
-            style={{ border: 0 }}
-            allowFullScreen
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            title="Lokalizacja SBMPP"
-          />
-        </div>
+      <div className={`container ${styles.mapContainer}`}>
+        <iframe
+          src={`https://maps.google.com/maps?ll=${mapCoordinates.lat},${mapCoordinates.lng}&z=${mapCoordinates.zoom}&t=h&output=embed&hl=pl`}
+          width="100%"
+          height="400"
+          style={{ border: 0, display: "block" }}
+          allowFullScreen
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          title="Lokalizacja SBMPP"
+        />
       </div>
     </section>
   );

@@ -18,22 +18,26 @@
   display: flex;
   flex-flow: column;
   gap: 0.8rem;
+  text-align: left;
 }
 
 .heading {
-  font-size: 3.5rem;
-  line-height: 1.07em;
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1.2em;
 }
 
 .paragraph {
-  font-size: 1.125rem;
-  line-height: 1.5em;
-  color: var(--color-text-medium);
+  font-size: 1.2rem;
+  line-height: 1.4em;
+  color: var(--color-text-primary);
   text-align: left;
+  margin-bottom: 20px;
 }
 
 .hours {
   font-size: 1rem;
+  font-weight: 300;
 }
 
 .contactList {
@@ -63,9 +67,8 @@
 }
 
 .contactLink {
-  color: var(--color-action);
-  text-align: center;
-  font-family: var(--font-body);
+  color: #413f3e;
+  text-align: left;
   font-size: 1em;
   font-weight: 300;
   line-height: 1.5em;
@@ -78,9 +81,19 @@
   text-decoration: underline;
 }
 
-.sectionTitle {
-  font-size: 0.9rem;
-  padding: 0.2rem 0;
+.alarmTitle {
+  color: #8b1212;
+  font-weight: 700;
+}
+
+.alarmLine {
+  font-size: 1rem;
+  font-weight: 300;
+  text-align: left;
+}
+
+.alarmGold {
+  color: #a77c27;
 }
 
 .formContainer {
@@ -88,9 +101,8 @@
 }
 
 .mapContainer {
-  grid-column: 1 / -1;
   width: 100%;
-  margin-top: 2rem;
+  margin-top: 2.5rem;
 }
 
 @media screen and (max-width: 991px) {

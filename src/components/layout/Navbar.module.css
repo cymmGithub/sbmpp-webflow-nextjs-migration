@@ -1,5 +1,5 @@
 .navbar {
-  border-bottom: 1px solid var(--color-grey-mid);
+  border-bottom: 1px solid #b8b8b8;
   background-color: var(--color-tan-light);
   flex-wrap: nowrap;
   justify-content: center;
@@ -27,9 +27,8 @@
 .logoLink {
   display: flex;
   align-items: center;
-  max-width: 80px;
-  max-height: 64px;
-  margin-right: auto;
+  max-width: 100px;
+  max-height: 56px;
   text-decoration: none;
 }
 
@@ -40,21 +39,21 @@
 .logoImage {
   object-fit: contain;
   object-position: 0% 50%;
-  width: auto;
-  height: auto;
+  width: 100px;
+  height: 56px;
 }
 
 .badgeLink {
   display: inline-block;
   margin-right: auto;
-  margin-left: 0;
+  margin-left: 100px;
 }
 
 .badge {
   pointer-events: none;
   object-fit: contain;
   width: auto;
-  height: 56px;
+  height: 49px;
 }
 
 /* ===== Navigation Menu ===== */
@@ -99,10 +98,6 @@
   border-bottom-color: var(--color-text-primary);
 }
 
-.navLinkActive {
-  border-bottom-color: var(--color-text-primary);
-}
-
 /* ===== Dropdown ===== */
 .dropdown {
   display: flex;
@@ -120,17 +115,17 @@
 
 .arrow {
   display: inline-block;
-  width: 0;
-  height: 0;
-  border-left: 4px solid transparent;
-  border-right: 4px solid transparent;
-  border-top: 5px solid currentColor;
-  margin-left: 6px;
+  width: 9px;
+  height: 9px;
+  border-right: 1.6px solid currentColor;
+  border-bottom: 1.6px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+  margin-left: 8px;
   transition: transform 0.2s;
 }
 
 .arrowOpen {
-  transform: rotate(180deg);
+  transform: rotate(225deg) translateY(-2px);
 }
 
 .dropdownList {
@@ -271,10 +266,12 @@
   .container {
     padding-left: 2rem;
     padding-right: 2rem;
+    position: relative;
   }
 
   .hamburger {
     display: flex;
+    margin-left: auto;
   }
 
   .menu {
@@ -356,6 +353,27 @@
 
   .badge {
     height: 44px;
+  }
+
+  /* Center the badge between logo and hamburger */
+  .badgeLink {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .logoLink {
+    max-width: 54px;
+    max-height: 31px;
+  }
+
+  .logoImage {
+    width: 54px;
+    height: 31px;
   }
 }
 

@@ -24,7 +24,6 @@ export function VideoBackground({ poster, mp4Src, webmSrc }: VideoBackgroundProp
         ref={videoRef}
         autoPlay
         muted
-        loop
         playsInline
         poster={poster}
         className={styles.video}

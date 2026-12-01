@@ -19,6 +19,7 @@ export default function PrzetargiPage() {
             przez Spółdzielnię Budowlano-Mieszkaniową Pracowników Państwowych
             w Lublinie. Zapoznaj się z dokumentacją i złóż swoją ofertę.
           </p>
+          <div className={styles.doubleRule} aria-hidden="true" />
         </div>
         <PrzetargiContent />
       </div>

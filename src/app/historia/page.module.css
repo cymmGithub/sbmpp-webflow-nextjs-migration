@@ -1,10 +1,10 @@
 /*
  * Historia — dark centennial timeline.
- * Palette extracted from the original Webflow page:
- *   ground       #161616
- *   spine track  #413F3E
- *   progress     #7B6E4C (aged brass)
- *   text         #FFFFFF on dark
+ * Measured from the original Webflow page at 1440px:
+ *   ground #161616, spine track #413F3E, brass progress #7B6E4C,
+ *   item grid 570px 160px 570px (max 1300px), year 48px/400 right-aligned,
+ *   quote 32px/600 italic at 64% width, photo column 570px with
+ *   1px white border, captions 19.2px/28.8px.
  */
 
 .page {
@@ -12,7 +12,6 @@
   --hist-track: #413f3e;
   --hist-brass: #7b6e4c;
   --hist-text: #ffffff;
-  --hist-text-soft: rgba(255, 255, 255, 0.78);
   background-color: var(--hist-bg);
   color: var(--hist-text);
   width: 100%;
@@ -22,11 +21,9 @@
 .hero {
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
   text-align: center;
-  min-height: 32rem;
-  padding: 10rem 2rem 6rem;
+  padding: 12.5rem 2rem 8rem;
   background-color: var(--hist-bg);
   background-image: url("/images/historia/historia-background.svg");
   background-position: 50% 100%;
@@ -36,9 +33,9 @@
 
 .heading {
   font-family: var(--font-display);
-  font-size: 5.2rem;
+  font-size: 5.1875rem;
   font-weight: 600;
-  line-height: 1.05em;
+  line-height: 1.15em;
   text-transform: uppercase;
   color: var(--hist-text);
   margin-bottom: 1.5rem;
@@ -46,48 +43,24 @@
 
 .subtitle {
   font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 700;
-  line-height: 1.5em;
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.4em;
   color: var(--hist-text);
-  max-width: 44rem;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
+  max-width: 60rem;
+  margin-bottom: 0;
 }
 
 /* ===== Timeline section ===== */
 .timelineSection {
-  position: relative;
-  padding: 0 2rem 5rem;
   background-color: var(--hist-bg);
-}
-
-.legend {
-  position: sticky;
-  top: var(--nav-height);
-  z-index: 10;
-  display: flex;
-  justify-content: center;
-  gap: 3.5rem;
-  padding: 0.5rem 0;
-  background-image: linear-gradient(
-    to bottom,
-    var(--hist-bg) 60%,
-    transparent
-  );
-  font-size: 0.85rem;
-  color: var(--hist-text-soft);
-}
-
-.legendLeft,
-.legendRight {
-  letter-spacing: 0.02em;
 }
 
 .timeline {
   position: relative;
-  max-width: 80rem;
+  max-width: 82rem;
   margin: 0 auto;
-  padding: 3rem 0;
+  padding: 0 0.375rem;
 }
 
 .progressBarTrack {
@@ -107,15 +80,40 @@
   width: 2px;
   transform: translateX(-50%);
   background-color: var(--hist-brass);
-  transition: height 0.1s linear;
 }
 
+/* ----- sticky legend straddling the spine ----- */
+.legend {
+  position: sticky;
+  top: calc(var(--nav-height) + 0.7rem);
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  margin-top: 1.25rem;
+  font-size: 0.8rem;
+  line-height: 1.5rem;
+  color: var(--hist-text);
+}
+
+/* Each label fills half the row, so their boundary sits exactly
+   on the spine regardless of text width. */
+.legendRok {
+  flex: 1;
+  text-align: right;
+  padding-right: 1.5rem;
+}
+
+.legendDzis {
+  flex: 1;
+  text-align: left;
+  padding-left: 1.5rem;
+}
+
+/* ----- timeline item: 570 / 160 / 570 grid ----- */
 .timelineEntry {
   display: grid;
-  grid-template-columns: 1fr 5rem 1fr;
-  align-items: start;
-  margin-bottom: 6rem;
-  position: relative;
+  grid-template-columns: minmax(0, 1fr) 10rem minmax(0, 1fr);
+  padding: 5rem 0;
   opacity: 0;
   transform: translateY(30px);
   transition: opacity 0.6s ease, transform 0.6s ease;
@@ -128,163 +126,193 @@
 
 /* ----- left column: year + editorial quote ----- */
 .entryLeft {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 2.5rem;
   text-align: right;
-  padding-top: 0.2rem;
 }
 
 .yearLabel {
+  /* rides the spine alongside the sticky dot, like the original */
+  position: sticky;
+  top: calc(50vh - 7px);
   font-family: var(--font-display);
   font-size: 3rem;
-  font-weight: 600;
-  line-height: 1.1em;
+  font-weight: 400;
+  line-height: 1.2em;
   color: var(--hist-text);
+  margin: -18px 20px 0 0;
 }
 
 .sideNote {
   font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: 2rem;
   font-style: italic;
   font-weight: 600;
-  line-height: 1.45em;
+  line-height: 1.2em;
   color: var(--hist-text);
-  max-width: 24rem;
+  max-width: 64%;
   text-align: center;
-  align-self: flex-start;
-  margin-right: auto;
+  margin: 0;
 }
 
-/* ----- center column: spine dot ----- */
+/* ----- center column: sticky spine dot ----- */
 .entryCenter {
   display: flex;
   justify-content: center;
-  padding-top: 1.1rem;
+  align-items: flex-start;
 }
 
 .dot {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
+  position: sticky;
+  top: 50vh;
+  width: 15px;
+  height: 15px;
+  border-radius: 100%;
   background-color: var(--hist-text);
-  border: 3px solid var(--hist-bg);
-  box-shadow: 0 0 0 2px var(--hist-brass);
+  margin-top: 10px;
 }
 
-/* ----- right column: caption + framed photo + description ----- */
+/* ----- right column: heading + framed photo + caption ----- */
 .entryRight {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   text-align: center;
-  gap: 1.25rem;
+}
+
+/* Webflow renders an empty caption div (margin-top 20px) after every
+   photo, so uncaptioned blocks still end with a 20px tail. */
+.photoBlock {
+  margin-bottom: 20px;
+}
+
+.photoBlock:has(.entryDescription) {
+  margin-bottom: 0;
 }
 
 .entryTitle {
   font-family: var(--font-display);
-  font-size: 1.75rem;
-  font-weight: 500;
-  line-height: 1.2em;
+  font-size: 1.7rem;
+  font-weight: 400;
+  line-height: 1.3em;
   color: var(--hist-text);
+  margin-bottom: 10px;
+}
+
+.entryTitleFirst {
+  margin-bottom: 2.5rem;
 }
 
 .entryImage {
   width: 100%;
-  max-width: 35rem;
   height: auto;
-  border: 1px solid rgba(255, 255, 255, 0.85);
+  border: 1px solid #fff;
   cursor: pointer;
   transition: opacity 0.3s;
-  object-fit: cover;
 }
 
 .entryImage:hover {
   opacity: 0.85;
 }
 
+.entryImageHalf {
+  width: auto;
+  max-width: 50%;
+  margin: 0 auto;
+  border: none;
+}
+
 .entryDescription {
   font-family: var(--font-display);
-  font-size: 1.05rem;
-  line-height: 1.6em;
-  color: var(--hist-text-soft);
-  max-width: 34rem;
+  font-size: 1.2rem;
+  line-height: 1.5em;
+  color: var(--hist-text);
+  margin: 20px 0 0;
 }
 
-/* ===== Map section ===== */
-.mapSection {
-  margin-top: 6rem;
+.sourceLink {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--color-link);
+}
+
+.sourceLink span {
+  color: #1378d1;
+  font-size: 0.9rem;
+  line-height: 1.5rem;
+  margin-right: 5px;
+}
+
+/* ===== Bottom map section ===== */
+.bottomSection {
   text-align: center;
-  width: 100%;
-}
-
-.mapImage {
-  width: 100%;
-  max-width: 56rem;
-  height: auto;
-  margin: 0 auto 1.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  cursor: pointer;
-  transition: opacity 0.3s;
-}
-
-.mapImage:hover {
-  opacity: 0.85;
-}
-
-.mapDescription {
-  font-family: var(--font-display);
-  font-size: 1.05rem;
-  line-height: 1.6em;
-  color: var(--hist-text-soft);
-  max-width: 40rem;
-  margin: 0 auto;
-}
-
-/* ===== Bottom illustration band ===== */
-.bottomBand {
-  height: 28rem;
+  padding: 8rem 2rem;
   background-color: var(--hist-bg);
   background-image: url("/images/historia/historia-background-bottom.svg");
-  background-position: 50% 0%;
+  background-position: 50% 100%;
   background-repeat: no-repeat;
   background-size: cover;
 }
 
+.bottomDescription {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.4em;
+  color: var(--hist-text);
+  max-width: 60rem;
+  margin: 0 auto;
+}
+
+.mapImage {
+  display: block;
+  width: auto;
+  max-width: 50%;
+  height: auto;
+  margin: 2.5rem auto 0;
+}
+
+.mapCaption {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  line-height: 1.5rem;
+  color: var(--hist-text);
+  margin: 0;
+}
+
 /* ===== Responsive ===== */
 @media screen and (max-width: 991px) {
+  .hero {
+    padding-top: 9rem;
+  }
+
   .heading {
     font-size: 3.6rem;
   }
 
-  .hero {
-    min-height: 26rem;
-    padding-top: 8rem;
-  }
-
   .timelineEntry {
-    grid-template-columns: 1fr 3.5rem 1fr;
-    margin-bottom: 4.5rem;
+    grid-template-columns: minmax(0, 1fr) 4rem minmax(0, 1fr);
+    padding: 3.5rem 0;
   }
 
   .yearLabel {
     font-size: 2.2rem;
+    margin-top: -10px;
   }
 
   .sideNote {
-    font-size: 1.2rem;
+    font-size: 1.4rem;
+    max-width: 85%;
   }
 
   .entryTitle {
     font-size: 1.4rem;
   }
+
+  .entryDescription {
+    font-size: 1.05rem;
+  }
 }
 
 @media screen and (max-width: 767px) {
   .hero {
-    min-height: 20rem;
-    padding: 7rem 1.25rem 4rem;
+    padding: 7rem 1.25rem 3rem;
   }
 
   .heading {
@@ -295,59 +323,68 @@
     font-size: 1.05rem;
   }
 
-  .timelineSection {
-    padding: 0 1.25rem 3rem;
+  .timeline {
+    padding: 0 1.25rem;
   }
 
   /* single column: spine on the left, content to its right */
   .progressBarTrack,
   .progressBarFill {
-    left: 0.75rem;
+    left: 1.95rem;
     transform: none;
   }
 
   .legend {
     justify-content: flex-start;
-    gap: 1.5rem;
-    padding-left: 2.5rem;
+    padding-left: 3.5rem;
+  }
+
+  .legendRok,
+  .legendDzis {
+    flex: none;
+    text-align: left;
+    padding: 0;
+  }
+
+  .legendRok {
+    margin-right: 1.5rem;
   }
 
   .timelineEntry {
-    grid-template-columns: 2.5rem 1fr;
-    margin-bottom: 3.5rem;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    padding: 2.5rem 0;
   }
 
   .entryCenter {
     grid-column: 1;
-    grid-row: 1;
+    grid-row: 1 / span 2;
     justify-content: flex-start;
-    padding-top: 0.9rem;
-    padding-left: 0.32rem;
+    padding-left: 0.28rem;
   }
 
   .entryLeft {
     grid-column: 2;
     grid-row: 1;
-    align-items: flex-start;
     text-align: left;
-    gap: 1rem;
     margin-bottom: 1.25rem;
+  }
+
+  .yearLabel {
+    position: static;
+    font-size: 1.8rem;
+    margin: 0;
   }
 
   .sideNote {
     text-align: left;
-    margin-right: 0;
-    font-size: 1.05rem;
-  }
-
-  .yearLabel {
-    font-size: 1.8rem;
+    max-width: 100%;
+    margin-top: 0.75rem;
+    font-size: 1.1rem;
   }
 
   .entryRight {
     grid-column: 2;
     grid-row: 2;
-    align-items: flex-start;
     text-align: left;
   }
 
@@ -359,7 +396,19 @@
     font-size: 0.95rem;
   }
 
-  .bottomBand {
-    height: 14rem;
+  .sourceLink {
+    justify-content: flex-start;
+  }
+
+  .bottomSection {
+    padding: 4rem 1.25rem 6rem;
+  }
+
+  .bottomDescription {
+    font-size: 1.05rem;
+  }
+
+  .mapImage {
+    max-width: 100%;
   }
 }

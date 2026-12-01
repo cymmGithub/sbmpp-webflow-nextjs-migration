@@ -26,12 +26,50 @@
   color: var(--color-text-medium);
 }
 
-/* Search */
+/* Toolbar: search + view switcher */
+.toolbar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  margin: 0 auto 3rem;
+}
+
 .searchWrapper {
   width: 100%;
   max-width: 32rem;
-  margin: 0 auto 3rem;
   position: relative;
+}
+
+.viewToggle {
+  display: flex;
+  flex-shrink: 0;
+  border: 1px solid var(--color-text-primary);
+}
+
+.viewButton {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 3rem;
+  height: 3rem;
+  background: none;
+  border: none;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.viewButton:hover {
+  background-color: var(--color-tan-darker);
+}
+
+.viewButtonActive,
+.viewButtonActive:hover {
+  background-color: var(--color-pure-black);
+  color: var(--color-tan-light);
+  cursor: default;
 }
 
 .searchInput {
@@ -150,6 +188,87 @@
   color: var(--color-tan-light);
 }
 
+/* Documents list */
+.documentsList {
+  width: 100%;
+  border-top: 1px solid var(--color-grey-mid);
+}
+
+.documentRow {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--color-grey-mid);
+  text-align: left;
+}
+
+.rowThumbButton {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: zoom-in;
+  line-height: 0;
+}
+
+.rowThumb {
+  width: 3.5rem;
+  height: auto;
+  border: 1px solid var(--color-grey-mid);
+  transition: border-color 0.2s;
+}
+
+.rowThumbButton:hover .rowThumb {
+  border-color: var(--color-grey-dark);
+}
+
+.rowText {
+  min-width: 0;
+}
+
+.rowTitle {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.3em;
+  margin-bottom: 0.25rem;
+  color: var(--color-text-primary);
+}
+
+.rowDescription {
+  font-size: 0.9rem;
+  line-height: 1.5em;
+  color: var(--color-text-medium);
+  margin-bottom: 0;
+}
+
+.rowActions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.compact {
+  flex: none;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.8rem;
+}
+
+/* View switch transition */
+.viewFade {
+  animation: viewIn 0.25s ease;
+}
+
+@keyframes viewIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* No results */
 .noResults {
   text-align: center;
@@ -187,5 +306,18 @@
 
   .buttonGroup {
     flex-direction: column;
+  }
+
+  .documentRow {
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+  }
+
+  .rowActions {
+    grid-column: 1 / -1;
+  }
+
+  .rowActions > * {
+    flex: 1;
   }
 }

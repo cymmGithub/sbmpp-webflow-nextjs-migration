@@ -1,196 +1,261 @@
+/*
+ * Ogłoszenia — heritage gazette front page.
+ * Vocabulary borrowed from the rest of the site: square corners,
+ * 1px black document frames, beige #EBE9D2 panels, Playfair
+ * headlines, brass kickers (#7B6E4C) and brown links (#634533).
+ */
+
 .section {
+  --gazette-brass: #7b6e4c;
+  --gazette-rule: #0a0a0a;
   display: flex;
   flex-direction: column;
   align-items: center;
   width: 100%;
   padding-top: 12.5rem;
-  padding-bottom: 5rem;
+  padding-bottom: 6rem;
 }
 
-.header {
-  text-align: center;
+/* ===== Masthead ===== */
+.masthead {
+  width: 100%;
+  text-align: left;
   margin-bottom: 3rem;
+  animation: gazetteIn 0.6s ease both;
 }
 
 .heading {
-  font-size: 3.5rem;
-  line-height: 1.07em;
-  margin-bottom: 1rem;
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1.2em;
+  margin-bottom: 0.75rem;
 }
 
 .subtitle {
-  font-size: 1.125rem;
-  line-height: 1.5em;
+  font-size: 1.2rem;
+  line-height: 1.4em;
   color: var(--color-text-medium);
-  max-width: 40rem;
-  margin: 0 auto;
+  max-width: 44rem;
+  margin-bottom: 1.75rem;
 }
 
-/* ===== Featured Article ===== */
+/* Classic gazette double rule */
+.doubleRule {
+  border-top: 3px solid var(--gazette-rule);
+  border-bottom: 1px solid var(--gazette-rule);
+  height: 5px;
+}
+
+/* ===== Lead story ===== */
 .featured {
-  position: relative;
+  display: grid;
+  grid-template-columns: 3fr 2fr;
   width: 100%;
-  border-radius: 6px;
-  overflow: hidden;
-  margin-bottom: 3rem;
-  display: block;
-  color: inherit;
+  border: 1px solid #000;
   text-decoration: none;
-  transition: transform 0.3s ease;
+  color: inherit;
+  animation: gazetteIn 0.6s 0.12s ease both;
 }
 
 .featured:hover {
-  transform: scale(1.005);
   color: inherit;
 }
 
 .featuredImageWrapper {
   position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 7;
+  min-height: 26rem;
+  overflow: hidden;
+  border-right: 1px solid #000;
 }
 
 .featuredImage {
   object-fit: cover;
+  transition: transform 0.6s ease;
 }
 
-.featuredOverlay {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  padding: 2.5rem;
-  background: linear-gradient(
-    to top,
-    rgba(0, 0, 0, 0.85) 0%,
-    rgba(0, 0, 0, 0.4) 60%,
-    transparent 100%
-  );
-  color: #fff;
+.featured:hover .featuredImage {
+  transform: scale(1.03);
+}
+
+.featuredPanel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  text-align: left;
+  background-color: var(--color-tan-darker);
+  padding: 3rem 2.5rem;
+}
+
+.featuredMeta {
+  display: flex;
+  align-items: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gazette-brass);
+  margin-bottom: 1.25rem;
+}
+
+.metaDot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: currentColor;
+  margin: 0 0.75rem;
 }
 
 .featuredTitle {
-  font-size: 2.25rem;
-  line-height: 1.1em;
-  margin-bottom: 0.5rem;
-  color: #fff;
-}
-
-.featuredSubtitle {
-  font-size: 1rem;
-  line-height: 1.5em;
+  font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 1.15em;
   margin-bottom: 1rem;
-  opacity: 0.9;
 }
 
-.authorInfo {
-  display: flex;
+.featuredDescription {
+  font-size: 1.2rem;
+  line-height: 1.5em;
+  color: var(--color-text-medium);
+  margin-bottom: 2rem;
+}
+
+.readMore {
+  display: inline-flex;
   align-items: center;
   gap: 0.75rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-link);
 }
 
-.authorLogo {
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.authorDetails {
-  display: flex;
-  flex-direction: column;
-}
-
-.authorName {
-  font-size: 0.875rem;
-  font-weight: 500;
-  line-height: 1.2;
-}
-
-.authorDate {
-  font-size: 0.8rem;
-  opacity: 0.7;
-  line-height: 1.2;
-}
-
-/* ===== Articles Grid ===== */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
-  gap: 2rem;
-  width: 100%;
-}
-
-.card {
-  display: flex;
-  flex-direction: column;
-  border-radius: 6px;
-  overflow: hidden;
-  background-color: var(--color-tan-darker);
-  text-decoration: none;
-  color: inherit;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-  color: inherit;
-}
-
-.cardImageWrapper {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-}
-
-.cardImage {
-  object-fit: cover;
-}
-
-.cardBody {
-  padding: 1.25rem;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-.cardTitle {
-  font-size: 1.2rem;
-  font-weight: 500;
-  line-height: 1.3em;
-  margin-bottom: 0.75rem;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.cardArrow {
-  flex-shrink: 0;
+.readMoreArrow {
   transition: transform 0.3s ease;
 }
 
-.card:hover .cardArrow {
-  transform: translateX(4px);
+.featured:hover .readMore {
+  color: var(--color-link-hover);
 }
 
-.cardAuthor {
+.featured:hover .readMoreArrow {
+  transform: translateX(6px);
+}
+
+/* ===== Older notices index ===== */
+.archive {
+  width: 100%;
+  margin-top: 4rem;
+  animation: gazetteIn 0.6s 0.24s ease both;
+}
+
+.archiveLabel {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  margin-top: auto;
-  padding-top: 0.75rem;
-}
-
-.cardAuthorName {
+  gap: 1.25rem;
   font-size: 0.8rem;
-  font-weight: 500;
-  line-height: 1.2;
-  color: var(--color-text-primary);
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-text-medium);
+  margin-bottom: 0.5rem;
 }
 
-.cardAuthorDate {
-  font-size: 0.75rem;
+.archiveLabel::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--color-grey-mid);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 11rem 1fr 12rem;
+  gap: 2rem;
+  align-items: center;
+  padding: 1.75rem 0;
+  border-bottom: 1px solid var(--color-grey-mid);
+  text-decoration: none;
+  color: inherit;
+  text-align: left;
+}
+
+.rowMeta {
+  display: flex;
+  align-items: center;
+  align-self: start;
+  padding-top: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gazette-brass);
+  margin-bottom: 0;
+}
+
+.rowBody {
+  min-width: 0;
+}
+
+.rowTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.25em;
+  margin-bottom: 0.5rem;
+  transition: color 0.3s;
+}
+
+.row:hover .rowTitle {
+  color: var(--color-link);
+}
+
+.rowArrow {
+  flex-shrink: 0;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.row:hover .rowArrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.rowDescription {
+  font-size: 1rem;
+  line-height: 1.5em;
   color: var(--color-text-medium);
-  line-height: 1.2;
+  margin-bottom: 0;
+}
+
+.rowThumbWrapper {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  border: 1px solid #000;
+  overflow: hidden;
+}
+
+.rowThumb {
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.row:hover .rowThumb {
+  transform: scale(1.04);
+}
+
+@keyframes gazetteIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* ===== Responsive ===== */
@@ -199,51 +264,71 @@
     padding-top: 10rem;
   }
 
-  .heading {
-    font-size: 2.8rem;
+  .featured {
+    grid-template-columns: 1fr;
+  }
+
+  .featuredImageWrapper {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+    border-right: none;
+    border-bottom: 1px solid #000;
+  }
+
+  .featuredPanel {
+    padding: 2.5rem 2rem;
   }
 
   .featuredTitle {
-    font-size: 1.75rem;
+    font-size: 2rem;
   }
 
-  .featuredOverlay {
-    padding: 1.5rem;
+  .row {
+    grid-template-columns: 1fr 10rem;
+  }
+
+  .rowMeta {
+    grid-column: 1 / -1;
+    padding-top: 0;
   }
 }
 
 @media screen and (max-width: 767px) {
   .section {
     padding-top: 8rem;
+    padding-bottom: 4rem;
   }
 
   .heading {
     font-size: 2.5rem;
   }
 
+  .subtitle {
+    font-size: 1.05rem;
+  }
+
+  .featuredPanel {
+    padding: 2rem 1.5rem;
+  }
+
   .featuredTitle {
-    font-size: 1.5rem;
+    font-size: 1.6rem;
   }
 
-  .featuredSubtitle {
-    font-size: 0.875rem;
+  .featuredDescription {
+    font-size: 1.05rem;
   }
 
-  .grid {
+  .row {
     grid-template-columns: 1fr;
-  }
-}
-
-@media screen and (max-width: 479px) {
-  .featuredImageWrapper {
-    aspect-ratio: 4 / 3;
+    gap: 1rem;
   }
 
-  .featuredOverlay {
-    padding: 1rem;
-  }
-
-  .featuredTitle {
+  .rowTitle {
     font-size: 1.25rem;
+  }
+
+  .rowThumbWrapper {
+    aspect-ratio: 16 / 9;
   }
 }

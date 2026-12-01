@@ -51,7 +51,9 @@ export function PrzetargiContent() {
 
           {tender.attachments.length > 0 && (
             <div className={styles.attachmentsCard}>
-              <h3 className={styles.attachmentsHeading}>Załączniki:</h3>
+              <h3 className={styles.attachmentsHeading}>
+                <span>Załączniki</span>
+              </h3>
               <div className={styles.attachmentsGrid}>
                 {tender.attachments.map((attachment, index) => (
                   <div key={index} className={styles.attachmentCard}>

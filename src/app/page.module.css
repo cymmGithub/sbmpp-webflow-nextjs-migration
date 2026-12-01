@@ -18,7 +18,7 @@
 }
 
 .heroWrapper {
-  color: var(--color-action);
+  color: #413f3e;
   display: flex;
   flex-flow: column;
   justify-content: flex-start;
@@ -41,7 +41,7 @@
 }
 
 .darkSection {
-  background-color: var(--color-action-hover);
+  background-color: #161616;
   min-height: 0;
 }
 

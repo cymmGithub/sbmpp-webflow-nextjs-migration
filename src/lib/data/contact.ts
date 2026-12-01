@@ -5,6 +5,7 @@ export const officeHours = [
 ];
 
 export const contactNumbers = [
+  { label: "email", icon: "email" as const, value: "administrator@sbmpp.lublin.pl", href: "mailto:administrator@sbmpp.lublin.pl" },
   { label: "email", icon: "email" as const, value: "sekretariat@sbmpp.lublin.pl", href: "mailto:sekretariat@sbmpp.lublin.pl" },
   { label: "phone", icon: "phone" as const, value: "+81 532 84 43", href: "tel:+48815328443" },
   { label: "Fax", icon: "fax" as const, value: "+81 534 29 93" },
@@ -12,7 +13,15 @@ export const contactNumbers = [
   { label: "Administracja", icon: "label" as const, value: "+48 693 699 889", href: "tel:+48693699889" },
 ];
 
-export const emergencyNumbers = {
+export interface EmergencySection {
+  title: string | null;
+  /** Render the section title in the gold accent color (LPEC) */
+  gold?: boolean;
+  hours?: { day: string; hours: string }[];
+  phones: { value: string; href?: string }[];
+}
+
+export const emergencyNumbers: { title: string; sections: EmergencySection[] } = {
   title: "TELEFONY ALARMOWE",
   sections: [
     {
@@ -28,6 +37,7 @@ export const emergencyNumbers = {
     },
     {
       title: "LPEC zgłoszenia nieprawidłowości c.o. i c.w.u",
+      gold: true,
       phones: [{ value: "+48 327 788 988", href: "tel:+48327788988" }],
     },
     {

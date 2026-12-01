@@ -134,6 +134,12 @@ button {
   position: relative;
 }
 
+/* Pages that opt out of the global footer (e.g. Strefa Mieszkańca,
+   which has none on the original site) */
+main:has([data-hide-footer]) + footer {
+  display: none;
+}
+
 /* ===== Keyframes ===== */
 @keyframes slideIn {
   from {

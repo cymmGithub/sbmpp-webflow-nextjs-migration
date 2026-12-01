@@ -23,10 +23,9 @@ export function Navbar() {
           <Image
             src="/images/sbmpp-logo.svg"
             alt="SBMPP Logo"
-            width={80}
-            height={64}
+            width={100}
+            height={56}
             priority
-            style={{ width: "auto", height: "auto" }}
             className={styles.logoImage}
           />
         </Link>

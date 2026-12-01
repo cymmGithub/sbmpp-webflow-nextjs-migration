@@ -1,8 +1,13 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback } from "react";
+import { Fragment, useState, useEffect, useRef, useCallback } from "react";
 import Image from "next/image";
-import { timeline, timelineSideNotes, mapImage, mapDescription } from "@/lib/data/buildings";
+import {
+  timelineItems,
+  bottomDescription,
+  mapImage,
+  mapCaption,
+} from "@/lib/data/buildings";
 import { Lightbox } from "@/components/ui/Lightbox";
 import styles from "./page.module.css";
 
@@ -11,29 +16,23 @@ interface LightboxState {
   index: number;
 }
 
+/* Flat list of all timeline photos for the lightbox */
+const allPhotos = timelineItems.flatMap((item) => item.photos);
+
 export function HistoriaContent() {
   const [lightbox, setLightbox] = useState<LightboxState>({ open: false, index: 0 });
   const [progressHeight, setProgressHeight] = useState(0);
   const timelineRef = useRef<HTMLDivElement>(null);
   const entryRefs = useRef<(HTMLDivElement | null)[]>([]);
 
-  /* Build the full list of lightbox-eligible images (timeline + map) */
-  const allImages = [
-    ...timeline.map((entry) => ({
-      src: entry.image,
-      alt: entry.title,
-      width: 800,
-      height: 600,
-    })),
-    {
-      src: mapImage.src,
-      alt: mapImage.alt,
-      width: 1200,
-      height: 800,
-    },
-  ];
+  const lightboxImages = allPhotos.map((photo) => ({
+    src: photo.lightboxImage ?? photo.image,
+    alt: photo.title,
+    width: 800,
+    height: 600,
+  }));
 
-  /* Scroll-based progress bar */
+  /* Brass progress line: from timeline top down to mid-viewport */
   const handleScroll = useCallback(() => {
     if (!timelineRef.current) return;
     const rect = timelineRef.current.getBoundingClientRect();
@@ -83,8 +82,8 @@ export function HistoriaContent() {
     setLightbox({ open: true, index });
   };
 
-  /* Track which years have already been displayed to avoid duplicate labels */
-  const renderedYears = new Set<string>();
+  /* Running photo index across items, for lightbox indexing */
+  let photoIndex = 0;
 
   return (
     <div className={styles.page}>
@@ -97,11 +96,6 @@ export function HistoriaContent() {
       </section>
 
       <section className={styles.timelineSection}>
-        <div className={styles.legend}>
-          <span className={styles.legendLeft}>Rok budowy</span>
-          <span className={styles.legendRight}>Dziś</span>
-        </div>
-
         <div className={styles.timeline} ref={timelineRef}>
           <div className={styles.progressBarTrack} />
           <div
@@ -109,72 +103,107 @@ export function HistoriaContent() {
             style={{ height: `${progressHeight}px` }}
           />
 
-          {timeline.map((entry, i) => {
-            const showYear = !renderedYears.has(entry.year);
-            if (showYear) renderedYears.add(entry.year);
-            const sideNote = showYear ? timelineSideNotes[entry.year] : undefined;
-
-            return (
-              <div
-                key={`${entry.year}-${entry.title}`}
-                className={styles.timelineEntry}
-                ref={(el) => {
-                  entryRefs.current[i] = el;
-                }}
-              >
-                <div className={styles.entryLeft}>
-                  {showYear && (
-                    <div className={styles.yearLabel}>{entry.year}</div>
-                  )}
-                  {sideNote && (
-                    <p className={styles.sideNote}>{sideNote}</p>
-                  )}
-                </div>
-
-                <div className={styles.entryCenter}>
-                  <div className={styles.dot} />
-                </div>
-
-                <div className={styles.entryRight}>
-                  <h3 className={styles.entryTitle}>{entry.title}</h3>
-                  <Image
-                    src={entry.image}
-                    alt={entry.title}
-                    width={448}
-                    height={300}
-                    priority={i === 0}
-                    className={styles.entryImage}
-                    onClick={() => openLightbox(i)}
-                  />
-                  {entry.description && (
-                    <p className={styles.entryDescription}>
-                      {entry.description}
-                    </p>
-                  )}
-                </div>
+          {timelineItems.map((item, i) => (
+            <Fragment key={item.year}>
+            <div
+              className={styles.timelineEntry}
+              ref={(el) => {
+                entryRefs.current[i] = el;
+              }}
+            >
+              <div className={styles.entryLeft}>
+                <div className={styles.yearLabel}>{item.year}</div>
+                {item.quote && <p className={styles.sideNote}>{item.quote}</p>}
               </div>
-            );
-          })}
-        </div>
 
-        <div className={styles.mapSection}>
-          <Image
-            src={mapImage.src}
-            alt={mapImage.alt}
-            width={1200}
-            height={800}
-            className={styles.mapImage}
-            onClick={() => openLightbox(timeline.length)}
-          />
-          <p className={styles.mapDescription}>{mapDescription}</p>
+              <div className={styles.entryCenter}>
+                <div className={styles.dot} />
+              </div>
+
+              <div className={styles.entryRight}>
+                {item.photos.map((photo, p) => {
+                  const index = photoIndex++;
+                  return (
+                    <div key={photo.title} className={styles.photoBlock}>
+                      <h3
+                        className={`${styles.entryTitle} ${
+                          i === 0 ? styles.entryTitleFirst : ""
+                        }`}
+                      >
+                        {photo.title}
+                      </h3>
+                      <Image
+                        src={photo.image}
+                        alt={photo.title}
+                        width={800}
+                        height={600}
+                        priority={i === 0 && p === 0}
+                        className={`${styles.entryImage} ${
+                          photo.halfWidth ? styles.entryImageHalf : ""
+                        }`}
+                        onClick={() => openLightbox(index)}
+                      />
+                      {photo.caption && (
+                        <p className={styles.entryDescription}>{photo.caption}</p>
+                      )}
+                      {photo.source && (
+                        <a
+                          href={photo.source.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={styles.sourceLink}
+                        >
+                          <span>{photo.source.label}</span>
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="14"
+                            height="14"
+                            fill="currentColor"
+                            viewBox="0 0 16 16"
+                            aria-hidden="true"
+                          >
+                            <path
+                              fillRule="evenodd"
+                              d="M8.636 3.5a.5.5 0 0 0-.5-.5H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h10a1.5 1.5 0 0 0 1.5-1.5V7.864a.5.5 0 0 0-1 0V14.5a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h6.636a.5.5 0 0 0 .5-.5z"
+                            />
+                            <path
+                              fillRule="evenodd"
+                              d="M16 .5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793L6.146 9.146a.5.5 0 1 0 .708.708L15 1.707V5.5a.5.5 0 0 0 1 0v-5z"
+                            />
+                          </svg>
+                        </a>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+            {i === 0 && (
+              <div className={styles.legend}>
+                <span className={styles.legendRok}>Rok budowy</span>
+                <span className={styles.legendDzis}>Dziś</span>
+              </div>
+            )}
+            </Fragment>
+          ))}
         </div>
       </section>
 
-      <section className={styles.bottomBand} aria-hidden="true" />
+      <section className={styles.bottomSection}>
+        <p className={styles.bottomDescription}>{bottomDescription}</p>
+        <Image
+          src={mapImage.src}
+          alt={mapImage.alt}
+          width={1312}
+          height={880}
+          className={styles.mapImage}
+        />
+        <p className={styles.mapCaption}>{mapCaption}</p>
+      </section>
 
       {lightbox.open && (
         <Lightbox
-          images={allImages}
+          images={lightboxImages}
           initialIndex={lightbox.index}
           onClose={() => setLightbox({ open: false, index: 0 })}
         />

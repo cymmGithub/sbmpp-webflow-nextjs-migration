@@ -17,15 +17,17 @@ export default function OgloszeniaPage() {
   return (
     <section className={styles.section}>
       <div className="container">
-        <div className={styles.header}>
-          <h2 className={styles.heading}>Ogłoszenia</h2>
+        {/* Masthead */}
+        <header className={styles.masthead}>
+          <h1 className={styles.heading}>Ogłoszenia</h1>
           <p className={styles.subtitle}>
             Najnowsze informacje z życia Spółdzielni. Sprawdzaj komunikaty
             o awariach, pracach konserwacyjnych i sprawach administracyjnych.
           </p>
-        </div>
+          <div className={styles.doubleRule} aria-hidden="true" />
+        </header>
 
-        {/* Featured article */}
+        {/* Lead story */}
         <Link href={`/ogloszenia/${featured.slug}`} className={styles.featured}>
           <div className={styles.featuredImageWrapper}>
             <Image
@@ -33,81 +35,82 @@ export default function OgloszeniaPage() {
               alt={featured.title}
               fill
               className={styles.featuredImage}
-              sizes="(max-width: 767px) 100vw, (max-width: 1200px) 90vw, 1200px"
+              sizes="(max-width: 767px) 100vw, 60vw"
               priority
             />
           </div>
-          <div className={styles.featuredOverlay}>
-            <h3 className={styles.featuredTitle}>{featured.title}</h3>
-            <p className={styles.featuredSubtitle}>{featured.description}</p>
-            <div className={styles.authorInfo}>
-              <Image
-                src="/images/sbmpp-logo-256.png"
-                alt="SBMPP"
-                width={36}
-                height={36}
-                className={styles.authorLogo}
-              />
-              <div className={styles.authorDetails}>
-                <span className={styles.authorName}>{featured.author}</span>
-                <span className={styles.authorDate}>{featured.date}</span>
-              </div>
-            </div>
+          <div className={styles.featuredPanel}>
+            <p className={styles.featuredMeta}>
+              {featured.author}
+              <span className={styles.metaDot} aria-hidden="true" />
+              {featured.date}
+            </p>
+            <h2 className={styles.featuredTitle}>{featured.title}</h2>
+            <p className={styles.featuredDescription}>{featured.description}</p>
+            <span className={styles.readMore}>
+              Czytaj dalej
+              <svg
+                className={styles.readMoreArrow}
+                width="22"
+                height="10"
+                viewBox="0 0 22 10"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.2"
+                aria-hidden="true"
+              >
+                <path d="M0 5h20M16 1l5 4-5 4" />
+              </svg>
+            </span>
           </div>
         </Link>
 
-        {/* Other articles grid */}
+        {/* Older notices index */}
         {others.length > 0 && (
-          <div className={styles.grid}>
+          <div className={styles.archive}>
+            <div className={styles.archiveLabel}>
+              <span>Starsze ogłoszenia</span>
+            </div>
+
             {others.map((article) => (
               <Link
                 key={article.slug}
                 href={`/ogloszenia/${article.slug}`}
-                className={styles.card}
+                className={styles.row}
               >
-                <div className={styles.cardImageWrapper}>
+                <p className={styles.rowMeta}>
+                  {article.author}
+                  <span className={styles.metaDot} aria-hidden="true" />
+                  {article.date}
+                </p>
+                <div className={styles.rowBody}>
+                  <h3 className={styles.rowTitle}>
+                    {article.title}
+                    <svg
+                      className={styles.rowArrow}
+                      width="22"
+                      height="10"
+                      viewBox="0 0 22 10"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.2"
+                      aria-hidden="true"
+                    >
+                      <path d="M0 5h20M16 1l5 4-5 4" />
+                    </svg>
+                  </h3>
+                  <p className={`${styles.rowDescription} text-clamp-2`}>
+                    {article.description}
+                  </p>
+                </div>
+                <div className={styles.rowThumbWrapper}>
                   <Image
                     src={article.bannerImage}
                     alt={article.title}
                     fill
-                    className={styles.cardImage}
-                    sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 400px"
+                    className={styles.rowThumb}
+                    sizes="(max-width: 767px) 100vw, 192px"
                   />
-                </div>
-                <div className={styles.cardBody}>
-                  <h3 className={styles.cardTitle}>
-                    {article.title}
-                    <svg
-                      className={styles.cardArrow}
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M5 12h14M12 5l7 7-7 7" />
-                    </svg>
-                  </h3>
-                  <div className={styles.cardAuthor}>
-                    <Image
-                      src="/images/sbmpp-logo-256.png"
-                      alt="SBMPP"
-                      width={28}
-                      height={28}
-                      className={styles.authorLogo}
-                    />
-                    <div>
-                      <div className={styles.cardAuthorName}>
-                        {article.author}
-                      </div>
-                      <div className={styles.cardAuthorDate}>
-                        {article.date}
-                      </div>
-                    </div>
-                  </div>
                 </div>
               </Link>
             ))}
