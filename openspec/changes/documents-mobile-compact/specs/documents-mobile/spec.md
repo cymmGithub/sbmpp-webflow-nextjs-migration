@@ -18,6 +18,10 @@ On narrow screens each document SHALL show its title, its format, a download con
 - **WHEN** any document row is inspected at 390 px
 - **THEN** the title, the format label, the download link (pointing at the same file as on desktop) and the preview trigger are visible, and the download and preview hit areas are each at least 44×44 px
 
+#### Scenario: List-view controls
+- **WHEN** `/dokumenty` is switched to list view and any document row is inspected at 390 px
+- **THEN** the title, the format label, the download link (pointing at the same file as on desktop) and the preview trigger are visible, and the download and preview hit areas are each at least 44×44 px
+
 #### Scenario: Preview still opens
 - **WHEN** a visitor taps a document's thumbnail or preview control at 390 px
 - **THEN** the preview Modal opens with that document's preview image

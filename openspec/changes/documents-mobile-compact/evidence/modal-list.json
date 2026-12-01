@@ -1,0 +1,72 @@
+[
+  {
+    "idx": 0,
+    "target": "thumbnail",
+    "expect": "/images/dokumenty/Deklaracja-przystapienia-do-Sp-ni-preview.png",
+    "modalImage": "/images/dokumenty/Deklaracja-przystapienia-do-Sp-ni-preview.png",
+    "ok": true
+  },
+  {
+    "idx": 0,
+    "target": "previewControl",
+    "expect": "/images/dokumenty/Deklaracja-przystapienia-do-Sp-ni-preview.png",
+    "modalImage": "/images/dokumenty/Deklaracja-przystapienia-do-Sp-ni-preview.png",
+    "ok": true
+  },
+  {
+    "idx": 1,
+    "target": "thumbnail",
+    "expect": "/images/dokumenty/mon-cop.png",
+    "modalImage": "/images/dokumenty/mon-cop.png",
+    "ok": true
+  },
+  {
+    "idx": 1,
+    "target": "previewControl",
+    "expect": "/images/dokumenty/mon-cop.png",
+    "modalImage": "/images/dokumenty/mon-cop.png",
+    "ok": true
+  },
+  {
+    "idx": 9,
+    "target": "thumbnail",
+    "expect": "/images/dokumenty/tworzenie-reg.png",
+    "modalImage": "/images/dokumenty/tworzenie-reg.png",
+    "ok": true
+  },
+  {
+    "idx": 9,
+    "target": "previewControl",
+    "expect": "/images/dokumenty/tworzenie-reg.png",
+    "modalImage": "/images/dokumenty/tworzenie-reg.png",
+    "ok": true
+  },
+  {
+    "idx": 17,
+    "target": "thumbnail",
+    "expect": "/images/dokumenty/Uchwala-Zarzadu-o-terminie-skladania-zmian-oswiadczen-smieciowych-preview.png",
+    "modalImage": "/images/dokumenty/Uchwala-Zarzadu-o-terminie-skladania-zmian-oswiadczen-smieciowych-preview.png",
+    "ok": true
+  },
+  {
+    "idx": 17,
+    "target": "previewControl",
+    "expect": "/images/dokumenty/Uchwala-Zarzadu-o-terminie-skladania-zmian-oswiadczen-smieciowych-preview.png",
+    "modalImage": "/images/dokumenty/Uchwala-Zarzadu-o-terminie-skladania-zmian-oswiadczen-smieciowych-preview.png",
+    "ok": true
+  },
+  {
+    "idx": 19,
+    "target": "thumbnail",
+    "expect": "/images/dokumenty/wzor-pelnomocnictwa-i-oswiadczenia-walne-zgromadzenie.png",
+    "modalImage": "/images/dokumenty/wzor-pelnomocnictwa-i-oswiadczenia-walne-zgromadzenie.png",
+    "ok": true
+  },
+  {
+    "idx": 19,
+    "target": "previewControl",
+    "expect": "/images/dokumenty/wzor-pelnomocnictwa-i-oswiadczenia-walne-zgromadzenie.png",
+    "modalImage": "/images/dokumenty/wzor-pelnomocnictwa-i-oswiadczenia-walne-zgromadzenie.png",
+    "ok": true
+  }
+]
