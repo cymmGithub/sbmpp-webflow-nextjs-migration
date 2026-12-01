@@ -142,7 +142,7 @@
 .documentDescription {
   font-size: 0.9rem;
   line-height: 1.5em;
-  color: var(--color-text-medium);
+  color: var(--color-text-primary);
   margin-bottom: 1rem;
   flex: 1;
 }
@@ -238,7 +238,7 @@
 .rowDescription {
   font-size: 0.9rem;
   line-height: 1.5em;
-  color: var(--color-text-medium);
+  color: var(--color-text-primary);
   margin-bottom: 0;
 }
 

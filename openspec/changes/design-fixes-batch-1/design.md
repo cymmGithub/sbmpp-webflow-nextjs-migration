@@ -8,7 +8,7 @@ Measured on 2026-12-01 (design audit, local vs live at 1440 and 390):
 
 ## Goals / Non-Goals
 
-**Goals:** fix exactly D1, D2, D3 and D5, matching live wherever live is right.
+**Goals:** fix exactly D1, D2, D3, D5 and D12 (added later), matching live wherever live is right.
 **Non-Goals:** other grey text (meta labels are D10), accent colours (D8), the blog structure (D6), and any other route.
 
 ## Decisions
@@ -25,5 +25,6 @@ Measured on 2026-12-01 (design audit, local vs live at 1440 and 390):
 
 ## File ownership
 
-May edit: `src/app/ogloszenia/[slug]/page.module.css` (text/list colour rules only), `src/app/ogloszenia/page.module.css` (featured description colour only), `src/app/dokumenty/page.module.css`, `src/app/schemat-organizacyjny/page.module.css`, `src/app/schemat-organizacyjny/page.tsx` (only if needed), `src/lib/data/contact.ts` (the three values).
-Must not edit: `src/components/**` (Lightbox and ContactForm are owned by other changes), `next.config.ts`, `package.json`, image classes, and every other file.
+May edit: `src/app/ogloszenia/[slug]/page.module.css` (text/list colour rules only), `src/app/ogloszenia/page.module.css` (featured description and `.rowDescription` colour only), `src/app/dokumenty/page.module.css`, `src/app/schemat-organizacyjny/page.module.css`, `src/app/schemat-organizacyjny/page.tsx` (only if needed), `src/lib/data/contact.ts` (the three values).
+Granted by the coordinator during implementation: `src/app/strefa-mieszkanca/page.tsx` (line 49 only, the hardcoded "+ 81" number) and `src/components/layout/Footer.module.css` (text colour rules only, D12).
+Must not edit: the rest of `src/components/**` (Lightbox and ContactForm are owned by other changes), `next.config.ts`, `package.json`, image classes, and every other file.

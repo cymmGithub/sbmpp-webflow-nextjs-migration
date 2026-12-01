@@ -31,7 +31,7 @@ export default function SchematOrganizacyjnyPage() {
         <div className={styles.chartBoard}>
           {/* Rada Nadzorcza */}
           <div className={styles.orgBox}>
-            <div className={styles.boxHeading}>RADA&nbsp;NADZORCZA&nbsp;SBMPP</div>
+            <div className={styles.boxHeading}>RADA NADZORCZA SBMPP</div>
             <div className={styles.membersGrid}>
               {radaColumns.map((column, c) => (
                 <p key={c} className={styles.memberText}>
