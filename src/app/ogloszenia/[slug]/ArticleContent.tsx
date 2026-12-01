@@ -4,12 +4,14 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Announcement, ContentBlock } from "@/lib/data/announcements";
+import { parseInline } from "@/lib/data/richText";
 import { Lightbox } from "@/components/ui/Lightbox";
 import styles from "./page.module.css";
 
 /* Intrinsic pixel sizes, so images keep their real aspect ratio and reserve space before load.
    Files missing here fall back to FALLBACK_SIZE; CSS `height: auto` still corrects the ratio on load. */
 const IMAGE_SIZES: Record<string, { width: number; height: number }> = {
+  "/images/ogloszenia/walne-zgromadzenie.jpg": { width: 700, height: 525 },
   "/images/ogloszenia/jubileusz-100.jpg": { width: 1920, height: 1215 },
   "/images/ogloszenia/zyczenia-2026.jpg": { width: 1200, height: 655 },
   "/images/ogloszenia/lublin-lata-20.png": { width: 835, height: 535 },
@@ -17,6 +19,15 @@ const IMAGE_SIZES: Record<string, { width: number; height: number }> = {
 };
 const FALLBACK_SIZE = { width: 1200, height: 800 };
 const imageSize = (src: string) => IMAGE_SIZES[src] ?? FALLBACK_SIZE;
+
+/* Inline emphasis as React elements; text is never parsed as HTML */
+function renderInline(text = "") {
+  return parseInline(text).map((segment, i) => {
+    if (segment.bold) return <strong key={i}>{segment.text}</strong>;
+    if (segment.italic) return <em key={i}>{segment.text}</em>;
+    return segment.text;
+  });
+}
 
 interface ArticleContentProps {
   article: Announcement;
@@ -89,7 +100,7 @@ export function ArticleContent({ article, relatedArticles }: ArticleContentProps
             if (block.type === "heading") {
               return (
                 <h4 key={i} className={styles.contentHeading}>
-                  {block.text}
+                  {renderInline(block.text)}
                 </h4>
               );
             }
@@ -97,8 +108,23 @@ export function ArticleContent({ article, relatedArticles }: ArticleContentProps
             if (block.type === "paragraph") {
               return (
                 <p key={i} className={styles.contentParagraph}>
-                  {block.text}
+                  {renderInline(block.text)}
                 </p>
+              );
+            }
+
+            if (block.type === "list" && block.items) {
+              const items = block.items.map((item, j) => (
+                <li key={j}>{renderInline(item)}</li>
+              ));
+              return block.ordered ? (
+                <ol key={i} start={block.start} className={styles.contentList}>
+                  {items}
+                </ol>
+              ) : (
+                <ul key={i} className={styles.contentList}>
+                  {items}
+                </ul>
               );
             }
 

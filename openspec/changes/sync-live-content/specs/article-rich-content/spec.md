@@ -5,7 +5,7 @@ Article content SHALL support ordered and unordered list blocks.
 
 #### Scenario: Ordered list block
 - **WHEN** an article has a `list` block with `ordered: true` and N items
-- **THEN** the page renders an `<ol>` with N `<li>` children, styled consistently with article paragraphs
+- **THEN** the page renders an `<ol>` with N `<li>` children, styled consistently with article paragraphs, and numbering begins at `start` when the block sets it
 
 ### Requirement: Articles render inline emphasis without raw HTML
 Paragraph, heading and list text SHALL support bold and italic. Text SHALL be rendered as React elements, never via `dangerouslySetInnerHTML`.

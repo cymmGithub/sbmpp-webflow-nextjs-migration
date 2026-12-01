@@ -59,7 +59,7 @@ export function DokumentyContent() {
           <input
             type="text"
             className={styles.searchInput}
-            placeholder="Szukaj dokumentu..."
+            placeholder="Szukaj..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             aria-label="Szukaj dokumentu"

@@ -15,8 +15,9 @@ export default function DokumentyPage() {
         <div className={styles.header}>
           <h1 className={styles.heading}>Dokumenty</h1>
           <p className={styles.subtitle}>
-            Poniżej znajdziesz regulaminy, statuty oraz inne dokumenty
-            Spółdzielni dostępne do pobrania i podglądu.
+            Oficjalne dokumenty, wytyczne operacyjne oraz statuty i regulaminy
+            Spółdzielni Budowlano-Mieszkaniowej Pracowników Państwowych
+            w Lublinie. Można je wyszukać oraz pobrać.
           </p>
         </div>
         <DokumentyContent />

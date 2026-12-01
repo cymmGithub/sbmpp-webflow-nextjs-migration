@@ -5,11 +5,15 @@ Every post linked from live `/ogloszenia` SHALL exist locally at the same slug, 
 
 #### Scenario: Walne Zgromadzenie post
 - **WHEN** a visitor opens `/ogloszenia/walne-zgromadzenie` locally
-- **THEN** the page shows the live post's title, date, banner and full agenda as an ordered list, with the live bold and italic emphasis
+- **THEN** the page shows the live post's title, date, banner and full agenda with the live list structure (ordered lists, the second continuing from 3), with the live bold and italic emphasis
 
 #### Scenario: Listing parity
 - **WHEN** local and live `/ogloszenia` are compared
-- **THEN** both list the same set of slugs in the same order
+- **THEN** both list the same set of slugs in the same order (as of the sync: `walne-zgromadzenie`, `jubileusz`)
+
+#### Scenario: Unpublished post
+- **WHEN** a post that exists locally returns 404 on live (as of the sync: `nowy-rok-2026`)
+- **THEN** it is removed locally: the route returns 404, and it appears in neither the listing, the related posts nor the sitemap
 
 ### Requirement: Every live document is downloadable locally
 Every file offered on live `/dokumenty` SHALL be listed locally with matching title and description, and SHALL download as a valid file of the stated format.

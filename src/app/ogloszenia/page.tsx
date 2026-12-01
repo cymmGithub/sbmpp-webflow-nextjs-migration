@@ -21,7 +21,7 @@ export default function OgloszeniaPage() {
         <header className={styles.masthead}>
           <h1 className={styles.heading}>Ogłoszenia</h1>
           <p className={styles.subtitle}>
-            Najnowsze informacje z życia Spółdzielni. Sprawdzaj komunikaty
+            Najnowsze informacje z życia Spółdzielni. Sprawdź komunikaty
             o awariach, pracach konserwacyjnych i sprawach administracyjnych.
           </p>
           <div className={styles.doubleRule} aria-hidden="true" />
