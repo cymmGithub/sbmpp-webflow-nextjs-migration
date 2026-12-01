@@ -1,5 +1,14 @@
 schema: spec-driven
 
+context: |
+  Migration of https://www.sbmpp.lublin.pl (Polish housing cooperative, est. 1925) from Webflow
+  to Next.js 15.5 App Router + React 18 + TypeScript + CSS Modules, fully static (SSG).
+  Content lives in typed data files in src/lib/data/*.ts; Payload CMS replaces them in a later phase.
+  Audience skews older residents: readability and clarity over flashiness. UI copy is Polish.
+  Source of truth for content and layout is the LIVE site DOM; the sbmpp.lublin.pl/ mirror is stale.
+  Deploy target: Vercel scope cymmgithubs-projects, project sbmpp (staging, noindex until DNS cutover).
+  Parallel changes run in separate git worktrees; respect the "File ownership" section of each design.md.
+
 # Project context (optional)
 # This is shown to AI when creating artifacts.
 # Add your tech stack, conventions, style guides, domain knowledge, etc.
