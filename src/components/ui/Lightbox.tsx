@@ -7,6 +7,7 @@ import styles from "./Lightbox.module.css";
 interface LightboxImage {
   src: string;
   alt: string;
+  /** Intrinsic pixel size of `src`: sets the aspect ratio and caps the displayed width */
   width: number;
   height: number;
 }
@@ -43,6 +44,9 @@ export function Lightbox({ images, initialIndex = 0, onClose }: LightboxProps) {
   }, [onClose, handlePrev, handleNext]);
 
   const current = images[currentIndex];
+  /* As large as fits in 90vw × 90vh at the true aspect, never above intrinsic size. Also the
+     `sizes` hint, so the browser picks a `w` candidate for the real box on any DPR. */
+  const displayWidth = `min(${current.width}px, 90vw, calc(90vh * ${current.width} / ${current.height}))`;
 
   return (
     <div className={styles.overlay} onClick={onClose} role="dialog" aria-modal="true">
@@ -60,6 +64,9 @@ export function Lightbox({ images, initialIndex = 0, onClose }: LightboxProps) {
           alt={current.alt}
           width={current.width}
           height={current.height}
+          sizes={displayWidth}
+          quality={90}
+          style={{ width: displayWidth }}
           className={styles.image}
         />
         {images.length > 1 && (

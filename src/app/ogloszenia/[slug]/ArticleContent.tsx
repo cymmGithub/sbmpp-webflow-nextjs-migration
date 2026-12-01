@@ -48,8 +48,7 @@ export function ArticleContent({ article, relatedArticles }: ArticleContentProps
     .map((block) => ({
       src: block.src,
       alt: block.alt || article.title,
-      width: 1000,
-      height: 700,
+      ...imageSize(block.src),
     }));
 
   const openLightbox = (imageIndex: number) => {

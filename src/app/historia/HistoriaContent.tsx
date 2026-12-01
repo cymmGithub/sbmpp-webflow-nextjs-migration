@@ -28,8 +28,7 @@ export function HistoriaContent() {
   const lightboxImages = allPhotos.map((photo) => ({
     src: photo.lightboxImage ?? photo.image,
     alt: photo.title,
-    width: 800,
-    height: 600,
+    ...photo.lightboxSize,
   }));
 
   /* Brass progress line: from timeline top down to mid-viewport */
