@@ -22,49 +22,46 @@
 }
 
 /* ===== Article Header ===== */
+/* Live's .news-content header: centred in the 840px column, above the banner. */
 .articleHeader {
-  margin-bottom: 2.5rem;
-  text-align: left;
+  width: 100%;
+  max-width: 52.5rem;
+  margin: 0 auto 1.5rem;
+  text-align: center;
 }
 
 .articleTitle {
-  font-size: 2.5rem;
-  line-height: 1.1em;
-  margin-bottom: 0.75rem;
-}
-
-.articleMeta {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  color: var(--color-text-medium);
-  font-size: 0.9rem;
-}
-
-.authorLogo {
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.metaText {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-}
-
-.metaAuthor {
-  font-weight: 500;
+  font-size: 4.2rem;
+  font-weight: 600;
+  line-height: 1.15em;
   color: var(--color-text-primary);
 }
 
-.metaDate {
-  font-size: 0.8rem;
+.articleIntro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.articleDescription {
+  font-size: 1.375rem;
+  line-height: 1.4em;
+  color: #161616;
+  margin: 10px 0;
+}
+
+.articleDate {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  color: #49494b;
+  margin: 0 0 1rem;
 }
 
 /* ===== Article Content ===== */
 .content {
   width: 100%;
-  max-width: 48rem;
+  max-width: 52.5rem;
   margin: 0 auto;
   text-align: left;
 }
@@ -133,47 +130,54 @@
 }
 
 /* ===== Related Articles ===== */
+/* Live's .section-ogloszenia-pozostale and .news-card */
 .relatedSection {
-  margin-top: 4rem;
   width: 100%;
-  border-top: 1px solid var(--color-grey-mid);
-  padding-top: 2.5rem;
+  margin-top: 4rem;
+  padding-top: 4rem;
+  text-align: left;
 }
 
+/* Hidden like live's display:none heading, but kept for screen readers */
 .relatedHeading {
-  font-size: 1.5rem;
-  font-weight: 500;
-  margin-bottom: 1.5rem;
-  text-align: left;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .relatedGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 3rem;
+  margin-top: 1.5rem;
 }
 
 .relatedCard {
   display: flex;
   flex-direction: column;
-  border-radius: 6px;
+  justify-content: space-between;
+  align-items: flex-start;
+  border: 1px solid var(--color-text-medium);
   overflow: hidden;
-  background-color: var(--color-tan-darker);
+  color: var(--color-text-primary);
   text-decoration: none;
-  color: inherit;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: border-color 0.3s;
 }
 
 .relatedCard:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-  color: inherit;
+  color: var(--color-text-primary);
 }
 
 .relatedImageWrapper {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 3 / 2;
 }
 
 .relatedImage {
@@ -181,23 +185,57 @@
 }
 
 .relatedBody {
-  padding: 1rem;
   display: flex;
   flex-direction: column;
   flex: 1;
-}
-
-.relatedTitle {
-  font-size: 1.1rem;
-  font-weight: 500;
-  line-height: 1.3em;
-  margin-bottom: 0.5rem;
+  align-items: flex-start;
+  width: 100%;
+  padding: 0 2rem 2rem;
 }
 
 .relatedDate {
-  font-size: 0.8rem;
+  font-size: 0.875rem;
+  line-height: 1.5rem;
   color: var(--color-text-medium);
+  margin-bottom: 1rem;
+}
+
+.relatedTitle {
+  font-size: 1.4rem;
+  font-weight: 400;
+  line-height: 1.25em;
+  margin-bottom: 0.5rem;
+}
+
+.relatedDescription {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  color: #49494b;
+  margin-bottom: 1rem;
+}
+
+.relatedButton {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   margin-top: auto;
+  padding: 0.5rem 0;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5em;
+  color: #49494b;
+  transition: color 0.3s;
+}
+
+.relatedArrow {
+  display: block;
+  flex-shrink: 0;
+  opacity: 0.8;
+}
+
+.relatedCard:hover .relatedButton {
+  color: var(--color-text-primary);
+  text-decoration: underline;
 }
 
 /* ===== Responsive ===== */
@@ -207,7 +245,24 @@
   }
 
   .articleTitle {
-    font-size: 2rem;
+    font-size: 4rem;
+  }
+
+  .articleDescription {
+    font-size: 1.25rem;
+  }
+
+  .relatedSection {
+    padding-top: 5rem;
+  }
+
+  .relatedGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .relatedBody {
+    padding: 1.25rem;
   }
 }
 
@@ -217,7 +272,16 @@
   }
 
   .articleTitle {
-    font-size: 1.75rem;
+    font-size: 3.5rem;
+  }
+
+  .articleDescription {
+    width: 100%;
+  }
+
+  .articleDate {
+    font-size: 0.875rem;
+    line-height: 1.375rem;
   }
 
   .contentHeading {
@@ -225,12 +289,38 @@
   }
 
   .relatedGrid {
-    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .relatedTitle {
+    font-size: 1.25rem;
+  }
+
+  .relatedDescription {
+    font-size: 0.875rem;
+    line-height: 1.375rem;
   }
 }
 
 @media screen and (max-width: 479px) {
+  /* Live's container padding here is 0.7rem (local 1rem). Give the header live's
+     measure so live's title size wraps as on live and never overflows the page. */
+  .articleHeader {
+    width: auto;
+    margin-left: -0.3rem;
+    margin-right: -0.3rem;
+  }
+
   .articleTitle {
-    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    font-size: calc(0.75rem + 11vw);
+  }
+
+  .relatedGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .relatedDate {
+    font-size: 0.8rem;
   }
 }

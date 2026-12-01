@@ -61,6 +61,15 @@ export function ArticleContent({ article, relatedArticles }: ArticleContentProps
   return (
     <section className={styles.section}>
       <div className="container">
+        {/* Article Header: title, then description and date, above the banner as on live */}
+        <div className={styles.articleHeader}>
+          <h1 className={styles.articleTitle}>{article.title}</h1>
+          <div className={styles.articleIntro}>
+            <p className={styles.articleDescription}>{article.description}</p>
+            <p className={styles.articleDate}>{article.date}</p>
+          </div>
+        </div>
+
         {/* Banner */}
         <div className={styles.bannerWrapper}>
           <Image
@@ -72,25 +81,6 @@ export function ArticleContent({ article, relatedArticles }: ArticleContentProps
             quality={90}
             priority
           />
-        </div>
-
-        {/* Article Header */}
-        <div className={styles.articleHeader}>
-          <h1 className={styles.articleTitle}>{article.title}</h1>
-          <div className={styles.articleMeta}>
-            <Image
-              src="/images/sbmpp-logo-256.png"
-              alt="SBMPP"
-              width={36}
-              height={36}
-              quality={90}
-              className={styles.authorLogo}
-            />
-            <div className={styles.metaText}>
-              <span className={styles.metaAuthor}>{article.author}</span>
-              <span className={styles.metaDate}>{article.date}</span>
-            </div>
-          </div>
         </div>
 
         {/* Article Body */}
@@ -137,7 +127,7 @@ export function ArticleContent({ article, relatedArticles }: ArticleContentProps
                     src={block.src}
                     alt={block.alt || article.title}
                     {...size}
-                    sizes="(max-width: 767px) 80vw, (max-width: 991px) 480px, 615px"
+                    sizes="(max-width: 767px) 80vw, (max-width: 991px) 480px, 672px"
                     quality={90}
                     style={{ maxWidth: size.width }}
                     className={styles.contentImage}
@@ -171,13 +161,30 @@ export function ArticleContent({ article, relatedArticles }: ArticleContentProps
                       alt={related.title}
                       fill
                       className={styles.relatedImage}
-                      sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 400px"
+                      sizes="(max-width: 479px) 100vw, (max-width: 991px) 50vw, 440px"
                       quality={90}
                     />
                   </div>
                   <div className={styles.relatedBody}>
-                    <h4 className={styles.relatedTitle}>{related.title}</h4>
                     <span className={styles.relatedDate}>{related.date}</span>
+                    <h4 className={styles.relatedTitle}>{related.title}</h4>
+                    <p className={styles.relatedDescription}>{related.description}</p>
+                    <span className={styles.relatedButton}>
+                      Przejdź
+                      {/* live's arrow_outward icon */}
+                      <svg
+                        className={styles.relatedArrow}
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M6.5 5.5V7.5H15.09L5.5 17.09L6.91 18.5L16.5 8.91V17.5H18.5V5.5H6.5Z"
+                          fill="#333333"
+                        />
+                      </svg>
+                    </span>
                   </div>
                 </Link>
               ))}
