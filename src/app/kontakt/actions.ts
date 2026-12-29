@@ -4,7 +4,7 @@ import { checkBotId } from "botid/server";
 import { Resend } from "resend";
 
 const FROM = "Formularz SBMPP <formularz@sbmpp.lublin.pl>";
-const TO = "sekretariat@sbmpp.lublin.pl";
+const TO = "zarzad@sbmpp.lublin.pl";
 
 // Mirror the inputs' maxLength in ContactForm.tsx.
 const MAX_FIELD = 256;

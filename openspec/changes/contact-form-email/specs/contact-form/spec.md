@@ -18,11 +18,11 @@ The contact form SHALL report success only after the email provider has accepted
 ## ADDED Requirements
 
 ### Requirement: Valid submissions are emailed to the office
-With delivery configured, each valid, human submission SHALL be sent as one plain-text email from `formularz@sbmpp.lublin.pl` to `sekretariat@sbmpp.lublin.pl`, with Reply-To set to the visitor's email.
+With delivery configured, each valid, human submission SHALL be sent as one plain-text email from `formularz@sbmpp.lublin.pl` to `zarzad@sbmpp.lublin.pl`, with Reply-To set to the visitor's email.
 
 #### Scenario: Successful submission
 - **WHEN** a visitor submits valid name, email, subject and message
-- **THEN** exactly one email arrives at `sekretariat@sbmpp.lublin.pl` with the visitor's fields in the body and Reply-To equal to the visitor's email, and the visitor sees the success toast
+- **THEN** exactly one email arrives at `zarzad@sbmpp.lublin.pl` with the visitor's fields in the body and Reply-To equal to the visitor's email, and the visitor sees the success toast
 
 #### Scenario: No auto-reply
 - **WHEN** any submission is processed

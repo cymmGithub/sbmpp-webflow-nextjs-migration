@@ -1,12 +1,12 @@
 ## Why
 
-The staging contact form is deliberately inactive: the only alternative was a form that reported unsent messages as sent. Residents need a working form. The user chose Resend, on a direct Free account (3,000 emails/month, 100/day), to deliver submissions to `sekretariat@sbmpp.lublin.pl`.
+The staging contact form is deliberately inactive: the only alternative was a form that reported unsent messages as sent. Residents need a working form. The user chose Resend, on a direct Free account (3,000 emails/month, 100/day), to deliver submissions to `zarzad@sbmpp.lublin.pl`.
 
 ## What Changes
 
 - Send each valid submission as a plain-text email via Resend:
   - From: `formularz@sbmpp.lublin.pl` (domain verified in Resend, region eu-west-1)
-  - To: `sekretariat@sbmpp.lublin.pl`
+  - To: `zarzad@sbmpp.lublin.pl`
   - Reply-To: the resident's address
 - The form becomes active only when `RESEND_API_KEY` is present at build time. Without it, the current inactive notice stays, so code can ship before the domain is verified.
 - Bot protection: Vercel BotID on the server action, a hidden honeypot field, and server-side length limits mirroring the inputs' `maxLength`.

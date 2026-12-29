@@ -7,7 +7,7 @@
 
 ## Goals / Non-Goals
 
-**Goals:** reliable delivery to the sekretariat, no false success, no spam relay, residents' data processed in the EU.
+**Goals:** reliable delivery to the zarząd, no false success, no spam relay, residents' data processed in the EU.
 **Non-Goals:**
 - RODO information clause or privacy policy: the cooperative must supply the wording. Live has neither; this is tracked as an open question.
 - Email templates or HTML email
@@ -17,7 +17,7 @@
 ## Decisions
 
 1. **Resend SDK (`resend` npm), plain-text body only.** Plain text means user input can't inject HTML. Strip CR/LF from the subject, which is built from `temat`: `Formularz kontaktowy: <temat>`. *Alternative:* a React Email template. Rejected because a contact relay doesn't need it.
-2. **Addressing:** From `Formularz SBMPP <formularz@sbmpp.lublin.pl>`, To `sekretariat@sbmpp.lublin.pl`, Reply-To the resident's validated email. Never put the resident's address in From: it would fail DMARC alignment and look like spoofing.
+2. **Addressing:** From `Formularz SBMPP <formularz@sbmpp.lublin.pl>`, To `zarzad@sbmpp.lublin.pl`, Reply-To the resident's validated email. Never put the resident's address in From: it would fail DMARC alignment and look like spoofing.
 3. **Activation by configuration.** `kontakt/page.tsx` (a server component) reads `Boolean(process.env.RESEND_API_KEY)` at build time and passes `active` to `ContactForm`.
    - Inactive: render today's notice and disabled fieldset.
    - The server action also returns the inactive error when the key is missing.
