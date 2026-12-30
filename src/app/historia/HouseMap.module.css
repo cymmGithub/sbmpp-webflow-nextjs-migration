@@ -1,0 +1,228 @@
+.wrap {
+  position: relative;
+  margin-top: 1.5rem;
+}
+
+.frame {
+  --height: 31rem;
+  position: relative;
+  overflow: hidden;
+  height: var(--height);
+  touch-action: manipulation;
+}
+
+/*
+ * The sheet is the whole map, 1460 by 810 units, and the frame shows a part of it.
+ * Phones: at least 620 units high and 470 wide, centred on the point 979, 533,
+ * so that the houses around ul. Narutowicza fill the frame.
+ */
+.sheet {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(1460 / 620 * var(--height), 1460 / 470 * 100%);
+  aspect-ratio: 1460 / 810;
+  transform: translate(-56.78%, -54.69%);
+}
+
+.sheet > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+}
+
+.sheet text {
+  fill: var(--color-gold);
+  stroke: var(--color-near-black);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.house {
+  outline-offset: 6px;
+  cursor: pointer;
+}
+
+.walls {
+  fill: var(--color-near-black);
+  transition: fill 0.35s;
+}
+
+.outline {
+  fill: none;
+  stroke: var(--color-gold);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lit .walls {
+  fill: var(--color-gold);
+}
+
+.selected .walls {
+  fill: var(--color-white);
+}
+
+.selected .outline {
+  stroke: var(--color-white);
+  stroke-width: 5;
+}
+
+.year {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0.7rem 1.1rem 0.95rem var(--side);
+  background: var(--color-near-black);
+  color: var(--color-gold);
+  font-size: 2.4rem;
+  font-variant-numeric: oldstyle-nums;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.replay {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  min-height: 44px;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--color-brass);
+  background: var(--color-near-black);
+  color: var(--color-gold);
+  font: 500 1rem/1.2 var(--font-body);
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr;
+  align-content: center;
+  column-gap: 1rem;
+  padding: 1.1rem var(--side) 0;
+}
+
+.card > span {
+  grid-row: 1 / 4;
+}
+
+.card h3 {
+  align-self: end;
+  font-size: 1.45rem;
+  font-weight: 500;
+}
+
+.card p {
+  color: var(--color-gold);
+  font-size: 1.2rem;
+  font-variant-numeric: oldstyle-nums;
+}
+
+.card a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-gold);
+  text-underline-offset: 4px;
+}
+
+.distant {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.1rem;
+  margin-top: 1.25rem;
+}
+
+.distant p {
+  width: 100%;
+}
+
+.distant button {
+  min-height: 44px;
+  color: var(--color-gold);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.credit {
+  --credit-color: #a89c7c;
+}
+
+.credit a {
+  color: var(--color-gold);
+}
+
+@media (max-width: 359px) {
+  .card {
+    grid-template-columns: 7rem 1fr;
+  }
+
+  .card h3 {
+    font-size: 1.2rem;
+  }
+}
+
+/* Computers: at least 1330 by 790 units, centred on the point 815, 485 */
+@media (min-width: 1000px) {
+  .wrap {
+    max-width: 96rem;
+    margin: 2.5rem auto 0;
+    padding-inline: 4rem;
+  }
+
+  .frame {
+    --height: 44rem;
+    border: 1px solid var(--color-track);
+  }
+
+  .sheet {
+    width: max(1460 / 1330 * 100%, 1460 / 790 * var(--height));
+    transform: translate(-45.55%, -48.77%);
+  }
+
+  .year {
+    padding: 0.9rem 2.6rem 1.4rem 1.9rem;
+    font-size: 4rem;
+  }
+
+  .replay {
+    right: 1.5rem;
+    bottom: 1.5rem;
+  }
+
+  .card {
+    position: absolute;
+    bottom: 2rem;
+    left: 6rem;
+    display: block;
+    width: 21rem;
+    padding: 1rem 1.1rem 0.6rem;
+    border: 1px solid var(--color-brass);
+    background: var(--color-near-black);
+  }
+
+  .card h3 {
+    margin-top: 0.6rem;
+  }
+
+  .distant p {
+    width: auto;
+    margin-right: 0.5rem;
+  }
+}
+
+@media (min-width: 1000px) and (max-width: 1279px) {
+  .card {
+    left: 4rem;
+    width: 17rem;
+  }
+}

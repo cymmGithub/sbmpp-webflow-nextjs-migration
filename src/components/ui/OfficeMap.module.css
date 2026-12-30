@@ -49,17 +49,6 @@
   font: 600 15px var(--font-display);
 }
 
-.source {
-  color: var(--color-text-medium);
-  font: 400 0.84rem/1.4 var(--font-body);
-}
-
-.source a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-}
-
 @media (min-width: 1000px) {
   .frame {
     --height: 30rem;

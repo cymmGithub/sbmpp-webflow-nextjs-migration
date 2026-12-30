@@ -40,10 +40,10 @@ Owner: worker `ui` (herdr worktree, branch `change/ui-redesign`). Read design.md
 
 ## 6. Historia
 
-- [ ] 6.1 Build the opening with the engravings, the axis, the note, the quotes and the houses on both sides (5)
-- [ ] 6.2 Build the break of the axis from 1933 to 1960 (6)
-- [ ] 6.3 Build the map that grows, the card of the selected house, the buttons for the four distant houses and the credit (7)
-- [ ] 6.4 Connect the photos and the statute with the lightbox, and give the lightbox the look of the mock without a change to its size rules
+- [x] 6.1 Build the opening with the engravings, the axis, the note, the quotes and the houses on both sides (5)
+- [x] 6.2 Build the break of the axis from 1933 to 1960 (6)
+- [x] 6.3 Build the map that grows, the card of the selected house, the buttons for the four distant houses and the credit (7)
+- [x] 6.4 Connect the photos and the statute with the lightbox, and give the lightbox the look of the mock without a change to its size rules
 
 ## 7. Dokumenty and Przetargi
 

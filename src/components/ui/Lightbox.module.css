@@ -1,85 +1,60 @@
-.overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.9);
-  z-index: 10000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
+.lightbox {
+  --focus-color: var(--color-gold);
+  width: 100vw;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgba(10, 10, 10, 0.97);
+  color: var(--color-white);
 }
 
-.content {
-  position: relative;
-  max-width: 90vw;
-  max-height: 96vh;
-  cursor: default;
+.lightbox[open] {
+  display: grid;
+  place-items: center;
 }
 
+/* The width is set inline from the intrinsic size (Lightbox.tsx) */
 .image {
   max-width: 90vw;
   max-height: 90vh;
-  /* width is set inline from the intrinsic size (Lightbox.tsx) */
-  height: auto;
   object-fit: contain;
 }
 
-.close {
+.head,
+.foot {
   position: absolute;
-  top: -40px;
-  right: 0;
-  background: none;
-  border: none;
-  color: #fff;
-  cursor: pointer;
-  opacity: 0.8;
-  padding: 8px;
-  z-index: 1;
+  inset-inline: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-inline: var(--side);
+  background: rgba(10, 10, 10, 0.8);
 }
 
-.close:hover {
-  opacity: 1;
+.head {
+  top: 0;
 }
 
-.prev,
-.next {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  background: none;
-  border: none;
-  color: #fff;
-  font-size: 3rem;
-  cursor: pointer;
-  opacity: 0.5;
-  padding: 0 16px;
-  line-height: 1;
+.foot {
+  bottom: 0;
+  padding-bottom: env(safe-area-inset-bottom);
 }
 
-.prev:hover,
-.next:hover {
-  opacity: 1;
+.head b {
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.25;
 }
 
-.prev {
-  left: -60px;
-}
-
-.next {
-  right: -60px;
-}
-
-@media screen and (max-width: 767px) {
-  .prev {
-    left: 0;
-  }
-
-  .next {
-    right: 0;
-  }
-
-  .close {
-    top: 8px;
-    right: 8px;
-  }
+.head button,
+.foot button {
+  min-height: 48px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }

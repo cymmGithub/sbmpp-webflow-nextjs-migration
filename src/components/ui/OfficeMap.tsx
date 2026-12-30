@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { officeMapLabels, officeMapViewBox, officePoint } from "@/lib/data/map";
 import { canPaint, paint, whenVisible } from "@/lib/paint";
+import { MapCredit } from "./MapCredit";
 import { MapLabels } from "./MapLabels";
 import styles from "./OfficeMap.module.css";
 
@@ -57,16 +58,7 @@ export function OfficeMap() {
           </svg>
         </div>
       </div>
-      <p className={styles.source}>
-        Mapa: ©{" "}
-        <a
-          href="https://www.openstreetmap.org/copyright"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          OpenStreetMap
-        </a>
-      </p>
+      <MapCredit />
     </div>
   );
 }

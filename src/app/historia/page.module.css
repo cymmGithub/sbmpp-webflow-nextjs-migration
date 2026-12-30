@@ -1,414 +1,108 @@
-/*
- * Historia — dark centennial timeline.
- * Measured from the original Webflow page at 1440px:
- *   ground #161616, spine track #413F3E, brass progress #7B6E4C,
- *   item grid 570px 160px 570px (max 1300px), year 48px/400 right-aligned,
- *   quote 32px/600 italic at 64% width, photo column 570px with
- *   1px white border, captions 19.2px/28.8px.
- */
-
 .page {
-  --hist-bg: #161616;
-  --hist-track: #413f3e;
-  --hist-brass: #7b6e4c;
-  --hist-text: #ffffff;
-  background-color: var(--hist-bg);
-  color: var(--hist-text);
-  width: 100%;
+  --focus-color: var(--color-gold);
+  background: var(--color-near-black);
+  color: var(--color-white);
 }
 
-/* ===== Hero ===== */
-.hero {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+.opening {
+  padding-top: 2.5rem;
   text-align: center;
-  padding: 12.5rem 2rem 8rem;
-  background-color: var(--hist-bg);
-  background-image: url("/images/historia/historia-background.svg");
-  background-position: 50% 100%;
-  background-repeat: no-repeat;
-  background-size: cover;
 }
 
-.heading {
-  font-family: var(--font-display);
-  font-size: 5.1875rem;
-  font-weight: 600;
-  line-height: 1.15em;
-  text-transform: uppercase;
-  color: var(--hist-text);
-  margin-bottom: 1.5rem;
-}
-
-.subtitle {
-  font-family: var(--font-display);
-  font-size: 1.375rem;
-  font-weight: 600;
-  line-height: 1.4em;
-  color: var(--hist-text);
-  max-width: 60rem;
-  margin-bottom: 0;
-}
-
-/* ===== Timeline section ===== */
-.timelineSection {
-  background-color: var(--hist-bg);
-}
-
-.timeline {
-  position: relative;
-  max-width: 82rem;
-  margin: 0 auto;
-  padding: 0 0.375rem;
-}
-
-.progressBarTrack {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  transform: translateX(-50%);
-  background-color: var(--hist-track);
-}
-
-.progressBarFill {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  width: 2px;
-  transform: translateX(-50%);
-  background-color: var(--hist-brass);
-}
-
-/* ----- sticky legend straddling the spine ----- */
-.legend {
-  position: sticky;
-  top: calc(var(--nav-height) + 0.7rem);
-  z-index: 5;
-  display: flex;
-  justify-content: center;
-  margin-top: 1.25rem;
-  font-size: 0.8rem;
-  line-height: 1.5rem;
-  color: var(--hist-text);
-}
-
-/* Each label fills half the row, so their boundary sits exactly
-   on the spine regardless of text width. */
-.legendRok {
-  flex: 1;
-  text-align: right;
-  padding-right: 1.5rem;
-}
-
-.legendDzis {
-  flex: 1;
-  text-align: left;
-  padding-left: 1.5rem;
-}
-
-/* ----- timeline item: 570 / 160 / 570 grid ----- */
-.timelineEntry {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 10rem minmax(0, 1fr);
-  padding: 5rem 0;
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
-}
-
-.timelineEntry.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* ----- left column: year + editorial quote ----- */
-.entryLeft {
-  text-align: right;
-}
-
-.yearLabel {
-  /* rides the spine alongside the sticky dot, like the original */
-  position: sticky;
-  top: calc(50vh - 7px);
-  font-family: var(--font-display);
+.opening h1 {
   font-size: 3rem;
-  font-weight: 400;
-  line-height: 1.2em;
-  color: var(--hist-text);
-  margin: -18px 20px 0 0;
-}
-
-.sideNote {
-  font-family: var(--font-display);
-  font-size: 2rem;
-  font-style: italic;
   font-weight: 600;
-  line-height: 1.2em;
-  color: var(--hist-text);
-  max-width: 64%;
-  text-align: center;
-  margin: 0;
+  text-transform: uppercase;
 }
 
-/* ----- center column: sticky spine dot ----- */
-.entryCenter {
+.opening p {
+  max-width: 40rem;
+  margin: 0.75rem auto 0;
+  font-weight: 500;
+}
+
+.years {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  align-items: flex-start;
+  gap: 0 1.4rem;
+  margin-top: 0.75rem;
 }
 
-.dot {
-  position: sticky;
-  top: 50vh;
-  width: 15px;
-  height: 15px;
-  border-radius: 100%;
-  background-color: var(--hist-text);
-  margin-top: 10px;
-}
-
-/* ----- right column: heading + framed photo + caption ----- */
-.entryRight {
-  text-align: center;
-}
-
-/* Webflow renders an empty caption div (margin-top 20px) after every
-   photo, so uncaptioned blocks still end with a 20px tail. */
-.photoBlock {
-  margin-bottom: 20px;
-}
-
-.photoBlock:has(.entryDescription) {
-  margin-bottom: 0;
-}
-
-.entryTitle {
-  font-family: var(--font-display);
-  font-size: 1.7rem;
-  font-weight: 400;
-  line-height: 1.3em;
-  color: var(--hist-text);
-  margin-bottom: 10px;
-}
-
-.entryTitleFirst {
-  margin-bottom: 2.5rem;
-}
-
-.entryImage {
-  width: 100%;
-  height: auto;
-  border: 1px solid #fff;
-  cursor: pointer;
-  transition: opacity 0.3s;
-}
-
-.entryImage:hover {
-  opacity: 0.85;
-}
-
-.entryImageHalf {
-  width: auto;
-  max-width: 50%;
-  margin: 0 auto;
-  border: none;
-}
-
-.entryDescription {
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  line-height: 1.5em;
-  color: var(--hist-text);
-  margin: 20px 0 0;
-}
-
-.sourceLink {
+.years a {
   display: flex;
-  justify-content: center;
   align-items: center;
-  color: var(--color-link);
+  min-height: 44px;
+  color: var(--color-gold);
+  font-variant-numeric: oldstyle-nums;
+  text-underline-offset: 5px;
 }
 
-.sourceLink span {
-  color: #4a9be6;
-  font-size: 0.9rem;
-  line-height: 1.5rem;
-  margin-right: 5px;
+.engravings {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
 }
 
-/* ===== Bottom map section ===== */
-.bottomSection {
+.engravings img:nth-child(2) {
+  width: 44px;
+  margin-bottom: 4px;
+}
+
+.engravings img:last-child {
+  justify-self: end;
+}
+
+.map {
+  padding-block: 2.5rem 3rem;
+  border-top: 1px solid var(--color-track);
+}
+
+.mapText {
+  max-width: 64rem;
   text-align: center;
-  padding: 8rem 2rem;
-  background-color: var(--hist-bg);
-  background-image: url("/images/historia/historia-background-bottom.svg");
-  background-position: 50% 100%;
-  background-repeat: no-repeat;
-  background-size: cover;
 }
 
-.bottomDescription {
-  font-family: var(--font-display);
-  font-size: 1.375rem;
+.mapText h2 {
+  font-size: 1.9rem;
   font-weight: 600;
-  line-height: 1.4em;
-  color: var(--hist-text);
-  max-width: 60rem;
-  margin: 0 auto;
 }
 
-.mapImage {
-  display: block;
-  width: auto;
-  max-width: 50%;
-  height: auto;
-  margin: 2.5rem auto 0;
+.mapText p {
+  margin-top: 0.8rem;
+  text-wrap: balance;
 }
 
-.mapCaption {
-  font-family: var(--font-display);
-  font-size: 0.9rem;
-  line-height: 1.5rem;
-  color: var(--hist-text);
-  margin: 0;
-}
-
-/* ===== Responsive ===== */
-@media screen and (max-width: 991px) {
-  .hero {
-    padding-top: 9rem;
+@media (min-width: 1000px) {
+  .opening {
+    padding: 4.5rem 0 11rem;
+    background: url("/images/historia/ryc-cala.webp") 50% 100% / max(100%, 1200px) auto no-repeat;
   }
 
-  .heading {
-    font-size: 3.6rem;
+  .opening h1 {
+    font-size: 5.2rem;
   }
 
-  .timelineEntry {
-    grid-template-columns: minmax(0, 1fr) 4rem minmax(0, 1fr);
-    padding: 3.5rem 0;
+  .opening p {
+    font-size: 1.375rem;
+    font-weight: 600;
   }
 
-  .yearLabel {
-    font-size: 2.2rem;
-    margin-top: -10px;
+  .engravings {
+    display: none;
   }
 
-  .sideNote {
-    font-size: 1.4rem;
-    max-width: 85%;
+  .map {
+    padding-block: 4.5rem 4rem;
   }
 
-  .entryTitle {
-    font-size: 1.4rem;
-  }
-
-  .entryDescription {
-    font-size: 1.05rem;
-  }
-}
-
-@media screen and (max-width: 767px) {
-  .hero {
-    padding: 7rem 1.25rem 3rem;
-  }
-
-  .heading {
+  .mapText h2 {
     font-size: 2.6rem;
   }
 
-  .subtitle {
-    font-size: 1.05rem;
-  }
-
-  .timeline {
-    padding: 0 1.25rem;
-  }
-
-  /* single column: spine on the left, content to its right */
-  .progressBarTrack,
-  .progressBarFill {
-    left: 1.95rem;
-    transform: none;
-  }
-
-  .legend {
-    justify-content: flex-start;
-    padding-left: 3.5rem;
-  }
-
-  .legendRok,
-  .legendDzis {
-    flex: none;
-    text-align: left;
-    padding: 0;
-  }
-
-  .legendRok {
-    margin-right: 1.5rem;
-  }
-
-  .timelineEntry {
-    grid-template-columns: 2.5rem minmax(0, 1fr);
-    padding: 2.5rem 0;
-  }
-
-  .entryCenter {
-    grid-column: 1;
-    grid-row: 1 / span 2;
-    justify-content: flex-start;
-    padding-left: 0.28rem;
-  }
-
-  .entryLeft {
-    grid-column: 2;
-    grid-row: 1;
-    text-align: left;
-    margin-bottom: 1.25rem;
-  }
-
-  .yearLabel {
-    position: static;
-    font-size: 1.8rem;
-    margin: 0;
-  }
-
-  .sideNote {
-    text-align: left;
-    max-width: 100%;
-    margin-top: 0.75rem;
-    font-size: 1.1rem;
-  }
-
-  .entryRight {
-    grid-column: 2;
-    grid-row: 2;
-    text-align: left;
-  }
-
-  .entryTitle {
+  .mapText p {
     font-size: 1.25rem;
-  }
-
-  .entryDescription {
-    font-size: 0.95rem;
-  }
-
-  .sourceLink {
-    justify-content: flex-start;
-  }
-
-  .bottomSection {
-    padding: 4rem 1.25rem 6rem;
-  }
-
-  .bottomDescription {
-    font-size: 1.05rem;
-  }
-
-  .mapImage {
-    max-width: 100%;
   }
 }
