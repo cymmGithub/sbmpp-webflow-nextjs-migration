@@ -23,6 +23,8 @@ const FIRST_YEAR = 1925;
 const SCALE_YEARS = 76;
 const GAP = { from: 1933, to: 1960 };
 const FIRST_HOUSE = 1;
+/* The current house grows for 450 ms, see .slide in the CSS. The paint starts after that. */
+const GROWTH = 450;
 
 const percent = (years: number) => `${((years / SCALE_YEARS) * 100).toFixed(2)}%`;
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
@@ -84,7 +86,7 @@ export function HundredYears({ heading, slides }: { heading: string; slides: Sli
         if (i < index) painter?.showSepia();
         if (i > index) painter?.showDrawing();
       });
-      paintCurrent(160);
+      paintCurrent(GROWTH);
     };
 
     /* ----- position ----- */

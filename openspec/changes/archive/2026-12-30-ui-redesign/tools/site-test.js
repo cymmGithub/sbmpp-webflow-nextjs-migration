@@ -1,10 +1,10 @@
 /*
  * Tests of the real site. Start the production build first, then run each part:
  *   node site-test.js <path of playwright-core> <part> [address]
- * Parts: widths, time, home, pages, defaults, readable, sharp
+ * Parts: widths, time, home, houses, pages, defaults, readable, sharp
  * Styles in the build have names such as HundredYears_tape__abc, so selectors look for a part of the name.
  */
-const { chromium } = require(process.argv[2]);
+const { chromium, firefox, webkit } = require(process.argv[2]);
 const part = process.argv[3];
 const URL_ = process.argv[4] || 'http://127.0.0.1:3177';
 const PAGES = ['', 'kontakt', 'dokumenty', 'historia', 'ogloszenia', 'ogloszenia/walne-zgromadzenie', 'ogloszenia/jubileusz', 'przetargi', 'schemat-organizacyjny', 'strefa-mieszkanca', 'nie-ma-takiej'];
@@ -15,8 +15,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 (async () => {
   const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--autoplay-policy=no-user-gesture-required'] });
   /* A page that collects errors, answers from 400 on, and requests to other hosts */
-  const open = async (options = {}, time) => {
-    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'pl-PL', ...options });
+  const open = async (options = {}, time, engine = browser) => {
+    const context = await engine.newContext({ viewport: { width: 390, height: 844 }, locale: 'pl-PL', ...options });
     const page = await context.newPage();
     page.faults = []; page.asked = [];
     page.on('pageerror', (e) => page.faults.push(e.message));
@@ -144,6 +144,65 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
         const button = p.locator('section[aria-label^=Rysunek] button'); const before = [await button.getAttribute('aria-label'), await p.evaluate(() => getComputedStyle(document.querySelector('video').parentElement).backgroundImage.includes('film-telefon-start'))]; await button.click(); await wait(300); check(before[0] === 'Odtwórz film' && before[1] && await button.getAttribute('aria-label') === 'Zatrzymaj film', 'browser blocks the film', before);
       })(),
     ]);
+  }
+
+  if (part === 'houses') {
+    const toTape = (page) => page.evaluate(() => document.querySelector('[class*=tape]').scrollIntoView({ block: 'center', behavior: 'instant' }));
+    const phone = { hasTouch: true, isMobile: true, deviceScaleFactor: 2 }, computer = { viewport: { width: 1440, height: 900 } };
+    /* Share of the frame, in percent, with lines of the drawing inside and outside of the photo */
+    const lines = async (page, frame) => {
+      await frame.evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' })); await wait(2600);
+      const shot = async (state, css) => { await frame.evaluate((e, s) => { e.dataset.paint = s; e.removeAttribute('data-sepia'); }, state); const style = await page.addStyleTag({ content: `[data-paint] *{transition:none!important}${css}` }); await wait(120); const r = await frame.boundingBox(); const png = await page.screenshot({ clip: r }); await style.evaluate((e) => e.remove()); return png.toString('base64'); };
+      const shots = [await shot('waiting', '[data-paint] > *{visibility:hidden}'), await shot('waiting', ''), await shot('done', '[data-paint] img{filter:brightness(0) invert(.5)!important}')];
+      return page.evaluate(async (list) => {
+        const [empty, drawing, photo] = await Promise.all(list.map(async (b) => { const i = await createImageBitmap(await (await fetch('data:image/png;base64,' + b)).blob()); const c = new OffscreenCanvas(i.width, i.height).getContext('2d'); c.drawImage(i, 0, 0); return c.getImageData(0, 0, i.width, i.height).data; }));
+        let inside = 0, outside = 0; const far = (a, b, i) => Math.max(Math.abs(a[i] - b[i]), Math.abs(a[i + 1] - b[i + 1]), Math.abs(a[i + 2] - b[i + 2]));
+        for (let i = 0; i < empty.length; i += 4) if (far(drawing, empty, i) > 40) { if (far(photo, empty, i) < 8) outside++; else inside++; }
+        return { inside: +(inside / empty.length * 400).toFixed(2), outside: +(outside / empty.length * 400).toFixed(3) };
+      }, shots);
+    };
+    /* What every frame of the strip shows. A house is "wrong" if it paints away from the middle, or if its colors appear although it had none. */
+    const record = (page) => page.evaluate(() => {
+      const tape = document.querySelector('[class*=tape]'), slides = [...tape.children], seen = window.seen = { frames: [], wrong: [], run: true }, colored = new Set(), start = performance.now();
+      const step = (now) => {
+        if (!seen.run) return; const at = slides.findIndex((e) => /active/i.test(e.className));
+        const houses = slides.map((s, i) => { const f = s.querySelector('[data-paint]'); if (!f) return null; const photo = getComputedStyle(f.querySelector('img')), canvas = f.querySelector('canvas'); return { i, state: f.dataset.paint, sepia: f.hasAttribute('data-sepia'), photo: +photo.opacity, tone: photo.filter === 'none' ? 0 : +photo.filter.match(/sepia\(([\d.]+)/)[1], canvas: canvas ? +getComputedStyle(canvas).opacity : null, size: s.getBoundingClientRect().width / s.offsetWidth }; });
+        for (const h of houses) if (h) { if (h.state === 'done' && !h.sepia) colored.add(h.i); if (h.state === 'painting' && h.i !== at) seen.wrong.push(`${h.i} paints, ${at} is current`); if (!colored.has(h.i) && h.photo > 0.05 && h.tone < 0.9) seen.wrong.push(`${h.i} flashes, sepia ${h.tone}`); if (h.photo < 0.05 && h.tone >= 0.9) colored.delete(h.i); }
+        seen.frames.push({ t: now - start, at, now: houses[at], before: houses[at - 1] }); requestAnimationFrame(step);
+      }; requestAnimationFrame(step);
+    });
+    const stop = (page) => page.evaluate(() => { window.seen.run = false; return { ...window.seen, wrong: [...new Set(window.seen.wrong)].slice(0, 5) }; });
+    const press = async (page, key, times, pause) => { await page.focus('input[type=range]'); for (let i = 0; i < times; i++) { await page.keyboard.press(key); await wait(pause); } };
+    const settled = (page) => page.evaluate(() => { const slides = [...document.querySelector('[class*=tape]').children], at = slides.findIndex((e) => /active/i.test(e.className)); return { at, canvases: document.querySelectorAll('[class*=tape] canvas').length, faults: slides.flatMap((s, i) => { const f = s.querySelector('[data-paint]'); if (!f) return []; const is = f.dataset.paint + (f.hasAttribute('data-sepia') ? '+sepia' : ''), must = i < at ? 'done+sepia' : i > at ? 'waiting' : 'done'; return is === must ? [] : [`${i} ${is}`]; }) }; });
+
+    /* In three browsers, because Safari lost the whole drawing once when both of its masks stood on one element */
+    const edges = async (name, engine) => { await Promise.all([['phone', { deviceScaleFactor: 2 }], ['computer', computer]].flatMap(([device, options]) =>
+      [['', 'button[class*=slide] [data-paint] >> nth=0'], ['', 'button[class*=slide] [data-paint] >> nth=1'], ['', 'button[class*=slide] [data-paint] >> nth=2'], ['historia', '#solna-5 [data-paint]'], ['historia', '#mapa [data-paint]'], ['kontakt', 'main [data-paint]:has(img)'], ['strefa-mieszkanca', 'main [data-paint]:has(img)']].map(async ([path, selector]) => {
+        const p = await open(options, undefined, engine); await go(p, path); if (!path) await toTape(p); if (selector.startsWith('#mapa')) { await p.evaluate(() => document.querySelector('#mapa').scrollIntoView({ behavior: 'instant' })); await p.click('text=Kalinowszczyzna 66 >> nth=-1'); }
+        const r = await lines(p, p.locator(selector).first()); check(r.inside > 2 && r.outside <= 0.05, `lines outside of the photo, ${name} /${path} ${device} ${selector}`, r); worst[name] = [Math.min(worst[name]?.[0] ?? 99, r.inside), Math.max(worst[name]?.[1] ?? 0, r.outside)]; await p.context().close();
+      }))); };
+    const worst = {}, others = [await firefox.launch(), await webkit.launch()];
+    await Promise.all([edges('Chrome', browser), edges('Firefox', others[0]), edges('WebKit', others[1])]); await Promise.all(others.map((b) => b.close())); console.log('  percent of the frame with lines, least inside and most outside of the photo:', JSON.stringify(worst));
+
+    await Promise.all([['phone', phone], ['computer', computer]].map(([device, options]) =>
+      (async () => {
+        const p = await open(options); await go(p, ''); await toTape(p); await wait(2600); await record(p); await press(p, 'ArrowRight', 1, 2600); const { frames, wrong } = await stop(p);
+        const change = frames.findIndex((f) => f.at === 2), after = frames.slice(change), paint = after.find((f) => f.now.canvas !== null), end = after.find((f) => f.now.state === 'done'), tones = new Set(after.map((f) => f.before.tone)).size;
+        const r = { size: paint && +paint.now.size.toFixed(4), start: paint && Math.round(paint.t - after[0].t), end: end && Math.round(end.t - after[0].t), tones, wrong }; console.log('  next house', device, JSON.stringify(r)); check(r.size >= 0.99 && r.end <= 2500 && tones >= 8 && !wrong.length, 'the paint waits for the full size, and the sepia comes gradually, ' + device, r);
+        await press(p, 'ArrowRight', 1, 1250); await record(p); await press(p, 'ArrowRight', 1, 1000); const half = (await stop(p)).frames.filter((f) => f.at === 4), fade = half.filter((f) => f.before.canvas !== null).map((f) => f.before.canvas); check(new Set(fade).size >= 5 && fade.at(-1) < 0.4 && half.at(-1).before.canvas === null && half.at(-1).before.photo === 1, 'half of the paint fades away, ' + device, fade);
+        await wait(1600); await record(p); await press(p, 'ArrowRight', 9, 130); await press(p, 'ArrowLeft', 4, 230); await wait(300); await press(p, 'End', 1, 700); await press(p, 'Home', 1, 900); await press(p, 'ArrowRight', 6, 420);
+        await p.evaluate(async () => { const i = document.querySelector('input[type=range]'), set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set; for (let y = 1930; y <= 1996; y += 1.5) { set.call(i, y); i.dispatchEvent(new Event('input', { bubbles: true })); await new Promise((r) => setTimeout(r, 24)); } i.dispatchEvent(new Event('change', { bubbles: true })); }); await wait(3000);
+        const fast = await stop(p), last = await settled(p); check(!fast.wrong.length && !last.faults.length && !last.canvases && last.at > 15, 'fast keys and a dragged slider, ' + device, { wrong: fast.wrong, last });
+        await toTape(p); const box = await p.locator('[class*=tape]').boundingBox(), y = box.y + box.height / 2, middle = box.x + box.width / 2; await record(p);
+        if (device === 'computer') { for (let i = 0; i < 3; i++) { await p.mouse.move(middle - 300, y); await p.mouse.down(); await p.mouse.move(middle + 400, y, { steps: 9 }); await p.mouse.up(); await wait(350); } }
+        else { const d = await p.context().newCDPSession(p); for (let i = 0; i < 3; i++) { await d.send('Input.synthesizeScrollGesture', { x: middle, y, xDistance: 260, yDistance: 0, speed: 1600 }); await wait(250); } }
+        await wait(3000); const swipe = await stop(p), rest = await settled(p); check(!swipe.wrong.length && !rest.faults.length && !rest.canvases && rest.at < last.at, 'fast swipes, ' + device, { wrong: swipe.wrong, rest, from: last.at }); check(!p.faults.length, 'errors ' + device, p.faults); await p.context().close();
+      })(),
+    ));
+    /* Alone at the end, because the other pages take time from the processor */
+    const p = await open({ ...phone, deviceScaleFactor: 3 }); await go(p, ''); await toTape(p); await wait(2600); const d = await p.context().newCDPSession(p); await d.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+    const p95 = async (action) => { await p.evaluate(() => { const l = window.times = []; let last = performance.now(); window.timing = true; const step = (n) => { l.push(n - last); last = n; if (window.timing) requestAnimationFrame(step); }; requestAnimationFrame(step); }); await action(); return p.evaluate(() => { window.timing = false; const l = window.times.slice(2).sort((a, b) => a - b); return { p95: Math.round(l[Math.floor(l.length * 0.95)]), max: Math.round(l.at(-1)), frames: l.length }; }); };
+    const speed = { one: await p95(() => press(p, 'ArrowRight', 1, 2400)), many: await p95(async () => { await press(p, 'ArrowRight', 12, 140); await wait(900); }) }; console.log('  frame time in ms, processor 4 times slower:', JSON.stringify(speed)); check(speed.one.p95 <= 67 && speed.many.p95 <= 67, 'frame time', speed);
   }
 
   if (part === 'pages') {

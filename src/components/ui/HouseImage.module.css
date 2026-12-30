@@ -32,7 +32,15 @@
 /* A visitor without scripts, with reduced motion or with an older browser never gets here */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   @supports (mask-mode: luminance) {
+    /* Two layers, one for the paint edge and one for the lines: Safari shows nothing with both masks on one */
     .drawing {
+      position: absolute;
+      inset: 0;
+      mask: var(--mask);
+    }
+
+    .drawing::before {
+      content: "";
       position: absolute;
       inset: 0;
       background: var(--color-gold);
@@ -40,7 +48,7 @@
       mask-mode: luminance;
     }
 
-    .ink .drawing {
+    .ink .drawing::before {
       background: var(--color-text-primary);
     }
 
@@ -54,19 +62,24 @@
       animation: show 0.4s 6s forwards;
     }
 
+    /* The hidden photo is in sepia already, so a house that the strip skips shows no colors */
     .frame[data-paint] .photo {
       animation: none;
-      transition: opacity 0.4s;
-    }
-
-    .frame[data-paint="done"] .photo {
-      opacity: 1;
-      transition: none;
+      filter: var(--sepia);
+      transition:
+        opacity 0.4s,
+        filter 0.6s;
     }
 
     .frame[data-sepia] .photo {
       opacity: 1;
-      filter: var(--sepia);
+    }
+
+    /* At once, because the finished canvas lies above it */
+    .frame[data-paint="done"]:not([data-sepia]) .photo {
+      opacity: 1;
+      filter: none;
+      transition: none;
     }
 
     .frame[data-paint="done"] .drawing {
