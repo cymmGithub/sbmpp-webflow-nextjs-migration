@@ -115,7 +115,7 @@ Move `maluj` to `src/lib/paint.ts` with its numbers: noise field with 128 column
 
 ### 6. Photos go through `next/image`, drawings do not
 
-- Photos: copy the 21 files `assets/domy/<id>.webp` (without `-rys`) to `public/images/domy/`. They have the same framing as the drawings. `next/image` turns them into AVIF, WebP or JPEG for each browser. Set `sizes` like the mock (`(min-width: 1000px) 640px, 240px`), so that a phone gets at most 750 px.
+- Photos: copy the 21 files `assets/domy/<id>.webp` (without `-rys`) to `public/images/domy/`. They have the same framing as the drawings. `next/image` turns them into AVIF, WebP or JPEG for each browser. Set `sizes` to `(min-width: 1000px) 640px, (min-width: 600px) 92vw, 240px`, so that a phone gets at most 750 px. The mock had no value for tablets, but `next/image` offers smaller files than the mock did, so without it a tablet gets a blurred photo.
 - Drawings: copy `<id>-rys.avif` and `<id>-rys-m.avif` (below 1000 px) to the same folder and use them as CSS masks. Browsers that can use them can also read AVIF.
 - Lightbox: use the larger of the two files that exist for a house. Ten originals in `public/images/historia/` are larger than the new files, for example Narutowicza 33 with 2876 px.
 - Limit: Vercel's free plan allows 5,000 image conversions a month and keeps a converted local image for up to 31 days. This design needs a few hundred. Do not add widths or qualities.

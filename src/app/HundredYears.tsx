@@ -274,7 +274,7 @@ export function HundredYears({ heading, slides }: { heading: string; slides: Sli
                   src={slide.picture.src}
                   alt={slide.picture.alt}
                   fill
-                  sizes="(min-width: 1000px) 384px, 128px"
+                  sizes="(min-width: 600px) 384px, 128px"
                 />
               </span>
             )}

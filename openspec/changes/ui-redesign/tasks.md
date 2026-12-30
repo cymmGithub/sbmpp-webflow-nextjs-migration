@@ -69,20 +69,20 @@ Owner: worker `ui` (herdr worktree, branch `change/ui-redesign`). Read design.md
 
 ## 11. Checks
 
-- [ ] 11.1 `npm test`, ESLint on the changed files and `npm run build` pass, and the browser console shows no error on any page
-- [ ] 11.2 Widths: 11 pages at the 12 widths of `mobile-layout`, without sideways scroll and without text outside its box
-- [ ] 11.3 Time: every scenario of `office-status`, the stamp before and after the event, and the contact strip on one line at each time
-- [ ] 11.4 Use: every scenario of `site-navigation`, `home-page`, `history-page` and `documents-page` with touch, mouse and keyboard
-- [ ] 11.5 Safe defaults: reduced motion, JavaScript off, a simulated old browser, and blocked script files
-- [ ] 11.6 Form: empty form, wrong e-mail address, accepted message and refused message, with a local server in place of Resend
-- [ ] 11.7 Words: the notice of the meeting, the texts on Historia, and the 18 PDF files against their originals
-- [ ] 11.8 Contrast and touch areas on every page at 390 px, and contrast at 1440 px
-- [ ] 11.9 Weight of the four pages and smoothness of the painting, written to `measurements.md` in this folder
-- [ ] 11.10 All pages in Firefox and WebKit at 390 and 1440 px, with a look at the maps, the drawings and the film
-- [ ] 11.11 Mock and site side by side for every page at 390, 768 and 1440 px. Look at each pair and repair what differs without a reason from design decision 2
+- [x] 11.1 `npm test`, ESLint on the changed files and `npm run build` pass, and the browser console shows no error on any page
+- [x] 11.2 Widths: 11 pages at the 12 widths of `mobile-layout`, without sideways scroll and without text outside its box
+- [x] 11.3 Time: every scenario of `office-status`, the stamp before and after the event, and the contact strip on one line at each time
+- [x] 11.4 Use: every scenario of `site-navigation`, `home-page`, `history-page` and `documents-page` with touch, mouse and keyboard
+- [x] 11.5 Safe defaults: reduced motion, JavaScript off, a simulated old browser, and blocked script files
+- [x] 11.6 Form: empty form, wrong e-mail address, accepted message and refused message, with a local server in place of Resend
+- [x] 11.7 Words: the notice of the meeting, the texts on Historia, and the 18 PDF files against their originals
+- [x] 11.8 Contrast and touch areas on every page at 390 px, and contrast at 1440 px
+- [x] 11.9 Weight of the four pages and smoothness of the painting, written to `measurements.md` in this folder
+- [x] 11.10 All pages in Firefox and WebKit at 390 and 1440 px, with a look at the maps, the drawings and the film
+- [x] 11.11 Mock and site side by side for every page at 390, 768 and 1440 px. Look at each pair and repair what differs without a reason from design decision 2
 
 ## 12. Hand back
 
-- [ ] 12.1 Write `poprawki-dla-spoldzielni.md` in Polish: every changed word with its reason, the table with the 20 document names, and the open questions
+- [x] 12.1 Write `poprawki-dla-spoldzielni.md` in Polish: every changed word with its reason, the table with the 20 document names, and the open questions
 - [ ] 12.2 `openspec validate ui-redesign --strict` passes, everything is committed on `change/ui-redesign`, and the worktree is clean
 - [ ] 12.3 Report to the coordinator: what is done, what differs from the mock and why, the measurements, and what is still open. Do not merge, push or deploy

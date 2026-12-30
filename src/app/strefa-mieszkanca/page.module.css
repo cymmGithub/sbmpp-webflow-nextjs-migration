@@ -25,6 +25,11 @@
   color: #000;
 }
 
+/* No line break after the hyphen */
+.word {
+  white-space: nowrap;
+}
+
 .login {
   width: 100%;
   margin-top: 1.25rem;

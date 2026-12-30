@@ -36,7 +36,7 @@ export const HouseImage = forwardRef<HTMLSpanElement, HouseImageProps>(function 
         src={`/images/domy/${id}.webp`}
         alt={alt}
         fill
-        sizes="(min-width: 1000px) 640px, 240px"
+        sizes="(min-width: 1000px) 640px, (min-width: 600px) 92vw, 240px"
         className={styles.photo}
       />
     </span>

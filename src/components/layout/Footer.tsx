@@ -21,7 +21,7 @@ export function Footer() {
         </p>
         <nav className={styles.links} aria-label="Stopka">
           {[...mainLinks, ...aboutLinks, residentLink].map(({ href, label }) => (
-            <Link key={href} href={href}>
+            <Link prefetch={false} key={href} href={href}>
               {label}
             </Link>
           ))}

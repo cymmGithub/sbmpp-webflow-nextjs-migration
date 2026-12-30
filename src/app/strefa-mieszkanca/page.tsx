@@ -18,7 +18,9 @@ export default function StrefaMieszkancaPage() {
           <h1>Strefa mieszkańca</h1>
           <p>
             {nb("Dla osób, które wyraziły chęć dostępu i zostały zweryfikowane. ")}
-            <b>Dane do logowania wysłaliśmy e-mailem.</b>
+            <b>
+              Dane do logowania wysłaliśmy <span className={styles.word}>e-mailem.</span>
+            </b>
           </p>
           <a
             className={`button ${styles.login}`}

@@ -94,7 +94,7 @@ export function Timeline() {
               alt="Pierwsza strona drukowanego statutu z 1925 roku w ozdobnej ramie"
               width={540}
               height={807}
-              sizes="(min-width: 1000px) 240px, 58vw"
+              sizes="(min-width: 1000px) 240px, 46vw"
             />
           </button>
           <p>
