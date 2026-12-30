@@ -59,9 +59,9 @@ Owner: worker `ui` (herdr worktree, branch `change/ui-redesign`). Read design.md
 
 ## 9. Other pages
 
-- [ ] 9.1 Change the board page to "Rada i Zarząd" and make its diagram fit 320 px (16)
-- [ ] 9.2 Build the resident zone with the login card first and the photo of Solna 5 (17)
-- [ ] 9.3 Make sure that the 404 page works with the new header, bar and footer and keeps its words
+- [x] 9.1 Change the board page to "Rada i Zarząd" and make its diagram fit 320 px (16)
+- [x] 9.2 Build the resident zone with the login card first and the photo of Solna 5 (17)
+- [x] 9.3 Make sure that the 404 page works with the new header, bar and footer and keeps its words
 
 ## 10. Clean up
 
