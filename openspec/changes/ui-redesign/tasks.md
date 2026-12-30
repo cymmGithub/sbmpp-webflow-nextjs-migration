@@ -85,4 +85,4 @@ Owner: worker `ui` (herdr worktree, branch `change/ui-redesign`). Read design.md
 
 - [x] 12.1 Write `poprawki-dla-spoldzielni.md` in Polish: every changed word with its reason, the table with the 20 document names, and the open questions
 - [x] 12.2 `openspec validate ui-redesign --strict` passes, everything is committed on `change/ui-redesign`, and the worktree is clean
-- [ ] 12.3 Report to the coordinator: what is done, what differs from the mock and why, the measurements, and what is still open. Do not merge, push or deploy
+- [x] 12.3 Report to the coordinator: what is done, what differs from the mock and why, the measurements, and what is still open. Do not merge, push or deploy
