@@ -65,7 +65,7 @@ Owner: worker `ui` (herdr worktree, branch `change/ui-redesign`). Read design.md
 
 ## 10. Clean up
 
-- [ ] 10.1 Remove the code and the old film that nothing uses any more (design decision 12), and list the photos that no page uses
+- [x] 10.1 Remove the code and the old film that nothing uses any more (design decision 12), and list the photos that no page uses
 
 ## 11. Checks
 
