@@ -53,9 +53,9 @@ Owner: worker `ui` (herdr worktree, branch `change/ui-redesign`). Read design.md
 
 ## 8. Ogłoszenia
 
-- [ ] 8.1 Build the listing with the calendar card and the rows (13)
-- [ ] 8.2 Build the article of the meeting with the facts box and the agenda (14)
-- [ ] 8.3 Give the jubilee article the same style, and keep its banner, pictures, captions and lightbox
+- [x] 8.1 Build the listing with the calendar card and the rows (13)
+- [x] 8.2 Build the article of the meeting with the facts box and the agenda (14)
+- [x] 8.3 Give the jubilee article the same style, and keep its banner, pictures, captions and lightbox
 
 ## 9. Other pages
 

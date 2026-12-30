@@ -1,291 +1,144 @@
-/*
- * Ogłoszenia — heritage gazette front page.
- * Vocabulary borrowed from the rest of the site: square corners,
- * 1px black document frames, beige #EBE9D2 panels, Playfair
- * headlines and brown links (#634533).
- */
-
-.section {
-  --gazette-rule: #0a0a0a;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-  padding-top: 12.5rem;
-  padding-bottom: 6rem;
-}
-
-/* ===== Masthead ===== */
-.masthead {
-  width: 100%;
-  text-align: left;
-  margin-bottom: 3rem;
-  animation: gazetteIn 0.6s ease both;
-}
-
-.heading {
-  font-size: 3rem;
-  font-weight: 700;
-  line-height: 1.2em;
-  margin-bottom: 0.75rem;
-}
-
-.subtitle {
-  font-size: 1.2rem;
-  line-height: 1.4em;
-  color: var(--color-text-medium);
-  max-width: 44rem;
-  margin-bottom: 1.75rem;
-}
-
-/* Classic gazette double rule */
-.doubleRule {
-  border-top: 3px solid var(--gazette-rule);
-  border-bottom: 1px solid var(--gazette-rule);
-  height: 5px;
-}
-
-/* ===== Lead story ===== */
-.featured {
+.card {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  width: 100%;
+  margin-top: 1.75rem;
   border: 1px solid #000;
   text-decoration: none;
-  color: inherit;
-  animation: gazetteIn 0.6s 0.12s ease both;
 }
 
-.featured:hover {
-  color: inherit;
-}
-
-/* Live's box (padding-top 66%), but cover instead of live's stretching fill.
-   Stretch keeps the frame filled if the panel is ever taller than the ratio. */
-.featuredImageWrapper {
+.calendar {
   position: relative;
-  width: 100%;
-  aspect-ratio: 100 / 66;
-  align-self: stretch;
-  overflow: hidden;
-  border-right: 1px solid #000;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  padding: 1.2rem 1.25rem 1.4rem;
+  border-bottom: 1px solid #000;
 }
 
-.featuredImage {
-  object-fit: cover;
-  transition: transform 0.6s ease;
+.calendar b {
+  font-size: 6.5rem;
+  font-weight: 500;
+  line-height: 0.95;
 }
 
-.featured:hover .featuredImage {
-  transform: scale(1.03);
+.calendar > span:not(.stamp) {
+  font-size: 1.5rem;
 }
 
-.featuredPanel {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  text-align: left;
-  background-color: var(--color-tan-darker);
-  padding: 3rem 2.5rem;
+.calendar small {
+  color: var(--color-text-secondary);
+  font: 400 1.05rem/1.4 var(--font-body);
 }
 
-.featuredTitle {
-  font-size: 2.5rem;
+.calendar .stamp {
+  position: absolute;
+  top: 2.1rem;
+  right: 1.4rem;
+  max-width: 8rem;
+  font-size: 0.9rem;
+}
+
+.cardText {
+  padding: 1.5rem 1.25rem;
+  background: var(--color-tan);
+}
+
+.card h2 {
+  font-size: 1.7rem;
   font-weight: 600;
-  line-height: 1.15em;
-  margin-bottom: 1rem;
 }
 
-.featuredDescription {
-  font-size: 1.2rem;
-  line-height: 1.5em;
-  color: var(--color-text-primary);
-  margin-bottom: 0;
+.card p {
+  margin-top: 0.6rem;
 }
 
-/* ===== Byline: live's author wrapper (logo, author, date) ===== */
-.byline {
-  display: flex;
-  align-items: center;
-  margin-top: 1.5rem;
-  text-align: left;
-}
-
-.bylineLogo {
-  width: 3.8rem;
-  min-width: 3.8rem;
-  height: 2.5rem;
-  min-height: 2.5rem;
-  margin-right: 0.75rem;
-  object-fit: scale-down;
-}
-
-.bylineAuthor {
-  font-size: 0.875rem;
+.card .author,
+.row .author {
+  font-size: 0.98rem;
   font-weight: 600;
-  line-height: 1.5rem;
-  color: #101828;
-  margin: 0;
 }
 
-.bylineDate {
-  font-size: 0.875rem;
-  line-height: 1.5;
-  color: #475467;
-  margin: 0;
-}
-
-/* ===== Older notices index ===== */
-.archive {
-  width: 100%;
-  margin-top: 4rem;
-  animation: gazetteIn 0.6s 0.24s ease both;
+.card:hover h2,
+.row:hover h2 {
+  color: var(--color-link);
+  text-decoration: underline;
+  text-underline-offset: 5px;
 }
 
 .row {
   display: grid;
-  grid-template-columns: 1fr 12rem;
-  gap: 2rem;
-  align-items: center;
+  gap: 1rem;
   padding: 1.75rem 0;
-  border-bottom: 1px solid var(--color-grey-mid);
+  border-bottom: 1px solid var(--color-line);
   text-decoration: none;
-  color: inherit;
-  text-align: left;
 }
 
-.rowBody {
-  min-width: 0;
-}
-
-.rowTitle {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  font-size: 1.5rem;
+.row h2 {
+  font-size: 1.4rem;
   font-weight: 600;
-  line-height: 1.25em;
-  margin-bottom: 0.5rem;
-  transition: color 0.3s;
 }
 
-.row:hover .rowTitle {
-  color: var(--color-link);
+.row p {
+  margin-top: 0.35rem;
 }
 
-.rowArrow {
-  flex-shrink: 0;
-  opacity: 0;
-  transform: translateX(-6px);
-  transition: opacity 0.3s ease, transform 0.3s ease;
-}
-
-.row:hover .rowArrow {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-.rowDescription {
-  font-size: 1rem;
-  line-height: 1.5em;
-  color: var(--color-text-primary);
-  margin-bottom: 0;
-}
-
-.rowThumbWrapper {
+.picture {
   position: relative;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 16 / 9;
   border: 1px solid #000;
-  overflow: hidden;
 }
 
-.rowThumb {
+.picture img {
   object-fit: cover;
-  transition: transform 0.6s ease;
 }
 
-.row:hover .rowThumb {
-  transform: scale(1.04);
-}
-
-@keyframes gazetteIn {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* ===== Responsive ===== */
-@media screen and (max-width: 991px) {
-  .section {
-    padding-top: 10rem;
+@media (min-width: 768px) {
+  .card {
+    grid-template-columns: 1fr 1fr;
   }
 
-  .featured {
-    grid-template-columns: 1fr;
+  .calendar {
+    min-height: 21rem;
+    padding-inline: 2.5rem;
+    border-right: 1px solid #000;
+    border-bottom: 0;
   }
 
-  /* Live's 75% box; stacked, since the 600px container leaves no room for the panel beside it */
-  .featuredImageWrapper {
-    aspect-ratio: 4 / 3;
-    border-right: none;
-    border-bottom: 1px solid #000;
+  .calendar b {
+    font-size: 9rem;
   }
 
-  .featuredPanel {
-    padding: 2.5rem 2rem;
-  }
-
-  .featuredTitle {
+  .calendar > span:not(.stamp) {
     font-size: 2rem;
   }
 
-  .row {
-    grid-template-columns: 1fr 10rem;
-  }
-}
-
-@media screen and (max-width: 767px) {
-  .section {
-    padding-top: 8rem;
-    padding-bottom: 4rem;
-  }
-
-  .heading {
-    font-size: 2.5rem;
-  }
-
-  .subtitle {
+  .calendar .stamp {
+    top: 3.2rem;
+    right: 2.75rem;
+    max-width: 9rem;
     font-size: 1.05rem;
   }
 
-  .featuredPanel {
-    padding: 2rem 1.5rem;
+  .cardText {
+    display: grid;
+    align-content: center;
+    padding: 2.5rem;
   }
 
-  .featuredTitle {
-    font-size: 1.6rem;
+  .card h2 {
+    font-size: 2.3rem;
   }
 
-  .featuredDescription {
-    font-size: 1.05rem;
+  .cardText p,
+  .cardText .author {
+    font-size: 1.15rem;
   }
 
   .row {
-    grid-template-columns: 1fr;
-    gap: 1rem;
+    grid-template-columns: 1fr 14rem;
+    align-items: center;
   }
 
-  .rowTitle {
-    font-size: 1.25rem;
-  }
-
-  .rowThumbWrapper {
-    aspect-ratio: 16 / 9;
+  .picture {
+    aspect-ratio: 3 / 2;
   }
 }
