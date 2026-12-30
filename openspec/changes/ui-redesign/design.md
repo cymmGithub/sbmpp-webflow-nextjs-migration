@@ -142,7 +142,7 @@ Test this logic with the test runner of Node, because a wrong text can send a pe
 
 - `announcements.ts`: an optional `event` with the start (`2026-06-29T16:30:00+02:00`), the place and the street, optional `facts` for the box, and an optional `bannerImage`. A list item can be a string or an object with `text` and `items`.
 - `documents.ts`: `title` stays the official title. Add `shortTitle`, `note`, `group`, `pages`, `pdfUrl`, and `original` with the format for the three forms.
-- `buildings.ts`: add `id`, the sentence for the strip, the focus point and the aspect ratio of the frame. The captions and quotes do not change, apart from "z powody braku" → "z powodu braku".
+- `buildings.ts`: add `id`, the sentence for the strip, the focus point and the aspect ratio of the frame. The captions and quotes do not change, apart from "z powody braku" → "z powodu braku" and "z 25. mieszkaniami" → "z 25 mieszkaniami".
 - `contact.ts`: hours as numbers, departments, and emergency numbers by what broke.
 
 Small typographic rules (a hard space after one-letter words, inside phone numbers and between a street and its number) come from `nb()` in `build.py`. Write one short helper for texts from the data files.

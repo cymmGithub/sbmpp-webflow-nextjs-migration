@@ -88,7 +88,7 @@ export const timelineItems: TimelineItem[] = [
         id: "chopina-8",
         title: "Chopina 8",
         caption:
-          "Budowę domu przy ul. Chopina 8 rozpoczęto w maju 1930 r. i do lipca 1931 r. wybudowano tylko parter z powodu braku środków finansowych. W sierpniu 1932 r. wznowiono budowę, którą zakończono całkowicie w sierpniu 1933 r. Ogólny koszt budowy wyniósł 611.600 zł. BGK przyznał kredyt w wysokości 440.000 zł, czyli 72 proc. kosztów budowy. Wzniesiono czteropiętrowy budynek z 25. mieszkaniami.",
+          "Budowę domu przy ul. Chopina 8 rozpoczęto w maju 1930 r. i do lipca 1931 r. wybudowano tylko parter z powodu braku środków finansowych. W sierpniu 1932 r. wznowiono budowę, którą zakończono całkowicie w sierpniu 1933 r. Ogólny koszt budowy wyniósł 611.600 zł. BGK przyznał kredyt w wysokości 440.000 zł, czyli 72 proc. kosztów budowy. Wzniesiono czteropiętrowy budynek z 25 mieszkaniami.",
         summary:
           "Cztery piętra, 25 mieszkań i ponad rok przerwy w budowie, gdy zabrakło pieniędzy.",
         lightbox: { src: "/images/historia/chopina-8__2025.jpg", width: 1205, height: 911 },

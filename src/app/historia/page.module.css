@@ -25,13 +25,16 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0 1.4rem;
+  gap: 0 0.65rem;
   margin-top: 0.75rem;
 }
 
+/* Each link is at least 44 px wide, so the gap is smaller than it looks */
 .years a {
   display: flex;
   align-items: center;
+  justify-content: center;
+  min-width: 44px;
   min-height: 44px;
   color: var(--color-gold);
   font-variant-numeric: oldstyle-nums;
