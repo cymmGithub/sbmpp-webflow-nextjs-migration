@@ -1,199 +1,135 @@
-.heroSection {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  height: 100svh;
+.opening {
+  display: grid;
+  gap: 1.35rem;
+  padding-top: 0.9rem;
 }
 
-.heroOverlay {
-  background-color: var(--color-tan-light);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  flex: 1;
-  margin-top: -10px;
-  padding: 4rem;
+/* On phones the founding text follows the box with the numbers */
+.intro {
+  display: contents;
 }
 
-.heroWrapper {
-  color: #413f3e;
-  display: flex;
-  flex-flow: column;
-  justify-content: flex-start;
-  align-items: center;
-  width: 100%;
-  max-width: 96rem;
-  gap: 5rem;
-}
-
-.heroLabel {
-  font-family: var(--font-display);
-  font-size: 2.5rem;
-  font-weight: 400;
-  line-height: 1.3em;
-  margin-bottom: 0;
-}
-
-.heroHighlight {
+.intro h1 {
+  color: var(--color-track);
+  font-size: 1.78rem;
   font-weight: 600;
+  line-height: 1.22;
+  text-wrap: balance;
 }
 
-.darkSection {
-  background-color: #161616;
-  min-height: 0;
+.intro p {
+  order: 3;
+  font-size: 1.12rem;
 }
 
-.darkContainer {
-  text-align: center;
-  width: 100%;
-  max-width: 96rem;
-  margin-left: auto;
-  margin-right: auto;
-  padding: 4rem;
-  position: relative;
+.contact {
+  display: grid;
+  gap: 1.2rem;
 }
 
-.collageTitleWrapper {
-  text-align: center;
-  display: flex;
-  flex-flow: column;
-  justify-content: flex-start;
-  align-items: center;
-  width: 100%;
-  max-width: 90rem;
-  margin: 0 auto 8rem;
-  gap: 1.5rem;
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+.contact section + section {
+  padding-top: 1.1rem;
+  border-top: 1px solid #000;
 }
 
-.collageWrapper {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-top: -81px;
-  margin-bottom: 2rem;
-  position: relative;
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.6s ease 0.2s, transform 0.6s ease 0.2s;
+.status {
+  margin: 0.2rem 0 0.85rem;
+  font: 500 1.08rem/1.35 var(--font-body);
 }
 
-.descriptionWrapper {
-  width: 100%;
-  max-width: 90rem;
-  margin-left: auto;
-  margin-right: auto;
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.6s ease 0.4s, transform 0.6s ease 0.4s;
+.address {
+  margin-top: 0.75rem;
 }
 
-.ctaWrapper {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.6s ease 0.6s, transform 0.6s ease 0.6s;
-}
-
-.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.whiteText {
-  color: var(--color-tan-light);
-  font-size: 2.2rem;
-  font-weight: 400;
-  line-height: 1.3em;
-  margin-bottom: 0;
-}
-
-.collageSmall {
-  aspect-ratio: 1;
-  object-fit: scale-down;
-  width: 100%;
-  max-width: 25%;
-  height: 100%;
-  margin-right: 50px;
-}
-
-.collageCenterWrapper {
-  width: 170%;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.collageCenter {
-  aspect-ratio: 3/2;
-  object-fit: cover;
-  width: 100%;
-  height: 100%;
-}
-
-.descriptionText {
-  color: var(--color-tan-light);
-  margin-bottom: 0;
-}
-
-.ctaButton {
-  background-color: var(--color-tan-light);
-  color: var(--color-action);
-  text-transform: uppercase;
-  border: 1.5px solid transparent;
+.address a {
   display: inline-flex;
-  justify-content: center;
   align-items: center;
-  max-width: 15rem;
-  margin: 40px auto 100px;
-  padding: 1rem 2rem;
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.5em;
-  text-decoration: none;
-  transition: background-color 0.2s;
+  min-height: 44px;
+  text-underline-offset: 4px;
 }
 
-.ctaButton:hover {
-  background-color: #fff;
-  color: var(--color-action);
+.news {
+  padding-block: 2.75rem 3rem;
 }
 
-@media screen and (max-width: 767px) {
-  .heroOverlay {
-    padding: 2rem;
+@media (max-width: 359px) {
+  .intro h1 {
+    font-size: 1.55rem;
+  }
+}
+
+@media (min-width: 600px) {
+  .intro h1 {
+    font-size: 2.3rem;
   }
 
-  .heroLabel {
-    font-size: 1.5rem;
+  .contact {
+    grid-template-columns: 1fr 1fr;
   }
 
-  .whiteText {
-    font-size: 1.5rem;
+  .contact section + section {
+    padding: 0 0 0 1.1rem;
+    border: 0;
+    border-left: 1px solid #000;
+  }
+}
+
+@media (min-width: 1000px) {
+  .opening {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 42rem);
+    align-items: start;
+    gap: 4rem;
+    padding-top: 1.5rem;
   }
 
-  .darkContainer {
-    padding: 2rem;
+  .intro {
+    display: block;
   }
 
-  .collageTitleWrapper {
-    margin-bottom: 4rem;
+  .intro h1 {
+    font-size: 2.5rem;
+    line-height: 1.25;
   }
 
-  .collageWrapper {
-    margin-top: -40px;
-    flex-direction: column;
-    gap: 1rem;
+  .intro p {
+    margin-top: 1rem;
+    color: var(--color-track);
   }
 
-  .collageSmall {
-    max-width: 60%;
-    margin-right: 0;
+  .contact {
+    gap: 1.6rem;
+    padding: 1.5rem 1.6rem 1.6rem;
   }
 
-  .collageCenterWrapper {
-    width: 100%;
+  .contact section + section {
+    padding-left: 1.6rem;
+  }
+
+  .contact h2 {
+    font-size: 1.6rem;
+  }
+
+  .news {
+    padding-block: 4rem;
+  }
+}
+
+@media (min-width: 1000px) and (max-width: 1279px) {
+  .opening {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 34rem);
+    gap: 2.5rem;
+  }
+
+  .intro h1 {
+    font-size: 2.1rem;
+  }
+
+  .contact {
+    gap: 1.1rem;
+    padding: 1.2rem;
+  }
+
+  .contact section + section {
+    padding-left: 1.1rem;
   }
 }

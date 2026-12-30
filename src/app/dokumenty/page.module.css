@@ -1,417 +1,67 @@
-.section {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  padding-top: 12.5rem;
-  padding-bottom: 5rem;
-}
-
-.header {
+.documents header {
   text-align: center;
-  max-width: 60rem;
-  margin: 0 auto 2rem;
 }
 
-.heading {
-  font-size: 3.5rem;
-  line-height: 1.07em;
-  margin-bottom: 1rem;
+.documents h1 {
+  font-weight: 400;
 }
 
-.subtitle {
-  font-size: 1.125rem;
-  line-height: 1.5em;
-  color: var(--color-text-medium);
+.documents header p {
+  margin-inline: auto;
 }
 
-/* Toolbar: search + view switcher */
-.toolbar {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 1rem;
-  width: 100%;
-  margin: 0 auto 3rem;
-}
-
-.searchWrapper {
-  width: 100%;
-  max-width: 32rem;
+.search {
   position: relative;
+  max-width: 32rem;
+  margin: 1.25rem auto 0;
 }
 
-.viewToggle {
-  display: flex;
-  flex-shrink: 0;
-  border: 1px solid var(--color-text-primary);
-}
-
-.viewButton {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 3rem;
-  height: 3rem;
-  background: none;
-  border: none;
-  color: var(--color-text-primary);
-  cursor: pointer;
-  transition: background-color 0.2s, color 0.2s;
-}
-
-.viewButton:hover {
-  background-color: var(--color-tan-darker);
-}
-
-.viewButtonActive,
-.viewButtonActive:hover {
-  background-color: var(--color-pure-black);
-  color: var(--color-tan-light);
-  cursor: default;
-}
-
-.searchInput {
-  width: 100%;
-  padding: 0.85rem 1.25rem 0.85rem 3rem;
-  font-size: 1rem;
-  font-family: var(--font-body);
-  border: 1px solid var(--color-grey-mid);
-  background-color: var(--color-tan-darker);
-  color: var(--color-text-primary);
-  outline: none;
-  transition: border-color 0.2s;
-}
-
-.searchInput::placeholder {
-  color: var(--color-text-light);
-}
-
-.searchInput:focus {
-  border-color: var(--color-green-dark);
-}
-
-.searchIcon {
+.search svg {
   position: absolute;
-  left: 1rem;
   top: 50%;
-  transform: translateY(-50%);
-  width: 1.25rem;
-  height: 1.25rem;
-  color: var(--color-text-light);
-  pointer-events: none;
-}
-
-/* Documents grid */
-.documentsGrid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
-}
-
-.documentCard {
-  background-color: var(--color-tan-darker);
-  border: 1px solid var(--color-grey-mid);
-  padding: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  text-align: left;
-  transition: box-shadow 0.2s;
-}
-
-.documentCard:hover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-}
-
-.documentPreview {
-  width: 100%;
-  height: auto;
-  margin-bottom: 1rem;
-  border: 1px solid var(--color-grey-mid);
-}
-
-.documentTitle {
-  font-size: 1.1rem;
-  font-weight: 600;
-  line-height: 1.3em;
-  margin-bottom: 0.5rem;
-  color: var(--color-text-primary);
-}
-
-.documentDescription {
-  font-size: 0.9rem;
-  line-height: 1.5em;
-  color: var(--color-text-primary);
-  margin-bottom: 1rem;
-  flex: 1;
-}
-
-/* Shown only in the compact phone rows */
-.documentFormat {
-  display: none;
-}
-
-.buttonGroup {
-  display: flex;
-  gap: 0.75rem;
-  margin-top: auto;
-}
-
-.previewButton,
-.downloadButton {
-  flex: 1;
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  padding: 0.6rem 1rem;
-  font-size: 0.85rem;
-  font-weight: 600;
-  text-decoration: none;
-  border: none;
-  cursor: pointer;
-  transition: opacity 0.2s;
-}
-
-.previewButton {
-  background-color: var(--color-green-dark);
-  color: var(--color-tan-light);
-}
-
-.previewButton:hover {
-  opacity: 0.85;
-  color: var(--color-tan-light);
-}
-
-.downloadButton {
-  background-color: var(--color-action);
-  color: var(--color-tan-light);
-}
-
-.downloadButton:hover {
-  opacity: 0.85;
-  color: var(--color-tan-light);
-}
-
-/* Documents list */
-.documentsList {
-  width: 100%;
-  border-top: 1px solid var(--color-grey-mid);
-}
-
-.documentRow {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: 1.5rem;
-  align-items: center;
-  padding: 1.25rem 0;
-  border-bottom: 1px solid var(--color-grey-mid);
-  text-align: left;
-}
-
-.rowThumbButton {
-  background: none;
-  border: none;
-  padding: 0;
-  cursor: zoom-in;
-  line-height: 0;
-}
-
-.rowThumb {
-  width: 3.5rem;
-  height: auto;
-  border: 1px solid var(--color-grey-mid);
-  transition: border-color 0.2s;
-}
-
-.rowThumbButton:hover .rowThumb {
-  border-color: var(--color-grey-dark);
-}
-
-.rowText {
-  min-width: 0;
-}
-
-.rowTitle {
-  font-size: 1.05rem;
-  font-weight: 600;
-  line-height: 1.3em;
-  margin-bottom: 0.25rem;
-  color: var(--color-text-primary);
-}
-
-.rowDescription {
-  font-size: 0.9rem;
-  line-height: 1.5em;
-  color: var(--color-text-primary);
-  margin-bottom: 0;
-}
-
-.rowActions {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.compact {
-  flex: none;
-  padding: 0.45rem 0.9rem;
-  font-size: 0.8rem;
-}
-
-/* View switch transition */
-.viewFade {
-  animation: viewIn 0.25s ease;
-}
-
-@keyframes viewIn {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* No results */
-.noResults {
-  text-align: center;
-  padding: 3rem 2rem;
-  grid-column: 1 / -1;
-}
-
-.noResultsText {
-  font-size: 1.125rem;
+  left: 1rem;
   color: var(--color-text-medium);
+  transform: translateY(-50%);
 }
 
-@media screen and (max-width: 991px) {
-  .section {
-    padding-top: 10rem;
-  }
-
-  .documentsGrid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+.search input {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.7rem 1rem 0.7rem 3.1rem;
+  border: 1px solid #b3b09a;
+  border-radius: 0;
+  background: var(--color-tan);
+  color: var(--color-text-primary);
+  font: 400 1.08rem/1.4 var(--font-body);
 }
 
-@media screen and (max-width: 767px) {
-  .section {
-    padding-top: 8rem;
-  }
-
-  .heading {
-    font-size: 2.5rem;
-  }
-
-  .documentsGrid {
-    grid-template-columns: 1fr;
-  }
-
-  .buttonGroup {
-    flex-direction: column;
-  }
-
-  .documentRow {
-    grid-template-columns: auto 1fr;
-    gap: 1rem;
-  }
-
-  .rowActions {
-    grid-column: 1 / -1;
-  }
-
-  .rowActions > * {
-    flex: 1;
-  }
+.search input::placeholder {
+  color: #5f5c55;
+  opacity: 1;
 }
 
-/* Phones: grid cards become compact rows (thumbnail left, text and actions right) */
-@media screen and (max-width: 599px) {
-  .documentsGrid {
-    gap: 0.5rem;
-  }
+.older {
+  margin-top: 0.5rem;
+}
 
-  .documentCard {
-    position: relative;
-    display: grid;
-    grid-template-columns: 4.5rem minmax(0, 1fr);
-    grid-template-rows: auto auto auto 1fr;
-    grid-template-areas:
-      "thumb title"
-      "thumb format"
-      "thumb desc"
-      "thumb actions";
-    column-gap: 0.875rem;
-    padding: 0.875rem;
-  }
+.older summary {
+  display: flex;
+  align-items: center;
+  min-height: 3rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
 
-  .documentPreview {
-    grid-area: thumb;
-    align-self: start;
-    width: 4.5rem;
-    height: auto;
-    aspect-ratio: 1 / 1.414;
-    object-fit: cover;
-    object-position: left top;
-    margin-bottom: 0;
-  }
+.missing:not(:empty) {
+  margin-top: 2rem;
+  font-size: 1.1rem;
+  text-align: center;
+}
 
-  .documentTitle {
-    grid-area: title;
-    margin-bottom: 0.25rem;
-  }
-
-  .documentFormat {
-    grid-area: format;
-    display: block;
-    margin-bottom: 0.375rem;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    line-height: 1.4em;
-    color: var(--color-text-primary);
-  }
-
-  .documentDescription {
-    grid-area: desc;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    margin-bottom: 0.5rem;
-  }
-
-  .buttonGroup {
-    grid-area: actions;
-    flex-direction: row;
-    gap: 0.5rem;
-  }
-
-  .buttonGroup .previewButton,
-  .buttonGroup .downloadButton {
-    min-height: 2.75rem;
-    padding: 0.6rem 0.5rem;
-  }
-
-  /* The thumbnail opens the preview too: the preview button's hit area is
-     stretched over it (top/left = card padding) */
-  .documentCard .previewButton::after {
-    content: "";
-    position: absolute;
-    top: 0.875rem;
-    left: 0.875rem;
-    width: 4.5rem;
-    aspect-ratio: 1 / 1.414;
-    cursor: zoom-in;
-  }
-
-  /* List rows: same format label (above), 44 px preview and download targets
-     (the thumbnail button too: a landscape preview renders only ~40 px tall) */
-  .rowThumbButton,
-  .rowActions .previewButton,
-  .rowActions .downloadButton {
-    min-height: 2.75rem;
+@media (min-width: 1000px) {
+  .documents h1 {
+    font-size: 3.5rem;
   }
 }

@@ -1,0 +1,251 @@
+.section {
+  --focus-color: var(--color-gold);
+  --slide: min(76vw, 21rem);
+  overflow: hidden;
+  padding: 2.75rem 0 3.25rem;
+  background: var(--color-near-black);
+  color: var(--color-white);
+  text-align: center;
+}
+
+.heading {
+  max-width: 60rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.32;
+  text-wrap: balance;
+}
+
+.tape {
+  position: relative;
+  display: flex;
+  overflow-x: auto;
+  padding: 1.75rem calc(50% - var(--slide) / 2) 0.75rem;
+  cursor: grab;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.tape::-webkit-scrollbar {
+  display: none;
+}
+
+.tape[data-moving] {
+  cursor: grabbing;
+  scroll-snap-type: none;
+}
+
+.slide {
+  flex: 0 0 var(--slide);
+  scroll-snap-align: center;
+  cursor: inherit;
+  transform: scale(0.66);
+  transform-origin: 0 60%;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.slide:nth-child(3n) {
+  --edge: url("/images/farba/farba-2.webp");
+}
+
+.slide:nth-child(3n + 1) {
+  --edge: url("/images/farba/farba-3.webp");
+}
+
+.earlier {
+  transform-origin: 100% 60%;
+}
+
+.active {
+  transform: none;
+}
+
+.slide img {
+  pointer-events: none;
+  user-select: none;
+  transition:
+    opacity 0.45s,
+    filter 0.6s;
+}
+
+/* Also without the drawing effect */
+.earlier img {
+  filter: var(--sepia, none);
+}
+
+.statute {
+  position: relative;
+  display: block;
+  aspect-ratio: 1.25;
+}
+
+.statute img {
+  object-fit: contain;
+}
+
+.caption {
+  max-width: 38rem;
+  min-height: 8.6rem;
+  margin-inline: auto;
+  padding: 0.5rem 1.5rem 0;
+}
+
+.caption h3 {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.9rem;
+  font-size: 1.6rem;
+  font-weight: 500;
+}
+
+.caption b {
+  color: var(--color-gold);
+  font-weight: 400;
+  font-variant-numeric: oldstyle-nums;
+}
+
+.caption p {
+  margin-top: 0.4rem;
+  color: #e6e2d6;
+  text-wrap: balance;
+}
+
+/* The thumb is 22 px wide, so the track starts and ends 11 px inside the slider */
+.years {
+  position: relative;
+  max-width: 52rem;
+  margin: 0.75rem auto 0;
+  padding-inline: 1.5rem;
+}
+
+.track {
+  position: absolute;
+  top: 21px;
+  right: calc(1.5rem + 11px);
+  left: calc(1.5rem + 11px);
+  height: 2px;
+  background: var(--color-track);
+}
+
+.progress {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--color-brass);
+}
+
+.mark {
+  position: absolute;
+  top: -5px;
+  width: 2px;
+  height: 12px;
+  margin-left: -1px;
+  background: var(--color-brass);
+}
+
+.gap {
+  position: absolute;
+  top: -27px;
+  color: var(--color-text-gold-muted);
+  font: italic 400 0.86rem/1.2 var(--font-display);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.years input {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  background: none;
+  cursor: pointer;
+  appearance: none;
+}
+
+.years input::-webkit-slider-runnable-track {
+  height: 44px;
+  background: none;
+}
+
+.years input::-webkit-slider-thumb {
+  width: 22px;
+  height: 22px;
+  margin-top: 11px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-white);
+  box-shadow: 0 0 0 5px var(--color-near-black);
+  appearance: none;
+}
+
+.years input::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-white);
+  box-shadow: 0 0 0 5px var(--color-near-black);
+}
+
+.ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: -0.35rem;
+  color: var(--color-text-gold-muted);
+  font-variant-numeric: oldstyle-nums;
+}
+
+.section .more {
+  margin-top: 1.6rem;
+  border-color: var(--color-white);
+  background: var(--color-white);
+  color: var(--color-action);
+}
+
+.section .more:hover {
+  background: var(--color-tan);
+}
+
+@media (min-width: 600px) {
+  .section {
+    --slide: 26rem;
+  }
+}
+
+@media (min-width: 1000px) {
+  .section {
+    --slide: min(40rem, 48vw);
+    padding: 4rem 0;
+  }
+
+  .heading {
+    font-size: 2.2rem;
+  }
+
+  .slide {
+    transform: scale(0.5);
+  }
+
+  .slide.active {
+    transform: none;
+  }
+
+  .tape {
+    padding-top: 2.5rem;
+  }
+
+  .caption {
+    min-height: 7.4rem;
+  }
+
+  .caption h3 {
+    font-size: 2rem;
+  }
+
+  .years {
+    margin-top: 1.25rem;
+  }
+}

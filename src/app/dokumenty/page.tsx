@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DokumentyContent } from "./DokumentyContent";
+import { DocumentSearch } from "./DocumentSearch";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -10,18 +10,14 @@ export const metadata: Metadata = {
 
 export default function DokumentyPage() {
   return (
-    <section className={styles.section}>
-      <div className="container">
-        <div className={styles.header}>
-          <h1 className={styles.heading}>Dokumenty</h1>
-          <p className={styles.subtitle}>
-            Oficjalne dokumenty, wytyczne operacyjne oraz statuty i regulaminy
-            Spółdzielni Budowlano-Mieszkaniowej Pracowników Państwowych
-            w Lublinie. Można je wyszukać oraz pobrać.
-          </p>
-        </div>
-        <DokumentyContent />
-      </div>
-    </section>
+    <div className={`container page ${styles.documents}`}>
+      <header>
+        <h1>Dokumenty</h1>
+        <p className="lead">
+          Statut, regulaminy i wzory pism. Każdy plik otworzysz w&nbsp;telefonie.
+        </p>
+      </header>
+      <DocumentSearch />
+    </div>
   );
 }

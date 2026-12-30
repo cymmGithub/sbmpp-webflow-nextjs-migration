@@ -1,119 +1,123 @@
-/*
- * Schemat Organizacyjny — document-like org chart.
- * Measured from the original Webflow page at 1440px:
- *   section padding 128px 0 64px, h1 48px/700 left-aligned,
- *   white board with 3px black frame, inner boxes 2px black,
- *   member text 16px/24px "Name - Role", dotted Komisja box.
- */
-
-.section {
-  width: 100%;
-  padding-top: 8rem;
-  padding-bottom: 4rem;
-}
-
-.header {
-  text-align: left;
-  margin-top: 3.75rem;
-  margin-bottom: 3.5rem;
-}
-
-.heading {
-  font-size: 3rem;
-  font-weight: 700;
-  line-height: 1.2em;
-}
-
-/* Outer chart board */
-.chartBoard {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-  padding: 2.5rem;
-  background-color: #fff;
+.board {
+  margin-top: 1.5rem;
+  padding: 0.9rem;
   border: 3px solid #000;
 }
 
-.orgBox {
-  width: 100%;
-  padding: 1.25rem;
+.box {
+  padding: 1.15rem 1rem 1.25rem;
   border: 2px solid #000;
 }
 
-.boxHeading {
-  font-size: 1.7rem;
+.box > h2 {
+  font-size: 1.3rem;
   font-weight: 600;
-  line-height: 1.5rem;
   text-align: center;
-  margin-bottom: 1.25rem;
+  text-transform: uppercase;
 }
 
-.membersGrid {
+.members {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.25rem;
+  margin-top: 0.75rem;
 }
 
-.memberText {
-  font-size: 1rem;
-  line-height: 1.5rem;
-  text-align: center;
-  margin: 0;
+.members li {
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(min-content, 1fr);
+  column-gap: 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--color-line);
 }
 
-.komisjaBox {
+.members li:last-child {
+  border: 0;
+}
+
+.members span {
+  color: var(--color-text-secondary);
+  text-align: right;
+}
+
+.members small {
+  grid-column: 1 / -1;
+  font: 400 0.98rem/1.4 var(--font-body);
+}
+
+.committee {
+  margin-top: 0.9rem;
+  padding: 0.9rem 0.9rem 0.4rem;
   border: 1px dotted #000;
-  padding: 5px;
 }
 
-.komisjaTitle {
-  font-size: 1.2rem;
+.committee h3 {
   font-weight: 700;
+  text-align: center;
 }
 
 .connector {
   width: 3px;
-  height: 2.5rem;
-  background-color: var(--color-text-primary);
+  height: 1.75rem;
+  margin-inline: auto;
+  background: var(--color-text-primary);
 }
 
-@media screen and (max-width: 991px) {
-  .section {
-    padding-top: 6rem;
-  }
-
-  .header {
-    margin-top: 2.5rem;
-  }
+.email {
+  margin-top: 0.4rem;
+  text-align: center;
 }
 
-@media screen and (max-width: 767px) {
-  .section {
-    padding-top: 5rem;
-  }
-
-  .heading {
-    font-size: 2.5rem;
-  }
-
-  .chartBoard {
-    padding: 1.25rem;
-  }
-
-  .membersGrid {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
-
-  .membersGrid > div:empty {
-    display: none;
-  }
+.email a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-underline-offset: 4px;
 }
 
-/* Live's phone title size; the title may wrap onto two lines at 360 px */
-@media screen and (max-width: 479px) {
-  .boxHeading {
-    font-size: 1.3rem;
+@media (min-width: 1000px) {
+  .board {
+    margin-top: 2.25rem;
+    padding: 2.5rem;
+  }
+
+  .box {
+    padding: 1.75rem 2rem;
+  }
+
+  .box > h2 {
+    font-size: 1.7rem;
+  }
+
+  .members {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.4rem 1.5rem;
+    margin-top: 1.25rem;
+  }
+
+  .members li {
+    display: block;
+    width: calc((100% - 3rem) / 3);
+    padding: 0;
+    border: 0;
+    text-align: center;
+  }
+
+  .members :is(b, span, small) {
+    display: block;
+    text-align: center;
+  }
+
+  .committee {
+    margin-top: 1.6rem;
+    padding: 1.1rem 1.5rem 1.3rem;
+  }
+
+  .committee .members {
+    margin-top: 0.75rem;
+  }
+
+  .connector {
+    height: 2.5rem;
   }
 }

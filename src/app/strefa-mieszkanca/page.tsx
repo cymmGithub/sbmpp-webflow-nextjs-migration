@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { PaintedImage } from "@/components/ui/PaintedImage";
+import { officeEmail, officePhone } from "@/lib/data/contact";
+import { nb } from "@/lib/typography";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -10,50 +12,44 @@ export const metadata: Metadata = {
 
 export default function StrefaMieszkancaPage() {
   return (
-    <section className={styles.section} data-hide-footer>
-      <div className={styles.imagePanel}>
-        <Image
-          src="/images/strefa-mieszkanca.jpg"
-          alt="Budynek mieszkalny SBMPP"
-          width={424}
-          height={632}
-          className={styles.heroImage}
-          priority
-        />
-      </div>
-
-      <div className={styles.cardPanel}>
+    <div className={styles.zone}>
+      <div className={styles.cardSide}>
         <div className={styles.card}>
-          <p className={styles.cardText}>
-            <span className={styles.greyText}>
-              Dla osób, które wyraziły chęć dostępu do Strefy Mieszkańca
-              i&nbsp;zostały zweryfikowane
-            </span>
-            , <strong>na adres mailowy przesłaliśmy dane do logowania.</strong>
+          <h1>Strefa mieszkańca</h1>
+          <p>
+            {nb("Dla osób, które wyraziły chęć dostępu i zostały zweryfikowane. ")}
+            <b>
+              Dane do logowania wysłaliśmy <span className={styles.word}>e-mailem.</span>
+            </b>
           </p>
-
-          <div className={styles.buttonWrap}>
-            <a
-              href="https://www.sb-mpp.lublin.pl/login.php"
-              className={styles.loginButton}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Przejdź do logowania
-            </a>
-          </div>
-
-          <p className={`${styles.cardText} ${styles.greyText}`}>
-            Osoby zainteresowane uzyskaniem dostępu do tej funkcjonalności
-            prosimy o kontakt z biurem Spółdzielni, telefon{" "}
-            <strong className={styles.phone}>81 532 84 43</strong> lub poczta
-            elektroniczna{" "}
-            <a href="mailto:sekretariat@sbmpp.lublin.pl">
-              <strong>sekretariat@sbmpp.lublin.pl</strong>
-            </a>
+          <a
+            className={`button ${styles.login}`}
+            href="https://www.sb-mpp.lublin.pl/login.php"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Przejdź do logowania
+          </a>
+          <p className={styles.small}>Otworzy się strona sb-mpp.lublin.pl</p>
+          <div className="double-rule" />
+          <p>Nie masz jeszcze dostępu? Zgłoś się do biura:</p>
+          <p className={styles.contacts}>
+            <a href={officePhone.href}>{nb(officePhone.label)}</a>
+            <a href={officeEmail.href}>{officeEmail.label}</a>
           </p>
         </div>
       </div>
-    </section>
+      <div className={styles.photoSide}>
+        <figure className={styles.photo}>
+          <PaintedImage
+            id="solna-5"
+            alt="Dom Spółdzielni przy ul. Solnej 5"
+            focus="50% 30%"
+            ratio={1.08}
+            plainEdge
+          />
+        </figure>
+      </div>
+    </div>
   );
 }

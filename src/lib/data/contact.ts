@@ -1,54 +1,52 @@
-export const officeHours = [
-  { day: "Poniedziałek", hours: "8:00 - 18:00" },
-  { day: "Wtorek - Czwartek", hours: "7:00 - 15:00" },
-  { day: "Piątek", hours: "7:00 - 13:00" },
-];
-
-export const contactNumbers = [
-  { label: "email", icon: "email" as const, value: "administrator@sbmpp.lublin.pl", href: "mailto:administrator@sbmpp.lublin.pl" },
-  { label: "email", icon: "email" as const, value: "sekretariat@sbmpp.lublin.pl", href: "mailto:sekretariat@sbmpp.lublin.pl" },
-  { label: "phone", icon: "phone" as const, value: "81 532 84 43", href: "tel:+48815328443" },
-  { label: "Fax", icon: "fax" as const, value: "81 534 29 93" },
-  { label: "Księgowość", icon: "label" as const, value: "+48 609 333 515", href: "tel:+48609333515" },
-  { label: "Administracja", icon: "label" as const, value: "+48 693 699 889", href: "tel:+48693699889" },
-];
-
-export interface EmergencySection {
-  title: string | null;
-  /** Render the section title in the gold accent color (LPEC) */
-  gold?: boolean;
-  hours?: { day: string; hours: string }[];
-  phones: { value: string; href?: string }[];
+export interface ContactLink {
+  label: string;
+  href: string;
 }
 
-export const emergencyNumbers: { title: string; sections: EmergencySection[] } = {
-  title: "TELEFONY ALARMOWE",
-  sections: [
-    {
-      title: "Pogotowie WOD.-KAN. i Elektryczne",
-      hours: [
-        { day: "Poniedziałek - Piątek", hours: "15:00 - 7:00" },
-        { day: "Dni wolne", hours: "CAŁODOBOWO" },
-      ],
-      phones: [
-        { value: "81 744 23 45", href: "tel:+48817442345" },
-        { value: "+48 600 270 498", href: "tel:+48600270498" },
-      ],
-    },
-    {
-      title: "LPEC zgłoszenia nieprawidłowości c.o. i c.w.u",
-      gold: true,
-      phones: [{ value: "+48 327 788 988", href: "tel:+48327788988" }],
-    },
-    {
-      title: null,
-      phones: [{ value: "993 - CAŁODOBOWO", href: "tel:993" }],
-    },
-  ],
+const phone = (label: string, number = `+48${label.replace(/ /g, "")}`): ContactLink => ({
+  label,
+  href: `tel:${number}`,
+});
+const email = (label: string): ContactLink => ({ label, href: `mailto:${label}` });
+
+export const officePhone = phone("81 532 84 43");
+export const officeEmail = email("sekretariat@sbmpp.lublin.pl");
+export const boardEmail = email("zarzad@sbmpp.lublin.pl");
+
+export const address = { street: "ul. Graniczna 23", city: "20-010 Lublin" };
+export const routeUrl =
+  "https://www.google.com/maps/dir/?api=1&destination=ul.+Graniczna+23,+20-010+Lublin";
+
+/** Full hours in Warsaw time. Days as in Date.getDay(): Sunday is 0. The table and officeStatus.ts read this. */
+export const officeHours = [
+  { label: "Poniedziałek", short: "pn.", days: [1], open: 8, close: 18 },
+  { label: "Wtorek – czwartek", short: "wt.–czw.", days: [2, 3, 4], open: 7, close: 15 },
+  { label: "Piątek", short: "pt.", days: [5], open: 7, close: 13 },
+];
+
+/** Working days from 15:00 to 7:00, days off all day */
+export const emergencyDuty = { from: 15, to: 7 };
+
+/** Numbers sorted by what broke */
+export const emergencies = {
+  water: {
+    title: "Woda, kanalizacja, prąd",
+    hours: "pn.–pt. 15:00–7:00, dni wolne całą dobę",
+    phones: [phone("81 744 23 45"), phone("600 270 498")],
+  },
+  heating: {
+    title: "Ogrzewanie i ciepła woda",
+    hours: "LPEC, pod numerem 993 całą dobę",
+    phones: [phone("993", "993"), phone("327 788 988")],
+  },
 };
 
-export const mapCoordinates = {
-  lat: 51.2425272,
-  lng: 22.5593259,
-  zoom: 17,
-};
+export const departments: { name: string; links?: ContactLink[]; fax?: string }[] = [
+  { name: "Sekretariat", links: [officeEmail] },
+  {
+    name: "Administracja",
+    links: [phone("693 699 889"), email("administrator@sbmpp.lublin.pl")],
+  },
+  { name: "Księgowość", links: [phone("609 333 515")] },
+  { name: "Faks", fax: "81 534 29 93" },
+];

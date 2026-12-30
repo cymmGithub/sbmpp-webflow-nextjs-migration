@@ -35,8 +35,7 @@ export async function submitContactForm(formData: FormData): Promise<Result> {
     if (field(formData, "strona")) return { success: true };
 
     const data = {
-      imie: field(formData, "imie"),
-      nazwisko: field(formData, "nazwisko"),
+      nazwa: field(formData, "nazwa"),
       email: field(formData, "email"),
       temat: field(formData, "temat"),
       // Browsers submit textarea line breaks as CRLF but count them as one
@@ -44,12 +43,12 @@ export async function submitContactForm(formData: FormData): Promise<Result> {
       wiadomosc: field(formData, "wiadomosc").replace(/\r\n?/g, "\n"),
     };
 
-    if (!data.imie || !data.email || !data.temat || !data.wiadomosc) {
+    if (!data.nazwa || !data.email || !data.temat || !data.wiadomosc) {
       return { success: false, error: "Wypełnij wszystkie wymagane pola." };
     }
 
     if (
-      [data.imie, data.nazwisko, data.email, data.temat].some((v) => v.length > MAX_FIELD) ||
+      [data.nazwa, data.email, data.temat].some((v) => v.length > MAX_FIELD) ||
       data.wiadomosc.length > MAX_MESSAGE
     ) {
       return { success: false, error: "Jedno z pól przekracza dozwoloną długość." };
@@ -66,8 +65,7 @@ export async function submitContactForm(formData: FormData): Promise<Result> {
       replyTo: data.email,
       subject: `Formularz kontaktowy: ${data.temat.replace(/[\r\n]+/g, " ")}`,
       text: [
-        `Imię: ${data.imie}`,
-        `Nazwisko: ${data.nazwisko || "-"}`,
+        `Imię i nazwisko: ${data.nazwa}`,
         `Email: ${data.email}`,
         `Temat: ${data.temat}`,
         "",

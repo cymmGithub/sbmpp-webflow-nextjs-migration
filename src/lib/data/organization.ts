@@ -24,7 +24,7 @@ export const zarzad: Member[] = [
   {
     name: "Agnieszka Pupek",
     role: "Prezes Zarządu",
-    details: "licencjonowany zarządca nieruchomościami\nnr licencji 19579",
+    details: "licencjonowany zarządca nieruchomości, nr licencji 19579",
   },
   {
     name: "Ewa Bobrzyk",
@@ -34,6 +34,6 @@ export const zarzad: Member[] = [
   {
     name: "Jacek Sławiński",
     role: "Członek Zarządu",
-    details: "licencjonowany zarządca nieruchomościami\nnr licencji 19611",
+    details: "licencjonowany zarządca nieruchomości, nr licencji 19611",
   },
 ];

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import Image from "next/image";
 import styles from "./Lightbox.module.css";
 
@@ -15,71 +15,70 @@ interface LightboxImage {
 interface LightboxProps {
   images: LightboxImage[];
   initialIndex?: number;
-  onClose: () => void;
+  /** Gets the index of the last picture, so that the page can move the focus to it */
+  onClose: (index: number) => void;
 }
 
 export function Lightbox({ images, initialIndex = 0, onClose }: LightboxProps) {
-  const [currentIndex, setCurrentIndex] = useState(initialIndex);
+  const [index, setIndex] = useState(initialIndex);
+  const dialogRef = useRef<HTMLDialogElement>(null);
 
-  const handlePrev = useCallback(() => {
-    setCurrentIndex((i) => (i > 0 ? i - 1 : images.length - 1));
-  }, [images.length]);
-
-  const handleNext = useCallback(() => {
-    setCurrentIndex((i) => (i < images.length - 1 ? i + 1 : 0));
-  }, [images.length]);
-
+  // No clean-up: close() in development mode would run onClose at once
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-      if (e.key === "ArrowLeft") handlePrev();
-      if (e.key === "ArrowRight") handleNext();
-    };
-    document.addEventListener("keydown", handleKeyDown);
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "";
-    };
-  }, [onClose, handlePrev, handleNext]);
+    if (!dialogRef.current!.open) dialogRef.current!.showModal();
+  }, []);
 
-  const current = images[currentIndex];
+  const move = (step: number) => setIndex((i) => (i + step + images.length) % images.length);
+  const close = () => dialogRef.current!.close();
+  const onKeyDown = ({ key }: KeyboardEvent) => {
+    if (key === "ArrowLeft") move(-1);
+    if (key === "ArrowRight") move(1);
+  };
+
+  const current = images[index];
   /* As large as fits in 90vw × 90vh at the true aspect, never above intrinsic size. Also the
      `sizes` hint, so the browser picks a `w` candidate for the real box on any DPR. */
   const displayWidth = `min(${current.width}px, 90vw, calc(90vh * ${current.width} / ${current.height}))`;
 
   return (
-    <div className={styles.overlay} onClick={onClose} role="dialog" aria-modal="true">
-      <div className={styles.content} onClick={(e) => e.stopPropagation()}>
-        <button className={styles.close} onClick={onClose} aria-label="Zamknij">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <path
-              d="M14.5 12l9-9a1.77 1.77 0 00-2.5-2.5l-9 9-9-9A1.77 1.77 0 00.5 3l9 9-9 9a1.77 1.77 0 002.5 2.5l9-9 9 9a1.77 1.77 0 002.5-2.5l-9-9z"
-              fill="currentColor"
-            />
-          </svg>
+    <dialog
+      ref={dialogRef}
+      className={styles.lightbox}
+      aria-label="Zdjęcie"
+      onClose={() => onClose(index)}
+      onKeyDown={onKeyDown}
+      onClick={(event) => event.target === event.currentTarget && close()}
+    >
+      <Image
+        key={current.src}
+        src={current.src}
+        alt={current.alt}
+        width={current.width}
+        height={current.height}
+        sizes={displayWidth}
+        quality={90}
+        style={{ width: displayWidth }}
+        className={styles.image}
+      />
+      <div className={styles.head}>
+        <b aria-live="polite">{current.alt}</b>
+        <button type="button" onClick={close}>
+          Zamknij
         </button>
-        <Image
-          src={current.src}
-          alt={current.alt}
-          width={current.width}
-          height={current.height}
-          sizes={displayWidth}
-          quality={90}
-          style={{ width: displayWidth }}
-          className={styles.image}
-        />
-        {images.length > 1 && (
-          <>
-            <button className={styles.prev} onClick={handlePrev} aria-label="Poprzednie zdjęcie">
-              ‹
-            </button>
-            <button className={styles.next} onClick={handleNext} aria-label="Następne zdjęcie">
-              ›
-            </button>
-          </>
-        )}
       </div>
-    </div>
+      {images.length > 1 && (
+        <div className={styles.foot}>
+          <button type="button" onClick={() => move(-1)}>
+            Poprzednie
+          </button>
+          <span>
+            {index + 1} z {images.length}
+          </span>
+          <button type="button" onClick={() => move(1)}>
+            Następne
+          </button>
+        </div>
+      )}
+    </dialog>
   );
 }

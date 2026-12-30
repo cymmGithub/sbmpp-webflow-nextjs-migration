@@ -1,66 +1,88 @@
 .footer {
-  background-color: var(--color-tan-darker);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  padding-top: 2rem;
-  padding-bottom: 2rem;
+  padding-block: 2rem 1.5rem;
+  background: var(--color-tan);
 }
 
-.container {
-  width: 100%;
-  max-width: 84rem;
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: 4rem;
-  padding-right: 4rem;
-}
-
-.links {
-  display: flex;
-  flex-flow: wrap;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
+.grid {
+  display: grid;
   gap: 1.25rem;
 }
 
-.email {
-  font-size: 1rem;
-  line-height: 1.5rem;
-  color: var(--color-text-primary);
+.footer a {
+  text-underline-offset: 4px;
 }
 
-.copyright {
+.name {
+  max-width: 22rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.contacts a {
   display: flex;
-  flex-flow: wrap;
-  justify-content: flex-start;
   align-items: center;
-  gap: 1rem;
+  width: fit-content;
+  min-height: 44px;
 }
 
-.text {
-  color: #49494b;
-  font-size: 1rem;
-  line-height: 1.5rem;
-  margin-bottom: 0;
+.contacts a:first-child {
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-decoration: none;
 }
 
-.creditLink {
-  font-weight: 400;
+.links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
 }
 
-@media screen and (max-width: 767px) {
-  .container {
-    padding-left: 2rem;
-    padding-right: 2rem;
+.links a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.links a:hover {
+  text-decoration: underline;
+}
+
+.note {
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-tan-line);
+  color: var(--color-link);
+  font-size: 0.95rem;
+}
+
+@media (min-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
   }
 
   .links {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.75rem;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(4, auto);
+  }
+
+  .note {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1000px) {
+  .footer {
+    padding-block: 2.5rem 1.75rem;
+  }
+
+  .grid {
+    grid-template-columns: 1.3fr 1fr 1.7fr;
+    gap: 1.5rem 3rem;
+  }
+
+  .links {
+    grid-column: auto;
+    grid-template-columns: repeat(2, auto);
+    align-content: start;
   }
 }

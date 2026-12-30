@@ -1,0 +1,109 @@
+.bar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--color-pure-black);
+}
+
+.item {
+  --focus-color: var(--color-gold);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.18rem;
+  min-height: var(--bar-height);
+  color: var(--color-white);
+  font: 500 0.84rem/1.1 var(--font-body);
+  text-decoration: none;
+}
+
+.item:focus-visible {
+  outline-offset: -4px;
+}
+
+.item[aria-current] {
+  box-shadow: inset 0 3px var(--color-gold);
+}
+
+/* The dialog has no padding, so a tap on its own area is always a tap outside the content */
+.sheet {
+  width: 100%;
+  max-width: 34rem;
+  max-height: 88vh;
+  max-height: 88svh;
+  margin: auto auto 0;
+  padding: 0;
+  overscroll-behavior: contain;
+  border: 0;
+  border-top: 1px solid #000;
+  background: var(--color-tan);
+  color: var(--color-text-primary);
+}
+
+.content {
+  padding: 1.1rem var(--side) calc(1.4rem + env(safe-area-inset-bottom));
+}
+
+.sheet::backdrop {
+  background: rgba(10, 10, 10, 0.62);
+}
+
+.sheet[open] {
+  animation: rise 0.26s ease-out;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(40%);
+    opacity: 0;
+  }
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.close {
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: 0.25rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.status {
+  margin: 0.2rem 0 0.85rem;
+  font: 500 1.08rem/1.35 var(--font-body);
+}
+
+.more {
+  margin-top: 0.9rem;
+}
+
+.more a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 359px) {
+  .item {
+    font-size: 0.78rem;
+  }
+}
+
+@media (min-width: 1000px) {
+  .bar {
+    display: none;
+  }
+}
