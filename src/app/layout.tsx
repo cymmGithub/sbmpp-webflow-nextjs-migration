@@ -1,31 +1,33 @@
-import type { Metadata } from "next";
-import { Merriweather, Jost, Playfair_Display } from "next/font/google";
-import { Navbar } from "@/components/layout/Navbar";
+import type { Metadata, Viewport } from "next";
+import { Jost, Playfair_Display } from "next/font/google";
+import { BottomBar } from "@/components/layout/BottomBar";
+import { ContactStrip } from "@/components/layout/ContactStrip";
 import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
 import { organizationSchema } from "@/lib/schema";
 import "./globals.css";
 
-const merriweather = Merriweather({
-  subsets: ["latin", "latin-ext"],
-  weight: ["300", "400", "700", "900"],
-  style: ["normal", "italic"],
-  variable: "--font-merriweather",
-  display: "swap",
-});
-
+// Both are variable fonts: one file holds every weight.
 const jost = Jost({
   subsets: ["latin", "latin-ext"],
-  weight: ["300", "400", "500", "600", "700"],
   variable: "--font-jost",
   display: "swap",
 });
 
 const playfairDisplay = Playfair_Display({
   subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
   variable: "--font-playfair",
   display: "swap",
 });
+
+// Phones with a notch: the bar at the lower edge reads the safe area.
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#ffffff",
+};
 
 // Index only the real production domain; staging (*.vercel.app) and local builds
 // stay noindex. Flips on automatically once sbmpp.lublin.pl is the production domain.
@@ -63,10 +65,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="pl"
-      className={`${merriweather.variable} ${jost.variable} ${playfairDisplay.variable}`}
-    >
+    <html lang="pl" className={`${jost.variable} ${playfairDisplay.variable}`}>
       <body>
         <script
           type="application/ld+json"
@@ -74,9 +73,16 @@ export default function RootLayout({
             __html: JSON.stringify(organizationSchema()),
           }}
         />
-        <Navbar />
-        <main style={{ flex: 1 }}>{children}</main>
+        <a className="skip-link" href="#tresc">
+          Przejdź do treści
+        </a>
+        <ContactStrip />
+        <Header />
+        <main id="tresc" tabIndex={-1}>
+          {children}
+        </main>
         <Footer />
+        <BottomBar />
       </body>
     </html>
   );

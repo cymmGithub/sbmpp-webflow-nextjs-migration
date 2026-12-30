@@ -1,0 +1,22 @@
+.hours {
+  width: 100%;
+  margin-top: 0.9rem;
+  border-collapse: collapse;
+  font: 400 1.05rem/1.4 var(--font-body);
+}
+
+.hours th {
+  padding: 0.28rem 0;
+  font-weight: 400;
+  text-align: left;
+}
+
+.hours td {
+  padding: 0.28rem 0;
+  font-variant-numeric: lining-nums tabular-nums;
+  text-align: right;
+}
+
+.hours .today > * {
+  font-weight: 600;
+}

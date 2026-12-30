@@ -1,0 +1,247 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid #b8b8b8;
+  background: var(--color-white);
+  transition: transform 0.28s ease;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  /* The border belongs to the height: 72 px on phones */
+  height: calc(var(--header-height) - 1px);
+}
+
+.logo img {
+  width: 80px;
+  height: 45px;
+  object-fit: contain;
+  object-position: 0 50%;
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin-inline: auto;
+}
+
+.badge img {
+  width: auto;
+  height: 36px;
+}
+
+.nav {
+  display: none;
+}
+
+/* ===== Menu on phones ===== */
+.menuButton {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+.menuButton i,
+.menuButton i::before,
+.menuButton i::after {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--color-text-primary);
+  transition: transform 0.25s;
+}
+
+.menuButton i {
+  position: relative;
+}
+
+.menuButton i::before,
+.menuButton i::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.menuButton i::before {
+  top: -7px;
+}
+
+.menuButton i::after {
+  top: 7px;
+}
+
+.menuButton[aria-expanded="true"] i {
+  background: transparent;
+}
+
+.menuButton[aria-expanded="true"] i::before {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menuButton[aria-expanded="true"] i::after {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.menu {
+  position: fixed;
+  inset: var(--header-height) 0 calc(var(--bar-height) + env(safe-area-inset-bottom));
+  z-index: 19;
+  overflow-y: auto;
+  padding: 0.75rem var(--side) 2rem;
+  background: var(--color-white);
+}
+
+.menu a:not(:last-child) {
+  display: flex;
+  align-items: center;
+  min-height: 3.6rem;
+  border-bottom: 1px solid var(--color-line);
+  font-size: 1.45rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.menu a[aria-current]:not(:last-child) {
+  color: var(--color-link);
+  font-weight: 700;
+}
+
+.menu a:last-child {
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 999px) {
+  /* Back when a part of the header gets the keyboard focus */
+  .hidden:not(:has(:focus-visible)) {
+    transform: translateY(-101%);
+  }
+}
+
+@media (max-width: 359px) {
+  .logo img {
+    width: 70px;
+  }
+
+  .badge img {
+    height: 30px;
+  }
+}
+
+/* ===== Computer ===== */
+@media (min-width: 1000px) {
+  .menuButton,
+  .menu {
+    display: none;
+  }
+
+  .logo img {
+    width: 100px;
+    height: 56px;
+  }
+
+  .badge {
+    margin: 0 auto 0 4.5rem;
+  }
+
+  .badge img {
+    height: 49px;
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .nav > a:not(:last-child),
+  .about > button {
+    display: flex;
+    align-items: center;
+    min-height: 3.4rem;
+    border-block: 2px solid transparent;
+    font-size: 1.1rem;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .nav > a:not(:last-child):hover,
+  .nav > a[aria-current]:not(:last-child),
+  .about > button:hover,
+  .about > button[data-current] {
+    border-bottom-color: var(--color-text-primary);
+  }
+
+  .nav > a:last-child {
+    margin-left: 0.75rem;
+    padding-inline: 1.6rem;
+    white-space: nowrap;
+  }
+
+  .about {
+    position: relative;
+  }
+
+  .about > button::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    margin: -4px 0 0 0.6rem;
+    border: solid;
+    border-width: 0 1.6px 1.6px 0;
+    transform: rotate(45deg);
+  }
+
+  .aboutList {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: -1rem;
+    display: grid;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    background: var(--color-tan);
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.12);
+  }
+
+  .aboutList a {
+    padding: 1rem 2.5rem;
+    border: 1px solid var(--color-line);
+    background: var(--color-white);
+    font-size: 1.1rem;
+    font-weight: 500;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .aboutList a:hover,
+  .aboutList a[aria-current] {
+    border-color: #000;
+  }
+}
+
+@media (min-width: 1000px) and (max-width: 1279px) {
+  .badge {
+    margin-left: 2rem;
+  }
+
+  .nav {
+    gap: 1.05rem;
+  }
+
+  .nav > a:not(:last-child),
+  .about > button {
+    font-size: 1.02rem;
+  }
+
+  .nav > a:last-child {
+    margin-left: 0.25rem;
+    padding-inline: 1.1rem;
+    font-size: 0.92rem;
+  }
+}

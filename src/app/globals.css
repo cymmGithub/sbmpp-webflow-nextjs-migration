@@ -1,225 +1,320 @@
 /* ===== Design Tokens ===== */
 :root {
   /* Brand Colors */
-  --color-tan-light: #fff;
-  --color-tan-darker: #ebe9d2;
+  --color-white: #fff;
+  --color-tan: #ebe9d2;
+  --color-tan-line: #cfccaf;
   --color-green-dark: #4a5d23;
-  --color-green-light: #7d8c5c;
-  --color-green-bg: #e1e7d6;
+  --color-gold: #dcc7a0;
+  --color-brass: #7b6e4c;
+  --color-red: #8b1212;
 
   /* Text Colors */
   --color-text-primary: #302f2d;
+  --color-text-secondary: #49494b;
   --color-text-medium: #6f6c67;
-  --color-text-light: #9b9b9b;
+  --color-text-on-dark: #f1eee4;
+  --color-text-gold-muted: #b9ad8b;
 
   /* Action Colors */
   --color-action: #0e2244;
-  --color-action-hover: #08172e;
-  --color-action-pressed: #0d2344;
+  --color-link: #634533;
 
   /* UI Colors */
   --color-pure-black: #0a0a0a;
-  --color-link: #634533;
-  --color-link-hover: #0d2344;
-  --color-grey-dark: #a1a09c;
-  --color-grey-mid: #d4d3d1;
-  --color-error: #8b3a3a;
-  --color-error-border: #a65d5d;
-  --color-toast-bg: #faf8f5;
+  --color-near-black: #161616;
+  --color-track: #413f3e;
+  --color-line: #d4d3d1;
 
   /* Fonts */
-  --font-body: var(--font-jost), sans-serif;
-  --font-serif: var(--font-merriweather), serif;
-  --font-display: var(--font-playfair), sans-serif;
+  --font-body: var(--font-jost), system-ui, sans-serif;
+  --font-display: var(--font-playfair), Georgia, "Times New Roman", serif;
 
   /* Spacing */
-  --nav-height: 5.5rem;
+  --side: 1.25rem;
+  --header-height: 4.5rem;
+  --bar-height: 3.75rem;
+
+  --focus-color: var(--color-action);
 }
 
-/* ===== Reset ===== */
+/* ===== Base ===== */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
-body {
-  background-color: var(--color-tan-light);
-  color: var(--color-text-primary);
-  font-family: var(--font-display);
-  font-size: 1rem;
-  line-height: 1.5em;
-  margin: 0;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
+html {
+  scroll-padding-top: 5.5rem;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  margin-top: 0;
-  margin-bottom: 0;
-  font-weight: 400;
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  /* The bar at the lower edge must not cover the end of the page */
+  padding-bottom: calc(var(--bar-height) + env(safe-area-inset-bottom));
+  background-color: var(--color-white);
+  color: var(--color-text-primary);
+  font: 400 1.0625rem/1.55 var(--font-display);
+  font-variant-numeric: lining-nums;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* An open sheet or lightbox holds the page still */
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+main {
+  flex: 1;
+  outline: none;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+blockquote {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
 }
 
 h1 {
-  font-size: 5.6rem;
-  line-height: 1.07em;
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.15;
 }
 
 h2 {
-  font-size: 5.5rem;
-  line-height: 1.05em;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
 }
 
 h3 {
-  font-size: 2.25rem;
-  line-height: 1.1em;
-}
-
-h4 {
-  font-size: 1.3rem;
-  font-weight: 500;
-  line-height: 1.2em;
-}
-
-h5 {
-  font-size: 0.875rem;
-  font-weight: 700;
-  line-height: 1.25rem;
-}
-
-p {
-  margin-top: 0;
-  margin-bottom: 10px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.3;
 }
 
 a {
-  color: var(--color-link);
-  text-decoration: none;
-  transition: color 0.3s;
+  color: inherit;
 }
 
-a:hover {
-  color: var(--color-link-hover);
+img,
+video,
+svg {
+  display: block;
+  max-width: 100%;
 }
 
 img {
-  max-width: 100%;
-  display: block;
-}
-
-label {
-  margin-bottom: 0;
-  font-weight: 400;
-  display: block;
+  height: auto;
 }
 
 button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
   cursor: pointer;
-  font-family: inherit;
 }
 
-/* ===== Utility ===== */
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-color);
+  outline-offset: 3px;
+}
+
+/* ===== Shared classes ===== */
 .container {
-  text-align: center;
   width: 100%;
   max-width: 96rem;
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: 4rem;
-  padding-right: 4rem;
-  position: relative;
+  margin-inline: auto;
+  padding-inline: var(--side);
 }
 
-/* Pages that opt out of the global footer (e.g. Strefa Mieszkańca,
-   which has none on the original site) */
-main:has([data-hide-footer]) + footer {
-  display: none;
+.container-narrow {
+  max-width: 72rem;
 }
 
-/* ===== Keyframes ===== */
-@keyframes slideIn {
-  from {
-    transform: translateX(120%);
-    opacity: 0;
-  }
-  to {
-    transform: translateX(0);
-    opacity: 1;
-  }
+.page {
+  padding-block: 2rem 3.25rem;
 }
 
-@keyframes fadeOut {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-    visibility: hidden;
-  }
-}
-
-@keyframes fadeInUp {
-  from {
-    transform: translateY(20px);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-
-/* ===== Text Clamp Utilities ===== */
-.text-clamp-2 {
-  display: -webkit-box;
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
   overflow: hidden;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-.text-clamp-3 {
-  display: -webkit-box;
-  overflow: hidden;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 50;
+  padding: 0.75rem 1rem;
+  background: var(--color-pure-black);
+  color: var(--color-white);
 }
 
-/* ===== Responsive ===== */
-@media screen and (max-width: 991px) {
-  .container {
-    max-width: 728px;
+.skip-link:focus {
+  top: 1rem;
+}
+
+.lead {
+  max-width: 44rem;
+  margin-top: 0.6rem;
+  color: var(--color-text-secondary);
+  font-size: 1.1rem;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.double-rule {
+  height: 6px;
+  margin-top: 1.25rem;
+  border-top: 3px solid var(--color-pure-black);
+  border-bottom: 1px solid var(--color-pure-black);
+}
+
+/* Heading with a link on the right */
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.section-head a {
+  padding-block: 0.6rem;
+  color: var(--color-link);
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 3.5rem;
+  padding: 0.9rem 1.8rem;
+  border: 1px solid var(--color-pure-black);
+  background: var(--color-pure-black);
+  color: var(--color-white);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.button:hover {
+  background: var(--color-text-primary);
+}
+
+.button-wide {
+  width: 100%;
+  padding-inline: 1rem;
+}
+
+/* Beige frame with a black line */
+.box {
+  padding: 1.15rem 1.1rem 1.25rem;
+  border: 1px solid #000;
+  background: var(--color-tan);
+}
+
+.text-red {
+  color: var(--color-red);
+}
+
+/* ===== Tablet ===== */
+@media (min-width: 768px) {
+  :root {
+    --side: 2rem;
   }
 }
 
-@media screen and (max-width: 767px) {
+/* ===== Computer ===== */
+@media (min-width: 1000px) {
+  :root {
+    --side: 4rem;
+    --header-height: 5.5rem;
+  }
+
+  html {
+    scroll-padding-top: 7rem;
+  }
+
+  body {
+    padding-bottom: 0;
+  }
+
   h1 {
-    font-size: 3.5rem;
-  }
-  h2 {
     font-size: 3rem;
   }
-  h3 {
-    font-size: 1.75rem;
+
+  h2 {
+    font-size: 2rem;
   }
-  .container {
-    padding-left: 2rem;
-    padding-right: 2rem;
+
+  .lead {
+    font-size: 1.2rem;
+  }
+
+  .page {
+    padding-block: 3.5rem 4.5rem;
+  }
+
+  .box {
+    padding: 1.4rem 1.5rem 1.5rem;
   }
 }
 
-@media screen and (max-width: 479px) {
-  h1 {
-    font-size: 2.5rem;
+@media (min-width: 1000px) and (max-width: 1279px) {
+  :root {
+    --side: 2rem;
   }
-  h2 {
-    font-size: 2.25rem;
+}
+
+@media (max-width: 359px) {
+  .button {
+    padding-inline: 0.8rem;
   }
-  .container {
-    padding-left: 1rem;
-    padding-right: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
   }
 }

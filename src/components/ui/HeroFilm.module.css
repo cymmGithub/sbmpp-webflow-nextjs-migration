@@ -1,0 +1,87 @@
+.film {
+  position: relative;
+}
+
+/* The lower edge looks like a stroke of paint: a full area plus an edge drawn by hand */
+.frame {
+  --edge: url("/images/farba/brzeg-telefon.webp");
+  --edge-height: 34px;
+  overflow: hidden;
+  width: 100%;
+  max-height: 44vh;
+  max-height: 44svh;
+  aspect-ratio: 390 / 252;
+  background: var(--color-white) url("/film/film-telefon-start.jpg") 50% 50% / cover;
+  mask:
+    linear-gradient(#000 0 0) 0 0 / 100% calc(100% - var(--edge-height) + 1px) no-repeat,
+    var(--edge) 0 100% / 100% var(--edge-height) no-repeat;
+}
+
+.frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.button {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #000;
+  background: rgba(255, 255, 255, 0.86);
+}
+
+.button::before {
+  content: "";
+  width: 24px;
+  height: 24px;
+  background: 50% 50% / contain no-repeat;
+}
+
+.playing::before {
+  width: 15px;
+  height: 17px;
+  border-inline: 5px solid var(--color-pure-black);
+}
+
+.paused::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 4.5v15l12-7.5z' fill='%230a0a0a'/%3E%3C/svg%3E");
+}
+
+.ended::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a0a0a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12a8 8 0 1 1-2.6-5.9L20 8.5M20 3.6v4.9h-4.9'/%3E%3C/svg%3E");
+}
+
+@media (min-width: 768px) {
+  .frame {
+    --edge: url("/images/farba/brzeg-szeroki.webp");
+    --edge-height: 48px;
+    min-height: 17rem;
+    max-height: none;
+    aspect-ratio: 2160 / 566;
+    background-image: url("/film/film-start.jpg");
+  }
+}
+
+/* No film: the last picture, in color */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .frame {
+    background-image: url("/film/film-telefon-koniec.jpg");
+  }
+
+  .frame video,
+  .button {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) and (prefers-reduced-motion: reduce),
+  (min-width: 768px) and (scripting: none) {
+  .frame {
+    background-image: url("/film/film-koniec.jpg");
+  }
+}

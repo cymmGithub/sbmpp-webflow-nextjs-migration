@@ -16,14 +16,14 @@ Owner: worker `ui` (herdr worktree, branch `change/ui-redesign`). Read design.md
 
 ## 3. Shared parts
 
-- [ ] 3.1 Add the missing color tokens, replace the three fonts by Playfair Display (normal and italic) and Jost as variable fonts, and set the viewport for phones with a notch
-- [ ] 3.2 Build `useNow`, the office state, the emergency numbers and the table of hours. The server HTML shows the official hours
-- [ ] 3.3 Build `paint.ts` and `PaintedImage` with the plain photo as the default (design decisions 4 and 5)
-- [ ] 3.4 Build the header, the menu and the skip link (20)
-- [ ] 3.5 Build the contact strip for computers (19)
-- [ ] 3.6 Build the bottom bar with the sheets "Biuro" and "Awaria" (18)
-- [ ] 3.7 Build the footer and show it on every page (21)
-- [ ] 3.8 Build the announcement rows and the stamp for past events
+- [x] 3.1 Add the missing color tokens, replace the three fonts by Playfair Display (normal and italic) and Jost as variable fonts, and set the viewport for phones with a notch
+- [x] 3.2 Build `useNow`, the office state, the emergency numbers and the table of hours. The server HTML shows the official hours
+- [x] 3.3 Build `paint.ts` and `PaintedImage` with the plain photo as the default (design decisions 4 and 5)
+- [x] 3.4 Build the header, the menu and the skip link (20)
+- [x] 3.5 Build the contact strip for computers (19)
+- [x] 3.6 Build the bottom bar with the sheets "Biuro" and "Awaria" (18)
+- [x] 3.7 Build the footer and show it on every page (21)
+- [x] 3.8 Build the announcement rows and the stamp for past events
 
 ## 4. Home page
 
