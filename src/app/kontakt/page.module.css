@@ -1,127 +1,116 @@
-.section {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  padding-top: 12.5rem;
-  padding-bottom: 5rem;
-}
-
-.grid {
+.contact {
   display: grid;
-  grid-template-columns: 4fr 6fr;
-  gap: 4rem;
+  gap: 2.5rem;
+  padding-block: 2rem 3rem;
 }
 
-.sideContainer {
-  display: flex;
-  flex-flow: column;
-  gap: 0.8rem;
-  text-align: left;
+.box {
+  margin-top: 1.25rem;
 }
 
-.heading {
-  font-size: 3rem;
-  font-weight: 700;
-  line-height: 1.2em;
+.status {
+  margin: 0.2rem 0 0.85rem;
+  font: 500 1.08rem/1.35 var(--font-body);
 }
 
-.paragraph {
-  font-size: 1.2rem;
-  line-height: 1.4em;
-  color: var(--color-text-primary);
-  text-align: left;
-  margin-bottom: 20px;
+.departments dl {
+  margin-top: 0.4rem;
+  font: 400 1.05rem/1.4 var(--font-body);
 }
 
-.hours {
-  font-size: 1rem;
-  font-weight: 300;
-}
-
-.contactList {
-  background-color: var(--color-tan-darker);
-  border: 1px solid #000;
-  border-radius: 0;
+.departments dl > div {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.8rem;
-  margin-top: 2rem;
-  padding: 10px;
+  grid-template-columns: 1fr auto;
+  column-gap: 1rem;
+  border-top: 1px solid var(--color-tan-line);
 }
 
-.contactItem {
+.departments dl > div:first-child {
+  border: 0;
+}
+
+.departments dt {
+  padding-top: 0.72rem;
+  font-weight: 600;
+}
+
+.departments dd {
+  display: contents;
+}
+
+.departments dd > * {
   display: flex;
   align-items: center;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+  text-underline-offset: 4px;
 }
 
-.iconWrapper {
-  flex: none;
-  align-self: flex-start;
-  margin-right: 1rem;
-  color: var(--color-text-primary);
-  min-width: 1.5rem;
-  min-height: 1.5rem;
-  white-space: nowrap;
+.departments a[href^="mailto"] {
+  grid-column: 1 / -1;
 }
 
-.contactLink {
-  color: #413f3e;
-  text-align: left;
-  font-size: 1em;
-  font-weight: 300;
-  line-height: 1.5em;
-  text-decoration: none;
-  transition: all 0.2s;
+.directions {
+  padding-bottom: 3rem;
 }
 
-.contactLink:hover {
-  opacity: 0.8;
-  text-decoration: underline;
+.place {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
 }
 
-.alarmTitle {
-  color: #8b1212;
-  font-weight: 700;
+.place figcaption {
+  margin-top: 0.6rem;
 }
 
-.alarmLine {
-  font-size: 1rem;
-  font-weight: 300;
-  text-align: left;
-}
+@media (min-width: 1000px) {
+  .contact {
+    grid-template-columns: 4fr 6fr;
+    gap: 1.25rem 5rem;
+    padding-block: 3.5rem 4rem;
+  }
 
-.alarmGold {
-  color: #7d5c1e;
-}
+  .numbers {
+    display: contents;
+  }
 
-.formContainer {
-  width: 100%;
-}
+  .contact .box {
+    margin: 0;
+  }
 
-.mapContainer {
-  width: 100%;
-  margin-top: 2.5rem;
-}
+  .write {
+    grid-area: 1 / 2 / span 3;
+    padding-top: 4.3rem;
+  }
 
-@media screen and (max-width: 991px) {
-  .grid {
-    grid-template-columns: 1fr;
+  .departments {
+    grid-area: 4 / 1 / auto / -1;
+  }
+
+  .departments dl {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
     gap: 2rem;
   }
 
-  .section {
-    padding-top: 10rem;
-  }
-}
-
-@media screen and (max-width: 767px) {
-  .section {
-    padding-top: 8rem;
+  .departments dl > div {
+    display: block;
+    border: 0;
   }
 
-  .heading {
-    font-size: 2.5rem;
+  .departments dt {
+    padding-top: 0.3rem;
+  }
+
+  .departments dd {
+    display: block;
+  }
+
+  .place {
+    grid-template-columns: 1.9fr 1fr;
+    align-items: start;
+    gap: 2rem;
   }
 }

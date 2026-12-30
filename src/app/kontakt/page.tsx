@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
-import { Fragment } from "react";
+import { CallOffice } from "@/components/ui/CallOffice";
 import { ContactForm } from "@/components/ui/ContactForm";
-import { EmailIcon } from "@/components/icons/EmailIcon";
-import { PhoneIcon } from "@/components/icons/PhoneIcon";
-import { officeHours, contactNumbers, emergencyNumbers, mapCoordinates } from "@/lib/data/contact";
+import { EmergencyNumbers } from "@/components/ui/EmergencyNumbers";
+import { OfficeMap } from "@/components/ui/OfficeMap";
+import { OfficeStatus } from "@/components/ui/OfficeStatus";
+import { OpeningHours } from "@/components/ui/OpeningHours";
+import { PaintedBox } from "@/components/ui/PaintedBox";
+import { PaintedImage } from "@/components/ui/PaintedImage";
+import { address, departments, routeUrl } from "@/lib/data/contact";
+import { nb } from "@/lib/typography";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -14,101 +19,66 @@ export const metadata: Metadata = {
 
 export default function KontaktPage() {
   return (
-    <section className={styles.section}>
-      <div className={`container ${styles.grid}`}>
-        <div className={styles.sideContainer}>
-          <h1 className={styles.heading}>Kontakt</h1>
-          <p className={styles.paragraph}>
-            Skontaktuj się z nami wypełniając formularz lub zadzwoń bezpośrednio,
-            godziny pracy biura:
-          </p>
-          {officeHours.map((h) => (
-            <div key={h.day} className={styles.hours}>
-              <strong>{h.day}</strong>: {h.hours}
-            </div>
-          ))}
-
-          <div className={styles.contactList}>
-            {contactNumbers.map((c) => (
-              <div key={c.value} className={styles.contactItem}>
-                <div className={styles.iconWrapper}>
-                  {c.icon === "email" ? (
-                    <EmailIcon />
-                  ) : c.icon === "phone" ? (
-                    <PhoneIcon />
-                  ) : (
-                    <strong>{c.label}</strong>
-                  )}
-                </div>
-                {c.href ? (
-                  <a href={c.href} className={styles.contactLink}>
-                    {c.value}
-                  </a>
-                ) : (
-                  <span className={styles.contactLink}>{c.value}</span>
-                )}
-              </div>
-            ))}
-          </div>
-
-          <div className={styles.contactList}>
-            <div className={styles.contactItem}>
-              <strong className={styles.alarmTitle}>
-                {emergencyNumbers.title}
-              </strong>
-            </div>
-            {emergencyNumbers.sections.map((section, i) => (
-              <Fragment key={i}>
-                {section.title && (
-                  <div
-                    className={`${styles.alarmLine} ${
-                      section.gold ? styles.alarmGold : ""
-                    }`}
-                  >
-                    <strong>{section.title}</strong>
-                  </div>
-                )}
-                {section.hours?.map((h) => (
-                  <div key={h.day} className={styles.alarmLine}>
-                    <strong>{h.day}:</strong> {h.hours}
-                  </div>
-                ))}
-                {section.phones.map((p) => (
-                  <div key={p.value} className={styles.contactItem}>
-                    <div className={styles.iconWrapper}>
-                      <PhoneIcon />
-                    </div>
-                    {p.href ? (
-                      <a href={p.href} className={styles.contactLink}>
-                        {p.value}
+    <>
+      <div className={`container ${styles.contact}`}>
+        <div className={styles.numbers}>
+          <header>
+            <h1>Kontakt</h1>
+            <p className="lead">Zadzwoń, przyjdź albo napisz do nas.</p>
+          </header>
+          <PaintedBox className={styles.box}>
+            <h2>Biuro</h2>
+            <p className={styles.status}>
+              <OfficeStatus withTable />
+            </p>
+            <CallOffice />
+            <OpeningHours />
+          </PaintedBox>
+          <section className={`box ${styles.box}`}>
+            <h2 className="text-red">Telefony alarmowe</h2>
+            <EmergencyNumbers />
+          </section>
+          <section className={`box ${styles.box} ${styles.departments}`}>
+            <h2>Działy</h2>
+            <dl>
+              {departments.map(({ name, links = [], fax }) => (
+                <div key={name}>
+                  <dt>{name}</dt>
+                  <dd>
+                    {links.map(({ label, href }) => (
+                      <a key={href} href={href}>
+                        {nb(label)}
                       </a>
-                    ) : (
-                      <span className={styles.contactLink}>{p.value}</span>
-                    )}
-                  </div>
-                ))}
-              </Fragment>
-            ))}
-          </div>
+                    ))}
+                    {fax && <span>{nb(fax)}</span>}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
         </div>
-
-        <div className={styles.formContainer}>
+        <section className={styles.write}>
+          <h2>Napisz do nas</h2>
           <ContactForm active={Boolean(process.env.RESEND_API_KEY)} />
-        </div>
+        </section>
       </div>
 
-      <div className={`container ${styles.mapContainer}`}>
-        <iframe
-          src={`https://maps.google.com/maps?ll=${mapCoordinates.lat},${mapCoordinates.lng}&z=${mapCoordinates.zoom}&t=h&output=embed&hl=pl`}
-          width="100%"
-          height="400"
-          style={{ border: 0, display: "block" }}
-          allowFullScreen
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-          title="Lokalizacja SBMPP"
-        />
-      </div>
-    </section>
+      <section className={`container ${styles.directions}`}>
+        <div className="section-head">
+          <h2>{nb(address.street)}</h2>
+          <a href={routeUrl} target="_blank" rel="noopener noreferrer">
+            Wyznacz trasę
+          </a>
+        </div>
+        <div className="double-rule" />
+        <div className={styles.place}>
+          <OfficeMap />
+          <figure>
+            <PaintedImage id="graniczna-23" alt="Dom przy ul. Granicznej 23" ratio={1.02} ink />
+            <figcaption>{nb("Szukaj tego domu. Biuro Spółdzielni jest w środku.")}</figcaption>
+          </figure>
+        </div>
+      </section>
+    </>
   );
 }

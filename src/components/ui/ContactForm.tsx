@@ -1,154 +1,149 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { submitContactForm } from "@/app/kontakt/actions";
-import { contactNumbers } from "@/lib/data/contact";
-import { Toast } from "./Toast";
+import { officeEmail, officePhone } from "@/lib/data/contact";
+import { nb } from "@/lib/typography";
 import styles from "./ContactForm.module.css";
 
-const email = contactNumbers.find((c) => c.value.startsWith("sekretariat@"))!;
-const phone = contactNumbers.find((c) => c.icon === "phone")!;
-const fallback = `W razie problemów prosimy o kontakt mailowy: ${email.value} lub telefoniczny: ${phone.value}.`;
+const SEND_ERROR = "Nie udało się wysłać wiadomości.";
+
+const FIELD_ERRORS: Record<string, string> = {
+  nazwa: "Wpisz imię i nazwisko.",
+  email: "Wpisz adres e-mail, na przykład jan.kowalski@poczta.pl.",
+  temat: "Wpisz temat wiadomości.",
+  wiadomosc: "Napisz, w jakiej sprawie się kontaktujesz.",
+};
+
+type Control = HTMLInputElement | HTMLTextAreaElement;
+
+const isWrong = (control: Control) => !control.value.trim() || !control.checkValidity();
+
+function OfficeLinks() {
+  return (
+    <>
+      <a href={officeEmail.href}>{officeEmail.label}</a> lub telefoniczny:{" "}
+      <a href={officePhone.href}>{nb(officePhone.label)}</a>.
+    </>
+  );
+}
 
 export function ContactForm({ active }: { active: boolean }) {
-  const [toast, setToast] = useState<{
-    message: string;
-    type: "success" | "error";
-  } | null>(null);
+  const [wrong, setWrong] = useState<string[]>([]);
+  const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
+  const [sent, setSent] = useState(false);
+  const resultRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (sent) resultRef.current?.focus();
+  }, [sent]);
 
   // onSubmit rather than <form action>: React 19 resets a form after its action
   // resolves, which would wipe the visitor's message on a failed send.
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const formData = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const wrongControls = Object.keys(FIELD_ERRORS)
+      .map((name) => form.elements.namedItem(name) as Control)
+      .filter(isWrong);
+    setWrong(wrongControls.map(({ name }) => name));
+    setError("");
+    if (wrongControls.length) return wrongControls[0].focus();
+
     setPending(true);
     try {
-      const result = await submitContactForm(formData);
-      if (result.success) {
-        setToast({
-          message:
-            "Wiadomość została wysłana pomyślnie! Postaramy się odpowiedzieć na Twoje zgłoszenie w najbliższym czasie.",
-          type: "success",
-        });
-        const form = document.getElementById("contact-form") as HTMLFormElement;
-        form?.reset();
-      } else {
-        setToast({ message: `${result.error} ${fallback}`, type: "error" });
-      }
+      const result = await submitContactForm(new FormData(form));
+      if (result.success) setSent(true);
+      else setError(result.error);
     } catch {
-      setToast({
-        message: `Nie udało się wysłać wiadomości. ${fallback}`,
-        type: "error",
-      });
+      setError(SEND_ERROR);
     } finally {
       setPending(false);
     }
   }
 
+  if (sent) {
+    return (
+      <div ref={resultRef} className={`box ${styles.sent}`} tabIndex={-1}>
+        <h3>Wiadomość wysłana</h3>
+        <p>
+          {nb("Odpowiemy na podany adres e-mail. W pilnej sprawie zadzwoń: ")}
+          <a href={officePhone.href}>{nb(officePhone.label)}</a>.
+        </p>
+      </div>
+    );
+  }
+
+  const field = (name: string) => ({
+    id: name,
+    name,
+    required: true,
+    "aria-invalid": wrong.includes(name),
+    "aria-describedby": `${name}-blad`,
+    onInput: ({ currentTarget }: FormEvent<Control>) => {
+      if (!isWrong(currentTarget)) setWrong((names) => names.filter((other) => other !== name));
+    },
+  });
+  const message = (name: string) => (
+    <p id={`${name}-blad`} className={styles.message} aria-live="polite">
+      {wrong.includes(name) && FIELD_ERRORS[name]}
+    </p>
+  );
+
   return (
     <>
       {!active && (
         <p className={styles.notice} role="status">
-          Formularz kontaktowy nie jest jeszcze aktywny. Prosimy o kontakt
-          mailowy: <a href={email.href}>{email.value}</a> lub telefoniczny:{" "}
-          <a href={phone.href}>{phone.value}</a>.
+          Formularz kontaktowy nie jest jeszcze aktywny. Prosimy o kontakt mailowy: <OfficeLinks />
         </p>
       )}
-      <form id="contact-form" method="post" onSubmit={handleSubmit}>
-        {/* Honeypot: hidden from people and assistive tech; bots fill it.
-            Kept outside the fieldset so the grid's nth-child rules still apply. */}
+      <form method="post" noValidate onSubmit={handleSubmit}>
+        {/* Honeypot: hidden from people and assistive tech; bots fill it. */}
         <div className={styles.honeypot} aria-hidden="true">
           <label htmlFor="strona">Nie wypełniaj tego pola</label>
           <input id="strona" name="strona" type="text" tabIndex={-1} autoComplete="off" />
         </div>
-        <fieldset disabled={!active} className={styles.grid}>
-        <div className={styles.field}>
-          <label htmlFor="imie" className={styles.label}>
-            Imię*
-          </label>
-          <input
-            className={styles.input}
-            maxLength={256}
-            name="imie"
-            placeholder="Jan"
-            type="text"
-            id="imie"
-            required
-          />
-        </div>
-        <div className={styles.field}>
-          <label htmlFor="nazwisko" className={styles.label}>
-            Nazwisko
-          </label>
-          <input
-            className={styles.input}
-            maxLength={256}
-            name="nazwisko"
-            placeholder="Kowalski"
-            type="text"
-            id="nazwisko"
-          />
-        </div>
-        <div className={styles.field}>
-          <label htmlFor="email" className={styles.label}>
-            Adres Mailowy*
-          </label>
-          <input
-            className={styles.input}
-            maxLength={256}
-            name="email"
-            placeholder="jankowalski@gmail.com"
-            type="email"
-            id="email"
-            required
-          />
-        </div>
-        <div className={styles.field}>
-          <label htmlFor="temat" className={styles.label}>
-            Temat *
-          </label>
-          <input
-            className={styles.input}
-            maxLength={256}
-            name="temat"
-            placeholder="Temat"
-            type="text"
-            id="temat"
-            required
-          />
-        </div>
-        <div className={styles.field}>
-          <label htmlFor="wiadomosc" className={styles.label}>
-            Wiadomość *
-          </label>
-          <textarea
-            id="wiadomosc"
-            name="wiadomosc"
-            maxLength={5000}
-            placeholder="Kontaktuję się w sprawie..."
-            required
-            className={`${styles.input} ${styles.textarea}`}
-          />
-        </div>
-        <div className={styles.field}>
-          <button
-            type="submit"
-            className={styles.submit}
-            disabled={pending}
-          >
-            {pending ? "Wysyłam..." : "Wyślij Wiadomość"}
+        <fieldset disabled={!active} className={styles.fields}>
+          <div>
+            <label htmlFor="nazwa">Imię i nazwisko</label>
+            <input {...field("nazwa")} type="text" maxLength={256} autoComplete="name" />
+            {message("nazwa")}
+          </div>
+          <div>
+            <label htmlFor="email">Adres e-mail</label>
+            {/* The pattern is the rule of the server action */}
+            <input
+              {...field("email")}
+              type="email"
+              maxLength={256}
+              pattern="[^\s@]+@[^\s@]+\.[^\s@]+"
+              autoComplete="email"
+            />
+            {message("email")}
+          </div>
+          <div className={styles.wide}>
+            <label htmlFor="temat">Temat</label>
+            <input {...field("temat")} type="text" maxLength={256} />
+            {message("temat")}
+          </div>
+          <div className={styles.wide}>
+            <label htmlFor="wiadomosc">Wiadomość</label>
+            <textarea {...field("wiadomosc")} maxLength={5000} />
+            {message("wiadomosc")}
+          </div>
+          <button type="submit" className="button" disabled={pending}>
+            {pending ? "Wysyłam..." : "Wyślij wiadomość"}
           </button>
-        </div>
+          <p className={`${styles.message} ${styles.wide}`} role="alert">
+            {error && (
+              <>
+                {nb(error)} W razie problemów prosimy o kontakt mailowy: <OfficeLinks />
+              </>
+            )}
+          </p>
         </fieldset>
       </form>
-      {toast && (
-        <Toast
-          message={toast.message}
-          type={toast.type}
-          onClose={() => setToast(null)}
-        />
-      )}
     </>
   );
 }

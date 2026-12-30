@@ -34,9 +34,9 @@ Owner: worker `ui` (herdr worktree, branch `change/ui-redesign`). Read design.md
 
 ## 5. Kontakt
 
-- [ ] 5.1 Build the frames for the office, the emergency numbers and the departments (8)
-- [ ] 5.2 Change the form and the server action to four fields, put errors next to the fields, and replace the form by the result (9)
-- [ ] 5.3 Build the office map with the photo of the house and the link for the route, and remove the Google map (10)
+- [x] 5.1 Build the frames for the office, the emergency numbers and the departments (8)
+- [x] 5.2 Change the form and the server action to four fields, put errors next to the fields, and replace the form by the result (9)
+- [x] 5.3 Build the office map with the photo of the house and the link for the route, and remove the Google map (10)
 
 ## 6. Historia
 

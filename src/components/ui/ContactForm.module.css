@@ -1,127 +1,97 @@
 .notice {
-  margin-top: 10px;
+  margin-top: 1.25rem;
   padding: 1rem 1.25rem;
   border-left: 3px solid var(--color-action);
-  background-color: rgba(0, 0, 0, 0.04);
-  font-size: 1rem;
-  line-height: 1.5em;
-  text-align: left;
+  background: rgba(0, 0, 0, 0.04);
 }
 
-.notice a {
-  font-weight: 600;
-  text-decoration: underline;
-}
-
-.grid {
+.fields {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0;
-  width: 100%;
-  margin-top: 10px;
-  /* reset fieldset defaults */
+  gap: 1.6rem;
+  min-width: 0;
+  margin: 1.25rem 0 0;
+  padding: 0;
   border: 0;
-  padding: 0;
-  min-inline-size: 0;
 }
 
-.grid:disabled {
-  opacity: 0.55;
-}
-
-.field {
-  text-align: left;
-  width: 100%;
-  padding: 0;
-  margin-bottom: 63px;
-}
-
-.field:nth-child(3),
-.field:nth-child(4),
-.field:nth-child(5) {
-  grid-column: 1 / -1;
-}
-
-.field:nth-child(6) {
-  margin-top: 60px;
-  margin-bottom: 100px;
-}
-
-.label {
-  display: inline-block;
-  margin-bottom: 0.5rem;
-  font-size: 0.9rem;
+.fields label {
+  display: block;
+  font-size: 1rem;
   font-weight: 600;
-  line-height: 1.3em;
 }
 
-.input {
-  border: none;
-  border-bottom: 1px solid var(--color-text-primary);
-  background-color: transparent;
-  border-radius: 0;
-  color: #333;
+.fields input,
+.fields textarea {
+  display: block;
   width: 100%;
   min-height: 3rem;
-  padding: 0 0.75rem 0 0;
-  font-size: 1rem;
-  font-family: inherit;
-  line-height: 1.5em;
-  transition: border-color 0.3s;
-  display: block;
+  padding: 0.35rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-text-primary);
+  border-radius: 0;
+  background: none;
+  color: #333;
+  font: 400 1.1rem/1.5 var(--font-body);
 }
 
-.input::placeholder {
-  color: #606060;
-}
-
-.input:focus {
-  outline: none;
-  border-bottom-color: var(--color-action);
-}
-
-.textarea {
-  min-height: 11.25rem;
+.fields textarea {
+  min-height: 8.5rem;
   resize: vertical;
 }
 
-.submit {
-  background-color: #000;
-  color: var(--color-tan-light);
-  text-transform: uppercase;
-  border: 1px solid transparent;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-width: 8.25rem;
-  padding: 1rem 2rem;
-  font-size: 1rem;
-  font-weight: 400;
-  line-height: 1.5em;
-  cursor: pointer;
-  transition: background-color 0.3s;
+.fields :is(input, textarea):focus {
+  outline: none;
+  border-bottom: 2px solid var(--color-action);
+  background: #f7f6ec;
 }
 
-.submit:hover {
-  background-color: var(--color-action-hover);
+.fields [aria-invalid="true"],
+.fields [aria-invalid="true"]:focus {
+  border-bottom: 2px solid var(--color-red);
 }
 
-.submit:disabled {
-  opacity: 0.7;
+.fields :disabled {
   cursor: not-allowed;
 }
 
-@media screen and (max-width: 767px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
+.message {
+  color: var(--color-red);
+  font: 500 1rem/1.35 var(--font-body);
 }
 
-/* Off-screen rather than display:none, which some bots skip. */
+.message:not(:empty) {
+  margin-top: 0.4rem;
+}
+
+.sent {
+  margin-top: 1.25rem;
+}
+
+.sent p {
+  margin-top: 0.4rem;
+}
+
 .honeypot {
   position: absolute;
   left: -10000px;
   width: 1px;
   height: 1px;
   overflow: hidden;
+}
+
+@media (min-width: 600px) {
+  .fields {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 1.5rem;
+  }
+
+  .wide {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1000px) {
+  .fields textarea {
+    min-height: 13rem;
+  }
 }

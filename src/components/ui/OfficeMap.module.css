@@ -1,0 +1,91 @@
+.frame {
+  --height: 21rem;
+  position: relative;
+  overflow: hidden;
+  height: var(--height);
+  border: 1px solid #000;
+}
+
+/* The map covers the frame. A bit more is cut off at the lower edge, so that "Górna" stays in. */
+.sheet {
+  position: absolute;
+  top: 35%;
+  left: 50%;
+  width: max(100%, var(--height) * 430 / 300);
+  aspect-ratio: 430 / 300;
+  transform: translate(-50%, -35%);
+}
+
+.sheet > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.labels {
+  z-index: 1;
+}
+
+.labels text {
+  fill: var(--color-text-primary);
+  stroke: var(--color-white);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.office path {
+  fill: var(--color-pure-black);
+}
+
+.office text {
+  fill: var(--color-white);
+  stroke: none;
+  font: 600 15px var(--font-display);
+}
+
+.source {
+  color: var(--color-text-medium);
+  font: 400 0.84rem/1.4 var(--font-body);
+}
+
+.source a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+@media (min-width: 1000px) {
+  .frame {
+    --height: 30rem;
+  }
+}
+
+/* The same conditions as in HouseImage.module.css */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  @supports (mask-mode: luminance) {
+    .color {
+      opacity: 0;
+      animation: show 0.4s 6s forwards;
+    }
+
+    .sheet[data-paint] .color {
+      animation: none;
+    }
+
+    .sheet[data-paint="done"] .color {
+      opacity: 1;
+    }
+  }
+}
+
+@keyframes show {
+  to {
+    opacity: 1;
+  }
+}
