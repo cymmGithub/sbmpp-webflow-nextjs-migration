@@ -27,10 +27,10 @@ Owner: worker `ui` (herdr worktree, branch `change/ui-redesign`). Read design.md
 
 ## 4. Home page
 
-- [ ] 4.1 Build the film with its button, the paint edge, and the cases of reduced motion and blocked playback (1)
-- [ ] 4.2 Build the heading with the founding text, the office box and the emergency box (2)
-- [ ] 4.3 Add the latest announcements (3)
-- [ ] 4.4 Build the strip with the statute and 21 houses: swipe, drag, tap, slider, keyboard, sepia, color, drawing, caption and link (4)
+- [x] 4.1 Build the film with its button, the paint edge, and the cases of reduced motion and blocked playback (1)
+- [x] 4.2 Build the heading with the founding text, the office box and the emergency box (2)
+- [x] 4.3 Add the latest announcements (3)
+- [x] 4.4 Build the strip with the statute and 21 houses: swipe, drag, tap, slider, keyboard, sepia, color, drawing, caption and link (4)
 
 ## 5. Kontakt
 
