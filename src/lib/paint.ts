@@ -70,8 +70,11 @@ export interface PaintOptions {
   ms: number;
 }
 
-/** Paints the frame and returns a function that stops the painting and removes its canvas. */
-export function paint(frame: HTMLElement, options: PaintOptions): () => void {
+/**
+ * Paints the frame and returns a function that stops the painting and removes its canvas,
+ * at once or after a short fade.
+ */
+export function paint(frame: HTMLElement, options: PaintOptions): (fade?: boolean) => void {
   const { image, color, sepia, x = 0.5, y = 0.7, ms } = options;
   let canvas: HTMLCanvasElement | undefined;
   let request = 0;
@@ -186,10 +189,14 @@ export function paint(frame: HTMLElement, options: PaintOptions): () => void {
   };
   run();
 
-  return () => {
+  return (fade) => {
+    if (!fade) canvas?.remove();
+    else if (!stopped) {
+      const fading = canvas?.animate({ opacity: 0 }, { duration: 400, fill: "forwards" });
+      fading?.addEventListener("finish", () => canvas?.remove());
+    }
     stopped = true;
     cancelAnimationFrame(request);
-    canvas?.remove();
   };
 }
 
@@ -220,9 +227,9 @@ export interface HousePainter {
 export function createHousePainter(frame: HTMLElement, id: string): HousePainter | null {
   if (!canPaint()) return null;
   const image = frame.querySelector("img")!;
-  let stop = () => {};
+  let stop: ReturnType<typeof paint> = () => {};
   const show = (state: "waiting" | "done", sepia: boolean) => {
-    stop();
+    stop(true);
     frame.dataset.paint = state;
     frame.toggleAttribute("data-sepia", sepia);
   };
