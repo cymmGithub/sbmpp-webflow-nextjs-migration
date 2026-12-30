@@ -45,7 +45,7 @@ export const documents: Document[] = [
     id: "wzory-pelnomocnictwa-walne-zgromadzenie",
     title: "Wzory pełnomocnictwa i oświadczenia na Walne Zgromadzenie",
     shortTitle: "Pełnomocnictwo na Walne Zgromadzenie",
-    note: "Wzór pełnomocnictwa i oświadczenia pełnomocnika",
+    note: "Wzór pełnomocnictwa i oświadczenia pełnomocnika. Oświadczenie należy dołączyć, gdy pełnomocnikiem jest osoba bliska, bez niego pełnomocnictwo jest nieważne.",
     group: "forms",
     previewImage: "/images/dokumenty/wzor-pelnomocnictwa-i-oswiadczenia-walne-zgromadzenie.webp",
     pdfUrl: "/documents/wzor-pelnomocnictwa-i-oswiadczenia-walne-zgromadzenie.pdf",

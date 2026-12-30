@@ -14,7 +14,7 @@ export function ContactStrip() {
   const [heating] = emergencies.heating.phones;
 
   return (
-    <div className={styles.strip}>
+    <aside className={styles.strip} aria-label="Telefony i godziny biura">
       <div className={`container ${styles.row}`}>
         <p>
           <b>Biuro</b>
@@ -32,6 +32,6 @@ export function ContactStrip() {
           <a href={heating.href}>{heating.label}</a>
         </p>
       </div>
-    </div>
+    </aside>
   );
 }

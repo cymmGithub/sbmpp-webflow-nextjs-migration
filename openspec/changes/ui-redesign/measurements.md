@@ -8,14 +8,27 @@ The window is 390×844 with DPR 3, and the cache is empty. "Start" is the data 6
 
 | Page | Start | Whole page | Limit | Fonts | Height |
 |---|---|---|---|---|---|
-| `/` | 1,379 KB | 1,526 KB | 1,600 KB | 163 KB | 3,043 px |
-| `/kontakt` | 447 KB | 549 KB | 640 KB | 163 KB | 3,434 px |
-| `/dokumenty` | 496 KB | 573 KB | 770 KB | 163 KB | 3,907 px |
-| `/historia` | 648 KB | 2,683 KB | 2,700 KB | 163 KB | 10,057 px |
+| `/` | 1,341 KB | 1,490 KB | 1,600 KB | 163 KB | 3,043 px |
+| `/kontakt` | 443 KB | 546 KB | 640 KB | 163 KB | 3,434 px |
+| `/dokumenty` | 473 KB | 570 KB | 770 KB | 163 KB | 3,996 px |
+| `/historia` | 574 KB | 2,609 KB | 2,700 KB | 163 KB | 10,057 px |
 
-`/historia` is only 17 KB below its limit. The first measurement gave 2,711 KB. Three changes brought it down: the footer links no longer load the data of other pages in advance, the scan of the statute has the right width hint, and `domy.svg` lost the shapes outside its frame. A new house photo can bring the page above the limit.
+`/historia` is 91 KB below its limit. The first measurement gave 2,711 KB. Four changes brought it down: the footer links no longer load the data of other pages in advance, the scan of the statute has the right width hint, `domy.svg` lost the shapes outside its frame, and the two engravings at the top hold the color of the page instead of transparency (59 KB instead of 131 KB).
+
+On a connection that Chrome rates as 3G, it loads two more house photos of the home page before the scroll. This is a rule of the browser for lazy pictures.
 
 The home page loads one film file: `film-telefon.av1.mp4` below 1000 px and `film.av1.mp4` from 1000 px.
+
+## Speed on a slow phone
+
+The connection is LTE with 1.6 Mb/s and 150 ms, and the processor is 4 times slower. The number is the time until the largest part of the first screen is visible (Largest Contentful Paint). `/` and `/historia` show the range of three runs, the other two pages show one run.
+
+| Page | Before | Now | Limit |
+|---|---|---|---|
+| `/` | 3.2 s | 1.7 to 2.1 s | 2.5 s |
+| `/kontakt` | not measured | 1.1 s | 2.5 s |
+| `/dokumenty` | not measured | 1.2 s | 2.5 s |
+| `/historia` | 3.3 s | 1.7 to 1.8 s | 2.5 s |
 
 ## Smoothness of the painting
 
@@ -55,3 +68,5 @@ The number says how far the browser stretches the picture that hurts most. 1 is 
 3. Run `node tools/site-test.js <path of playwright-core> <part>` for each part: `widths`, `time`, `home`, `pages`, `defaults`, `readable`, `sharp`.
 
 The form needs the development server with a local stand-in for the mail provider (design decision 13), because `checkBotId()` refuses requests on a local production build.
+
+If a picture never answers and a test stops with a timeout, start the server again. `next start` reads the source of a picture when somebody asks for it for the first time. If this visitor leaves in the first milliseconds, that picture stays blocked until the server starts again. A test on 2026-12-30 stopped 18 pictures this way, and 15 of them never answered later. This code of Next.js runs only in its own server. Vercel makes the pictures with its own service.

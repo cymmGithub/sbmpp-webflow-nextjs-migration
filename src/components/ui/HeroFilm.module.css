@@ -11,7 +11,7 @@
   max-height: 44vh;
   max-height: 44svh;
   aspect-ratio: 390 / 252;
-  background: var(--color-white) url("/film/film-telefon-start.jpg") 50% 50% / cover;
+  background: var(--color-white) url("/film/film-telefon-start.webp") 50% 50% / cover;
   mask:
     linear-gradient(#000 0 0) 0 0 / 100% calc(100% - var(--edge-height) + 1px) no-repeat,
     var(--edge) 0 100% / 100% var(--edge-height) no-repeat;
@@ -63,14 +63,14 @@
     min-height: 17rem;
     max-height: none;
     aspect-ratio: 2160 / 566;
-    background-image: url("/film/film-start.jpg");
+    background-image: url("/film/film-start.webp");
   }
 }
 
 /* No film: the last picture, in color */
 @media (prefers-reduced-motion: reduce), (scripting: none) {
   .frame {
-    background-image: url("/film/film-telefon-koniec.jpg");
+    background-image: url("/film/film-telefon-koniec.webp");
   }
 
   .frame video,
@@ -82,6 +82,6 @@
 @media (min-width: 768px) and (prefers-reduced-motion: reduce),
   (min-width: 768px) and (scripting: none) {
   .frame {
-    background-image: url("/film/film-koniec.jpg");
+    background-image: url("/film/film-koniec.webp");
   }
 }

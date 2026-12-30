@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { preload } from "react-dom";
 import styles from "./HeroFilm.module.css";
 
 const LABELS = {
@@ -13,10 +14,22 @@ const LABELS = {
 const MOTION = "(prefers-reduced-motion: no-preference)";
 const PHONE = `(max-width: 767px) and ${MOTION}`;
 
+/* The backgrounds of the frame in the CSS. The browser finds them late, so the page asks for the right one early. */
+const PICTURES = {
+  "film-telefon-start": PHONE,
+  "film-start": `(min-width: 768px) and ${MOTION}`,
+  "film-telefon-koniec": "(max-width: 767px) and (prefers-reduced-motion: reduce)",
+  "film-koniec": "(min-width: 768px) and (prefers-reduced-motion: reduce)",
+};
+
 /** The drawing of Lublin takes on color. The frame shows the first picture until the film plays. */
 export function HeroFilm() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [state, setState] = useState<keyof typeof LABELS>("paused");
+
+  for (const [name, media] of Object.entries(PICTURES)) {
+    preload(`/film/${name}.webp`, { as: "image", media, fetchPriority: "high" });
+  }
 
   useEffect(() => {
     const video = videoRef.current!;

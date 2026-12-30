@@ -153,13 +153,13 @@ Small typographic rules (a hard space after one-letter words, inside phone numbe
 
 ### 11. The film
 
-The files are `film.av1.mp4`, `film.mp4` (1920×504) and `film-telefon.av1.mp4`, `film-telefon.mp4` (960×566), plus the first and the last frame of each as JPEG. Put them in `public/film/`. Give each `<source>` a `media` condition with the width and `(prefers-reduced-motion: no-preference)`, so that a visitor with reduced motion loads no film. The first frame is the background of the frame, so nothing is empty while the film loads. Some older browsers may ignore `media` on a film source. They take the first file, which is the phone film, and that is acceptable.
+The files are `film.av1.mp4`, `film.mp4` (1920×504) and `film-telefon.av1.mp4`, `film-telefon.mp4` (960×566), plus the first and the last frame of each as WebP. Put them in `public/film/`. Give each `<source>` a `media` condition with the width and `(prefers-reduced-motion: no-preference)`, so that a visitor with reduced motion loads no film. The first frame is the background of the frame, so nothing is empty while the film loads. The browser finds a CSS background late, so the page also preloads this picture with high priority and with the `media` condition that fits the device. Some older browsers may ignore `media` on a film source. They take the first file, which is the phone film, and that is acceptable.
 
 ### 12. Files that go in and files that go out
 
 | From `assets/` of the mock | To |
 |---|---|
-| `film*.mp4`, `film*-start.jpg`, `film*-koniec.jpg` | `public/film/` |
+| `film*.mp4`, `film*-start.webp`, `film*-koniec.webp` | `public/film/` |
 | `brzeg-szeroki.webp`, `brzeg-telefon.webp`, `farba-1.webp` to `farba-3.webp`, `stempel.webp` | `public/images/farba/` |
 | `domy/<id>.webp`, `domy/<id>-rys.avif`, `domy/<id>-rys-m.avif` | `public/images/domy/` |
 | `ryc-cala.webp`, `ryc-lewa.webp`, `ryc-prawa.webp`, `kompas.webp` | `public/images/historia/` |

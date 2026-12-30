@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { mapDescription } from "@/lib/data/buildings";
 import { nb } from "@/lib/typography";
+import { Engravings } from "./Engravings";
 import { HouseMap } from "./HouseMap";
 import { Timeline } from "./Timeline";
 import styles from "./page.module.css";
@@ -11,10 +11,6 @@ export const metadata: Metadata = {
   description:
     "Poznaj stuletnią historię spółdzielni mieszkaniowej SBMPP w Lublinie, od 1927 roku do chwili obecnej. Historia budynków, rozwoju i zaangażowania na rzecz mieszkańców.",
 };
-
-const engraving = (name: string, width: number, height: number) => (
-  <Image src={`/images/historia/${name}.webp`} alt="" width={width} height={height} />
-);
 
 export default function HistoriaPage() {
   return (
@@ -34,11 +30,7 @@ export default function HistoriaPage() {
             <a href="#mapa">Mapa domów</a>
           </nav>
         </div>
-        <div className={styles.engravings} aria-hidden="true">
-          {engraving("ryc-lewa", 640, 892)}
-          {engraving("kompas", 162, 180)}
-          {engraving("ryc-prawa", 640, 882)}
-        </div>
+        <Engravings />
       </header>
 
       <Timeline />

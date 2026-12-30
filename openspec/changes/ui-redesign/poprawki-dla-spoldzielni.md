@@ -39,22 +39,21 @@ Mapa Google została zastąpiona planem okolicy biura z danych OpenStreetMap. Li
 | Nr | Było | Jest | Powód |
 |---|---|---|---|
 | 17 | Długie opisy 20 dokumentów | Krótkie nazwy i dopiski z tabeli w części 2 | Lista mieści się na kilku ekranach telefonu. Wyszukiwarka nadal zna pełne tytuły |
-| 18 | W opisie wzorów na Walne Zgromadzenie: „Oświadczenie należy dołączyć, gdy pełnomocnikiem jest osoba bliska, bez niego pełnomocnictwo jest nieważne.” | Zdania nie ma na liście dokumentów | Skrót opisu. To informacja prawna, dlatego pytamy o nią w pytaniu 6 |
-| 19 | Nie znaleziono dokumentów pasujących do wyszukiwania. | Nie ma dokumentu „…”. Wpisz krótsze słowo, na przykład „woda”, albo zadzwoń do biura: 81 532 84 43. | Mówi, co zrobić dalej |
-| 20 | Obecnie nie prowadzimy żadnych otwartych postępowań przetargowych. Zapraszamy do sprawdzenia tej sekcji wkrótce lub kontaktu z biurem spółdzielni. | Obecnie nie prowadzimy żadnego przetargu. Gdy ogłosimy nowy, wymagania, terminy i dokumenty będą na tej stronie. | Krócej. Pod tekstem jest regulamin przetargów |
+| 18 | Nie znaleziono dokumentów pasujących do wyszukiwania. | Nie ma dokumentu „…”. Wpisz krótsze słowo, na przykład „woda”, albo zadzwoń do biura: 81 532 84 43. | Mówi, co zrobić dalej |
+| 19 | Obecnie nie prowadzimy żadnych otwartych postępowań przetargowych. Zapraszamy do sprawdzenia tej sekcji wkrótce lub kontaktu z biurem spółdzielni. | Obecnie nie prowadzimy żadnego przetargu. Gdy ogłosimy nowy, wymagania, terminy i dokumenty będą na tej stronie. | Krócej. Pod tekstem jest regulamin przetargów |
 
 ### Ogłoszenia
 
 | Nr | Miejsce | Było | Jest | Powód |
 |---|---|---|---|---|
-| 21 | Wstęp na liście | Najnowsze informacje z życia Spółdzielni. Sprawdź komunikaty o awariach, pracach konserwacyjnych i sprawach administracyjnych. | Najnowsze informacje z życia Spółdzielni. | Na liście nie ma komunikatów o awariach |
-| 22 | Data wpisu 01.01.2026 i znak autora | Data i znak widoczne przy każdym ogłoszeniu | Niewidoczne. Zostaje podpis „Zarząd SBMPP” na liście | Data wpisu myliła się z datą zgromadzenia i nie ma potwierdzenia (pytanie P1 z poprzedniej listy) |
-| 23 | Walne Zgromadzenie, godzina | 16.30 | 16:30 | Jednakowy zapis godzin na stronie |
-| 24 | Walne Zgromadzenie, wstęp i punkty 2 a) i 15 | Budowlano–Mieszkaniowej, mandatowo–skrutacyjnej, mandatowo – skrutacyjnej | Budowlano-Mieszkaniowej, mandatowo-skrutacyjnej | Łącznik zamiast myślnika |
-| 25 | Walne Zgromadzenie, punkt 2 b) | uchwał i wniosków | uchwał i wniosków. | Kropka na końcu |
-| 26 | Walne Zgromadzenie, punkt 3 | Sprawdzenie przez Przewodniczącego Zgromadzenia czy | Sprawdzenie przez Przewodniczącego Zgromadzenia, czy | Przecinek |
-| 27 | Walne Zgromadzenie, punkty 12 a) do 12 f) | Kropka na końcu każdego podpunktu | Przecinek na końcu podpunktu | Wyliczenie jest jednym zdaniem |
-| 28 | Walne Zgromadzenie, „Uwaga:” | Słowo na początku akapitu, cudzysłów "Wzory" | Nagłówek „Uwaga”, cudzysłów „Wzory” | Układ i polski cudzysłów |
+| 20 | Wstęp na liście | Najnowsze informacje z życia Spółdzielni. Sprawdź komunikaty o awariach, pracach konserwacyjnych i sprawach administracyjnych. | Najnowsze informacje z życia Spółdzielni. | Na liście nie ma komunikatów o awariach |
+| 21 | Data wpisu 01.01.2026 i znak autora | Data i znak widoczne przy każdym ogłoszeniu | Niewidoczne. Zostaje podpis „Zarząd SBMPP” na liście | Data wpisu myliła się z datą zgromadzenia i nie ma potwierdzenia (pytanie P1 z poprzedniej listy) |
+| 22 | Walne Zgromadzenie, godzina | 16.30 | 16:30 | Jednakowy zapis godzin na stronie |
+| 23 | Walne Zgromadzenie, wstęp i punkty 2 a) i 15 | Budowlano–Mieszkaniowej, mandatowo–skrutacyjnej, mandatowo – skrutacyjnej | Budowlano-Mieszkaniowej, mandatowo-skrutacyjnej | Łącznik zamiast myślnika |
+| 24 | Walne Zgromadzenie, punkt 2 b) | uchwał i wniosków | uchwał i wniosków. | Kropka na końcu |
+| 25 | Walne Zgromadzenie, punkt 3 | Sprawdzenie przez Przewodniczącego Zgromadzenia czy | Sprawdzenie przez Przewodniczącego Zgromadzenia, czy | Przecinek |
+| 26 | Walne Zgromadzenie, punkty 12 a) do 12 f) | Kropka na końcu każdego podpunktu | Przecinek na końcu podpunktu | Wyliczenie jest jednym zdaniem |
+| 27 | Walne Zgromadzenie, „Uwaga:” | Słowo na początku akapitu, cudzysłów "Wzory" | Nagłówek „Uwaga”, cudzysłów „Wzory” | Układ i polski cudzysłów |
 
 Wszystkie słowa zawiadomienia o Walnym Zgromadzeniu zostały w tej samej kolejności. Sprawdził to program, który porównał oba teksty słowo po słowie. Tekst ogłoszenia „Jubileusz 100-lecia” nie zmienił się wcale.
 
@@ -64,23 +63,30 @@ Nad zawiadomieniem jest nowa ramka ze skrótem: kiedy, gdzie, gdzie są dokument
 
 | Nr | Miejsce | Było | Jest | Powód |
 |---|---|---|---|---|
-| 29 | Chopina 8 | z powody braku środków finansowych | z powodu braku środków finansowych | Literówka |
-| 30 | Chopina 8 | z 25. mieszkaniami | z 25 mieszkaniami | Kropka oznaczała liczebnik porządkowy |
-| 31 | Statut z 1925 r. | z 1925 r. - Dokument pochodzi | z 1925 r. Dokument pochodzi | Zbędny myślnik |
-| 32 | Statut z 1925 r. | Źródło | Zobacz w Polonie | Mówi, co otworzy link |
-| 33 | Wstęp | naszych budynków – od historycznych kamienic | naszych budynków, od historycznych kamienic | Interpunkcja |
-| 34 | Nazwa domu | Narutowicza 38-42 | Narutowicza 38–42 | Znak zakresu |
-| 35 | Podpis pod mapą | Poglądowa mapa rozmieszczenia zasobów Spółdzielni na terenie Lublina. | Usunięty | Nad mapą jest tytuł „21 domów na mapie” |
-| 36 | Legenda osi | Rok budowy, Dziś | Przy osi stoi rok budowy. Zdjęcia pokazują domy dziś, a rysunki powstały na ich podstawie. | Wyjaśnia, skąd są rysunki |
+| 28 | Chopina 8 | z powody braku środków finansowych | z powodu braku środków finansowych | Literówka |
+| 29 | Chopina 8 | z 25. mieszkaniami | z 25 mieszkaniami | Kropka oznaczała liczebnik porządkowy |
+| 30 | Statut z 1925 r. | z 1925 r. - Dokument pochodzi | z 1925 r. Dokument pochodzi | Zbędny myślnik |
+| 31 | Statut z 1925 r. | Źródło | Zobacz w Polonie | Mówi, co otworzy link |
+| 32 | Wstęp | naszych budynków – od historycznych kamienic | naszych budynków, od historycznych kamienic | Interpunkcja |
+| 33 | Nazwa domu | Narutowicza 38-42 | Narutowicza 38–42 | Znak zakresu |
+| 34 | Podpis pod mapą | Poglądowa mapa rozmieszczenia zasobów Spółdzielni na terenie Lublina. | Usunięty | Nad mapą jest tytuł „21 domów na mapie” |
+| 35 | Legenda osi | Rok budowy, Dziś | Przy osi stoi rok budowy. Zdjęcia pokazują domy dziś, a rysunki powstały na ich podstawie. | Wyjaśnia, skąd są rysunki |
 
 ### Rada i Zarząd, Strefa mieszkańca
 
 | Nr | Było | Jest | Powód |
 |---|---|---|---|
-| 37 | Schemat Organizacyjny | Rada i Zarząd | Nazwa mówi, kogo tu znaleźć. Adres strony się nie zmienił |
-| 38 | licencjonowany zarządca nieruchomościami | licencjonowany zarządca nieruchomości | Błąd gramatyczny |
-| 39 | Dla osób, które wyraziły chęć dostępu do Strefy Mieszkańca i zostały zweryfikowane, na adres mailowy przesłaliśmy dane do logowania. | Dla osób, które wyraziły chęć dostępu i zostały zweryfikowane. Dane do logowania wysłaliśmy e-mailem. | Krócej, ten sam sens |
-| 40 | Osoby zainteresowane uzyskaniem dostępu do tej funkcjonalności prosimy o kontakt z biurem Spółdzielni, telefon 81 532 84 43 lub poczta elektroniczna sekretariat@sbmpp.lublin.pl | Nie masz jeszcze dostępu? Zgłoś się do biura: 81 532 84 43, sekretariat@sbmpp.lublin.pl | Krócej, ten sam sens |
+| 36 | Schemat Organizacyjny | Rada i Zarząd | Nazwa mówi, kogo tu znaleźć. Adres strony się nie zmienił |
+| 37 | licencjonowany zarządca nieruchomościami | licencjonowany zarządca nieruchomości | Błąd gramatyczny |
+| 38 | Dla osób, które wyraziły chęć dostępu do Strefy Mieszkańca i zostały zweryfikowane, na adres mailowy przesłaliśmy dane do logowania. | Dla osób, które wyraziły chęć dostępu i zostały zweryfikowane. Dane do logowania wysłaliśmy e-mailem. | Krócej, ten sam sens |
+| 39 | Osoby zainteresowane uzyskaniem dostępu do tej funkcjonalności prosimy o kontakt z biurem Spółdzielni, telefon 81 532 84 43 lub poczta elektroniczna sekretariat@sbmpp.lublin.pl | Nie masz jeszcze dostępu? Zgłoś się do biura: 81 532 84 43, sekretariat@sbmpp.lublin.pl | Krócej, ten sam sens |
+
+### Stopka i strona błędu 404
+
+| Nr | Było | Jest | Powód |
+|---|---|---|---|
+| 40 | Lublin 2026 | Usunięte | Rok w stopce się dezaktualizuje |
+| 41 | Strona której szukasz nie istnieje | Strona, której szukasz, nie istnieje | Brakowało przecinków |
 
 ## 2. Nazwy dokumentów, które dodaliśmy
 
@@ -89,7 +95,7 @@ To są nasze nazwy, nie nazwy Spółdzielni. Prosimy je poprawić, jeśli która
 | Nr | Tytuł urzędowy | Krótka nazwa | Dopisek |
 |---|---|---|---|
 | 1 | Deklaracja przystąpienia do spółdzielni | Deklaracja przystąpienia do Spółdzielni | Dla właścicieli mieszkań i lokali użytkowych |
-| 2 | Wzory pełnomocnictwa i oświadczenia na Walne Zgromadzenie | Pełnomocnictwo na Walne Zgromadzenie | Wzór pełnomocnictwa i oświadczenia pełnomocnika |
+| 2 | Wzory pełnomocnictwa i oświadczenia na Walne Zgromadzenie | Pełnomocnictwo na Walne Zgromadzenie | Wzór pełnomocnictwa i oświadczenia pełnomocnika. Oświadczenie należy dołączyć, gdy pełnomocnikiem jest osoba bliska, bez niego pełnomocnictwo jest nieważne. |
 | 3 | Wniosek o zabezpieczenie danych z monitoringu | Wniosek o zabezpieczenie danych z monitoringu | Gdy trzeba zachować nagranie z kamer |
 | 4 | Regulamin kosztów gosp. zasobami | Opłaty za mieszkanie i lokal | Regulamin rozliczania kosztów gospodarki zasobami mieszkaniowymi, 2026 |
 | 5 | Regulamin zużycia wody i odprowadzania ścieków w budynkach | Woda i ścieki | Regulamin rozliczania zużycia wody i odprowadzania ścieków, 2012 |
@@ -153,8 +159,7 @@ Zdania pod paskiem z domami skracają podpisy ze strony Historia i nie dodają n
 3. Czy 327 788 988 to właściwy numer LPEC? Numer został taki, jaki był.
 4. Czy krótkie nazwy dokumentów z części 2 są właściwe?
 5. Czy biuro bywa zamknięte w dni, które nie są ustawowo wolne, na przykład w piątek po Bożym Ciele? Strona pokaże wtedy „Czynne”, bo zna tylko stałe godziny i święta.
-6. Czy przy wzorze pełnomocnictwa ma wrócić zdanie o oświadczeniu osoby bliskiej (pozycja 18)?
-7. Regulamin wody wchodzi w życie „z dniem 05.03.2012r.”, a uchyla zasady „z dnia 12.12.2012r.”, czyli późniejsze. Która data jest właściwa? Pliku nie zmieniliśmy.
-8. Nazwa pliku regulaminu stolarki okiennej ma datę 2010.04.26, a jego treść uchyla regulamin z 16.01.2012 r. Z którego roku jest ten regulamin? W dopisku nie podajemy roku.
-9. Kwoty na stronie Historia mają kropkę („429.108 zł”), a w tekście o jubileuszu odstęp („429 108 zł”). Czy możemy wszędzie dać odstęp?
-10. Czy Spółdzielnia ma oryginały zdjęć domów? Dziesięć z 21 zdjęć ma tylko od 553 do 579 pikseli szerokości i program je wyostrzył.
+6. Regulamin wody wchodzi w życie „z dniem 05.03.2012r.”, a uchyla zasady „z dnia 12.12.2012r.”, czyli późniejsze. Która data jest właściwa? Pliku nie zmieniliśmy.
+7. Nazwa pliku regulaminu stolarki okiennej ma datę 2010.04.26, a jego treść uchyla regulamin z 16.01.2012 r. Z którego roku jest ten regulamin? W dopisku nie podajemy roku.
+8. Kwoty na stronie Historia mają kropkę („429.108 zł”), a w tekście o jubileuszu odstęp („429 108 zł”). Czy możemy wszędzie dać odstęp?
+9. Czy Spółdzielnia ma oryginały zdjęć domów? Dziesięć z 21 zdjęć ma tylko od 553 do 579 pikseli szerokości i program je wyostrzył.
