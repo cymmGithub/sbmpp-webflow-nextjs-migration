@@ -149,10 +149,7 @@
   .pair h3 {
     font-size: 0.98rem;
   }
-}
 
-/* "Kalinowszczyzna 66" stays on one line */
-@media (max-width: 389px) {
   .small h3 {
     font-size: 1.15rem;
   }

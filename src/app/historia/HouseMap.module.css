@@ -161,7 +161,8 @@
   color: var(--color-gold);
 }
 
-@media (max-width: 359px) {
+/* "Kalinowszczyzna" is the longest word and must fit next to the photo */
+@media (max-width: 389px) {
   .card {
     grid-template-columns: 7rem 1fr;
   }
