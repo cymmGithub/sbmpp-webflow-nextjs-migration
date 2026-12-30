@@ -47,9 +47,9 @@ Owner: worker `ui` (herdr worktree, branch `change/ui-redesign`). Read design.md
 
 ## 7. Dokumenty and Przetargi
 
-- [ ] 7.1 Build the five groups, the rows, the three forms with their buttons and the folded statutes (11, 12)
-- [ ] 7.2 Build the search over short names, descriptions and official titles
-- [ ] 7.3 Build Przetargi for an empty list and for a list with one tender (15)
+- [x] 7.1 Build the five groups, the rows, the three forms with their buttons and the folded statutes (11, 12)
+- [x] 7.2 Build the search over short names, descriptions and official titles
+- [x] 7.3 Build Przetargi for an empty list and for a list with one tender (15)
 
 ## 8. Ogłoszenia
 
