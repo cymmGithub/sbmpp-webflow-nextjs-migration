@@ -1,25 +1,48 @@
+/** An item with `items` holds a second level, marked a), b), c) in an ordered list */
+export type ListItem = string | { text: string; items: string[] };
+
 /* `text` and list `items` support inline `**bold**` and `_italic_` (see richText.ts) */
 export interface ContentBlock {
-  type: "paragraph" | "heading" | "image" | "list";
+  type: "paragraph" | "heading" | "image" | "list" | "signature";
   text?: string;
   src?: string;
   alt?: string;
   ordered?: boolean;
-  start?: number;
-  items?: string[];
+  items?: ListItem[];
+}
+
+export interface AnnouncementEvent {
+  /** Start with the offset of Warsaw, for example 2026-06-29T16:30:00+02:00 */
+  start: string;
+  street: string;
+  floor?: string;
+  place: string;
+}
+
+/** A row of the box above an article about an event. Date and place come from `event`. */
+export interface AnnouncementFact {
+  label: string;
+  value: string;
+  href?: string;
+  note?: string;
 }
 
 export interface Announcement {
   slug: string;
   title: string;
+  /** Date of the entry. The site does not show it, because it is not the date of the event. */
   date: string;
   author: string;
   description: string;
-  bannerImage: string;
+  bannerImage?: string;
+  event?: AnnouncementEvent;
+  /** First sentence next to the calendar card, which shows the date already */
+  eventSummary?: string;
+  facts?: AnnouncementFact[];
   content: ContentBlock[];
-  relatedSlugs: string[];
 }
 
+/** Newest first */
 export const announcements: Announcement[] = [
   {
     slug: "walne-zgromadzenie",
@@ -27,39 +50,46 @@ export const announcements: Announcement[] = [
     date: "01.01.2026",
     author: "Zarząd SBMPP",
     description:
-      "Zawiadomienie o Walnym Zgromadzeniu SBMPP w Lublinie dnia 29 czerwca 2026 r. o godz. 16.30",
-    bannerImage: "/images/ogloszenia/walne-zgromadzenie.jpg",
+      "Zawiadomienie o Walnym Zgromadzeniu SBMPP w Lublinie dnia 29 czerwca 2026 r. o godz. 16:30",
+    event: {
+      start: "2026-06-29T16:30:00+02:00",
+      street: "ul. Okopowa 5",
+      floor: "I piętro",
+      place: "Sala Konferencyjna budynku Polskich Kolei Państwowych",
+    },
+    eventSummary: "Zawiadomienie o Walnym Zgromadzeniu członków Spółdzielni.",
+    facts: [
+      {
+        label: "Dokumenty do wglądu",
+        value: "biuro, ul. Graniczna 23",
+        note: "na 14 dni przed zgromadzeniem",
+      },
+      {
+        label: "Pełnomocnik",
+        value: "wzór pełnomocnictwa i oświadczenia",
+        href: "/documents/wzor-pelnomocnictwa-i-oswiadczenia-walne-zgromadzenie.pdf",
+        note: "PDF, 2 strony",
+      },
+    ],
     content: [
       {
         type: "paragraph",
-        text: "Na podstawie § 53 i § 55 ust. 1 Statutu Spółdzielni Zarząd zwołuje **na dzień 29 czerwca 2026 r. o godz. 16.30** Walne Zgromadzenie Członków Spółdzielni Budowlano–Mieszkaniowej Pracowników Państwowych w Lublinie, które odbędzie się w Sali Konferencyjnej **budynku Polskich Kolei Państwowych, ul. Okopowa 5, I piętro.**",
+        text: "Na podstawie § 53 i § 55 ust. 1 Statutu Spółdzielni Zarząd zwołuje **na dzień 29 czerwca 2026 r. o godz. 16:30** Walne Zgromadzenie Członków Spółdzielni Budowlano-Mieszkaniowej Pracowników Państwowych w Lublinie, które odbędzie się w Sali Konferencyjnej **budynku Polskich Kolei Państwowych, ul. Okopowa 5, I piętro.**",
       },
       {
-        type: "paragraph",
-        text: "**Porządek obrad**",
+        type: "heading",
+        text: "Porządek obrad",
       },
       {
         type: "list",
         ordered: true,
         items: [
           "Otwarcie zebrania i wybór Prezydium.",
-          "Wybór komisji:",
-        ],
-      },
-      {
-        type: "paragraph",
-        text: "a) mandatowo–skrutacyjnej,",
-      },
-      {
-        type: "paragraph",
-        text: "b) uchwał i wniosków",
-      },
-      {
-        type: "list",
-        ordered: true,
-        start: 3,
-        items: [
-          "Sprawdzenie przez Przewodniczącego Zgromadzenia czy Walne Zgromadzenie zostało \u00a0zwołane zgodnie z przepisami Prawa spółdzielczego i Statutu.",
+          {
+            text: "Wybór komisji:",
+            items: ["mandatowo-skrutacyjnej,", "uchwał i wniosków."],
+          },
+          "Sprawdzenie przez Przewodniczącego Zgromadzenia, czy Walne Zgromadzenie zostało zwołane zgodnie z przepisami Prawa spółdzielczego i Statutu.",
           "Odczytanie listy pełnomocnictw.",
           "Przyjęcie porządku obrad.",
           "Przyjęcie protokołu z poprzedniego Walnego Zgromadzenia.",
@@ -68,75 +98,42 @@ export const announcements: Announcement[] = [
           "Sprawozdanie z wyników finansowych Spółdzielni za rok 2025.",
           "Przedstawienie sprawozdania Rady Nadzorczej za rok 2025.",
           "Dyskusja dotycząca pkt. 6, 7, 8, 9 i 10.",
-          "Podjęcie uchwał w następujących sprawach:",
+          {
+            text: "Podjęcie uchwał w następujących sprawach:",
+            items: [
+              "zatwierdzenia sprawozdania Zarządu Spółdzielni z działalności za 2025 r.,",
+              "zatwierdzenia sprawozdania finansowego za 2025 r.,",
+              "zatwierdzenia sprawozdania Rady Nadzorczej za 2025 r.,",
+              "podziału nadwyżki przychodu nad kosztami za 2025 r.,",
+              "udzielenia absolutorium członkom Zarządu Spółdzielni za 2025 r.,",
+              "zmian w Statucie,",
+              "zmian w Regulaminie Rady Nadzorczej Spółdzielni Budowlano-Mieszkaniowej Pracowników Państwowych w Lublinie.",
+            ],
+          },
+          "Wybór członków Rady Nadzorczej.",
+          "Przedstawienie zgłoszonych w toku zebrania wniosków.",
+          "Sprawozdanie komisji mandatowo-skrutacyjnej.",
+          "Sprawozdanie komisji uchwał i wniosków.",
+          "Zakończenie obrad.",
         ],
       },
       {
-        type: "paragraph",
-        text: "a) zatwierdzenia sprawozdania Zarządu Spółdzielni z działalności za 2025 r.",
+        type: "heading",
+        text: "Uwaga",
       },
       {
         type: "paragraph",
-        text: "b) zatwierdzenia sprawozdania finansowego za \u00a02025 r.",
+        text: "Wszelkie sprawozdania i projekty uchwał, o których mowa w art. 89 ustawy Prawo spółdzielcze oraz art. 8³ ust. 6 i ust. 10 zdanie 2 ustawy o spółdzielniach mieszkaniowych, a które będą przedmiotem obrad, wykłada się w biurze Spółdzielni przy ul. Granicznej 23 w Lublinie, na 14 dni przed terminem Walnego Zgromadzenia. Każdy członek spółdzielni ma prawo zapoznać się z tymi dokumentami.",
       },
       {
         type: "paragraph",
-        text: "c) zatwierdzenia sprawozdania Rady Nadzorczej za 2025 r.",
+        text: "W sekcji **Dokumenty** pod hasłem **„Wzory”** udostępniliśmy wymagane dokumenty: pełnomocnictwo oraz oświadczenie pełnomocnika. Pobierz je, aby wziąć udział w obradach lub ustanowić pełnomocnika.",
       },
       {
-        type: "paragraph",
-        text: "d) podziału nadwyżki przychodu nad kosztami \u00a0za 2025 r.",
-      },
-      {
-        type: "paragraph",
-        text: "e) udzielenia absolutorium członkom Zarządu Spółdzielni za 2025 r.",
-      },
-      {
-        type: "paragraph",
-        text: "f) zmian w Statucie.",
-      },
-      {
-        type: "paragraph",
-        text: "g) zmian w Regulaminie Rady Nadzorczej Spółdzielni Budowlano-Mieszkaniowej Pracowników Państwowych w Lublinie.",
-      },
-      {
-        type: "paragraph",
-        text: "13. \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Wybór członków Rady Nadzorczej.",
-      },
-      {
-        type: "paragraph",
-        text: "14. \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Przedstawienie zgłoszonych w toku zebrania wniosków.",
-      },
-      {
-        type: "paragraph",
-        text: "15. \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Sprawozdanie komisji mandatowo – skrutacyjnej.",
-      },
-      {
-        type: "paragraph",
-        text: "16. \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0Sprawozdanie komisji uchwał i wniosków.",
-      },
-      {
-        type: "paragraph",
-        text: "17. \u00a0\u00a0\u00a0\u00a0\u00a0 \u00a0\u00a0Zakończenie obrad.",
-      },
-      {
-        type: "paragraph",
-        text: "**Uwaga:** Wszelkie sprawozdania \u00a0i projekty uchwał, o których mowa \u00a0w art. 89 ustawy \u00a0Prawo spółdzielcze oraz art. 8³ ust. 6 i ust. 10 zdanie 2 ustawy o spółdzielniach \u00a0mieszkaniowych, a które będą przedmiotem obrad, wykłada się w biurze Spółdzielni przy ul. Granicznej 23 w Lublinie, na 14 dni przed terminem Walnego Zgromadzenia. Każdy członek spółdzielni ma prawo zapoznać się z tymi dokumentami.\n\n\nW sekcji **Dokumenty** pod hasłem **\"Wzory\"** udostępniliśmy wymagane dokumenty: pełnomocnictwo oraz oświadczenie pełnomocnika. Pobierz je, aby wziąć udział w obradach lub ustanowić pełnomocnika.",
-      },
-      {
-        type: "paragraph",
-        text: "\u200d",
-      },
-      {
-        type: "paragraph",
-        text: "Z wyrazami szacunku,",
-      },
-      {
-        type: "paragraph",
-        text: "_Administracja SBMPP_",
+        type: "signature",
+        text: "Z wyrazami szacunku,\n_Administracja SBMPP_",
       },
     ],
-    relatedSlugs: ["jubileusz"],
   },
   {
     slug: "jubileusz",
@@ -245,6 +242,5 @@ export const announcements: Announcement[] = [
         text: "Ostatni budynek oddany był do użytku w 2000 r. Data ta wyznacza koniec ery inwestycyjnej. Od tego czasu Spółdzielnia, z uwagi na brak placów pod budowę w ścisłym śródmieściu Lublina, zajmuje się jedynie administrowaniem wybudowanych do tej pory budynków. Dziś jej rola polega na dbałości o obecne zasoby mieszkaniowe, które stanowią nie tylko majątek członków, ale są też żywym pomnikiem historii lubelskiej architektury i samorządności.",
       },
     ],
-    relatedSlugs: ["walne-zgromadzenie"],
   },
 ];

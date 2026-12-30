@@ -2,17 +2,17 @@ Owner: worker `ui` (herdr worktree, branch `change/ui-redesign`). Read design.md
 
 ## 1. Start
 
-- [ ] 1.1 Run `npm ci` and `npm run build` on the unchanged branch, and make sure that both pass
-- [ ] 1.2 Open every mock page at 390 and 1440 px, and read `mock/build.py`, `mock/mock.css` and `mock/mock.js` completely
+- [x] 1.1 Run `npm ci` and `npm run build` on the unchanged branch, and make sure that both pass
+- [x] 1.2 Open every mock page at 390 and 1440 px, and read `mock/build.py`, `mock/mock.css` and `mock/mock.js` completely
 
 ## 2. Files and data
 
-- [ ] 2.1 Copy the files of design decision 12 to their new places, and make sure that no file is copied that `public/` already has
-- [ ] 2.2 Write `tools/map-build.py`, which makes the SVG files in `public/images/mapa/` and `src/lib/data/map.ts` from `mock/mapa.json` (design decision 7)
-- [ ] 2.3 Extend `announcements.ts` with the event, the facts and the second list level. The notice of the meeting keeps all its words, and the jubilee article does not change
-- [ ] 2.4 Extend `documents.ts` with short name, note, group, number of pages, PDF file and original. The official titles stay
-- [ ] 2.5 Extend `buildings.ts` with id, sentence, focus point and aspect ratio. The captions and quotes stay complete, and only "z powody braku" changes to "z powodu braku"
-- [ ] 2.6 Put the hours, the departments and the emergency numbers into `contact.ts`, write `src/lib/officeStatus.ts`, and test every scenario of `office-status` that names a time with `npm test`
+- [x] 2.1 Copy the files of design decision 12 to their new places, and make sure that no file is copied that `public/` already has
+- [x] 2.2 Write `tools/map-build.py`, which makes the SVG files in `public/images/mapa/` and `src/lib/data/map.ts` from `mock/mapa.json` (design decision 7)
+- [x] 2.3 Extend `announcements.ts` with the event, the facts and the second list level. The notice of the meeting keeps all its words, and the jubilee article does not change
+- [x] 2.4 Extend `documents.ts` with short name, note, group, number of pages, PDF file and original. The official titles stay
+- [x] 2.5 Extend `buildings.ts` with id, sentence, focus point and aspect ratio. The captions and quotes stay complete, and only "z powody braku" changes to "z powodu braku"
+- [x] 2.6 Put the hours, the departments and the emergency numbers into `contact.ts`, write `src/lib/officeStatus.ts`, and test every scenario of `office-status` that names a time with `npm test`
 
 ## 3. Shared parts
 
