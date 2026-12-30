@@ -3,38 +3,42 @@
 ## Purpose
 TBD - created by archiving change blog-layout-parity. Update Purpose after archive.
 ## Requirements
-### Requirement: Article header matches live
-The article header SHALL show the title, then the description and the date, with no author name or logo, laid out to live's computed styles.
+### Requirement: The listing leads with the event
+If the newest announcement has an event, `/ogloszenia` SHALL show it as a card in two halves. One half SHALL be a calendar card with the day, the month and the year, the weekday and the time. The other half SHALL show the title, the description with the place, and the author. The other announcements SHALL follow as rows with title, description, author and, if they have one, a picture. The date of the entry SHALL NOT be shown, because it is not the date of the event.
 
-#### Scenario: Header content
-- **WHEN** `/ogloszenia/jubileusz` or `/ogloszenia/walne-zgromadzenie` is loaded
-- **THEN** the header shows the title, the article's `description` and its date, and no author name or logo image is present in the header
-
-### Requirement: Article column matches live
-The article text column SHALL be 840 px wide at 1440, with the title aligned to that column as on live.
-
-#### Scenario: Column width at 1440
-- **WHEN** an article is loaded at 1440×900
-- **THEN** the text column's width is within 2 px of 840, and the title's left edge is within 2 px of the column's left edge
-
-### Requirement: Related section matches live
-The related section's heading SHALL be visually hidden but exposed to assistive technology. Each related card SHALL show date, title, description and "Przejdź".
-
-#### Scenario: Related card
-- **WHEN** `/ogloszenia/jubileusz` is loaded
-- **THEN** the related card for `walne-zgromadzenie` shows its date, title, description and the text "Przejdź", and the "Pozostałe ogłoszenia" heading is not visible but is present in the accessibility tree
-
-### Requirement: Listing matches live
-`/ogloszenia` SHALL NOT show the local-only labels "Czytaj dalej" and "Starsze ogłoszenia", and SHALL place author and date below the description, as on live.
-
-#### Scenario: Listing labels and meta order
+#### Scenario: Meeting
 - **WHEN** `/ogloszenia` is loaded
-- **THEN** neither label is present, and in each card the author/date line comes after the description
+- **THEN** the card shows "29", "czerwca 2026", "poniedziałek, 16:30", "Walne Zgromadzenie" and "ul. Okopowa 5", and the whole card is one link to `/ogloszenia/walne-zgromadzenie`
 
-### Requirement: Featured card matches live's box without distortion
-The featured card image SHALL match live's box size within 4 px at 1440, and SHALL render with `object-fit: cover`, never stretched.
+#### Scenario: Newest announcement without an event
+- **WHEN** the newest announcement in the data has no event
+- **THEN** the page shows it as a row, without an empty calendar card
 
-#### Scenario: Featured image box
-- **WHEN** `/ogloszenia` is loaded at 1440×900
-- **THEN** the featured image box is within 4 px of live's (about 648×428), its computed `object-fit` is `cover`, and the delivered pixels are ≥ min(box width, source width)
+### Requirement: Past events carry a stamp
+An announcement whose event started in the past SHALL show the stamp "Termin minął" on `/`, on `/ogloszenia` and in its article. The browser SHALL decide this from the current time, so that no new build is needed. The stamp SHALL NOT cover any text.
+
+#### Scenario: Before and after the event
+- **WHEN** a page with an event is opened one minute before the start of the event, and again one minute after it
+- **THEN** the first view has no stamp and the second view has the stamp
+
+### Requirement: Article header shows what the announcement is about
+The article SHALL start with the title and the description, and with the stamp if the event is past. It SHALL NOT show the author's name, a logo or the date of the entry in the header. The text column SHALL be centred and at most 928 px wide.
+
+#### Scenario: Header
+- **WHEN** `/ogloszenia/jubileusz` or `/ogloszenia/walne-zgromadzenie` is loaded at 1440×900
+- **THEN** the header shows the title and the description, and the text column is at most 928 px wide and centred
+
+### Requirement: An article about an event starts with the facts
+An article with an event SHALL show a beige box with the date and time, the place, and the further facts from its data before the text.
+
+#### Scenario: Meeting
+- **WHEN** `/ogloszenia/walne-zgromadzenie` is loaded at 390×844
+- **THEN** the box shows when and where the meeting takes place, where the documents can be read, and a link to the form for a representative as a PDF file
+
+### Requirement: Other announcements follow the article
+After the article the page SHALL show the heading "Pozostałe ogłoszenia" and the other announcements as rows that link to their pages.
+
+#### Scenario: Rows after the article
+- **WHEN** `/ogloszenia/jubileusz` is loaded
+- **THEN** a row after the article links to `/ogloszenia/walne-zgromadzenie`
 

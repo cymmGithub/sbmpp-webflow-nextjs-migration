@@ -30,6 +30,10 @@ The connection is LTE with 1.6 Mb/s and 150 ms, and the processor is 4 times slo
 | `/dokumenty` | not measured | 1.2 s | 2.5 s |
 | `/historia` | 3.3 s | 1.7 to 1.8 s | 2.5 s |
 
+These numbers come from the local server. After the release on 2026-12-30 the live site was slower. `/` took 2.6 to 4.7 s in ten runs, so it is above the limit, and `/historia` took 2.0 to 2.6 s in four runs. The network of the test computer was unstable during these runs.
+
+The live site uses HTTP/2, so all files start at the same time and share the slow connection. On the home page the first picture (46 KB) competes with six font files (163 KB), the scripts and the film. The local server uses HTTP/1.1, where the browser loads only a few files at a time. Two corrections are possible: start the film after the first picture is visible, and load fewer font files early.
+
 ## Smoothness of the painting
 
 110 frames on the home page while a house takes on color. The numbers are the worst of four runs.
