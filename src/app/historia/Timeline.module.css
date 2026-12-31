@@ -34,7 +34,8 @@
 }
 
 /* The dot on the axis */
-.entry > h2::before {
+.entry > h2::before,
+.mark::before {
   content: "";
   position: absolute;
   top: 0.62rem;
@@ -45,6 +46,10 @@
   border-radius: 50%;
   background: var(--color-white);
   box-shadow: 0 0 0 6px var(--color-near-black);
+}
+
+.mark {
+  display: none;
 }
 
 .entry p {
@@ -155,7 +160,7 @@
   }
 }
 
-/* The axis in the middle, each year on one side and its houses on the other */
+/* The axis in the middle, the houses on alternating sides, each year between the axis and its photo */
 @media (min-width: 1000px) {
   .timeline {
     --column: calc(50% - 9rem);
@@ -193,40 +198,49 @@
     clear: left;
   }
 
-  /* The height of the year and the negative margin make sure that the next year starts lower */
+  /* The height of the year and the negative margin make sure that the next year starts lower.
+     Only screen readers and links use this year. The visible one is the mark. */
   .entry > h2 {
     height: var(--year-height);
     margin: 4rem 0 0;
+    opacity: 0;
   }
 
   .content {
     margin-top: calc(var(--year-height) * -1);
   }
 
-  .entry > h2 span {
+  .photo {
+    position: relative;
+  }
+
+  /* As high as the photo and as wide as the space between the column and the axis. 8px is half of
+     the dot, so the year stands between the dot and the photo. 4px lifts the year, because some
+     digits reach below the line. */
+  .mark {
     position: absolute;
-    top: -0.3rem;
-    right: calc(100% + 10.7rem);
-    font-size: 3rem;
+    inset: 0 100% 0 auto;
+    display: grid;
+    place-content: center;
+    width: 9rem;
+    padding: 0 0 4px 8px;
+    font-size: 2.6rem;
+    font-variant-numeric: oldstyle-nums;
     line-height: 1;
   }
 
-  .left > h2 span {
-    right: auto;
-    left: calc(100% + 10.7rem);
+  .left .mark {
+    inset: 0 auto 0 100%;
+    padding: 0 8px 4px 0;
   }
 
-  .entry > h2::before {
-    top: 0.85rem;
-    right: calc(100% + 9rem);
-    left: auto;
-    margin: 0 -8px 0 0;
+  .mark::before {
+    top: calc(50% - 7.5px);
+    left: 0;
   }
 
-  .left > h2::before {
-    right: auto;
-    left: calc(100% + 9rem);
-    margin: 0 0 0 -8px;
+  .left .mark::before {
+    left: 100%;
   }
 
   .entry p {
@@ -252,6 +266,9 @@
 
   .small .house {
     display: block;
+  }
+
+  .small .house button {
     width: 78%;
     margin-inline: auto;
   }
