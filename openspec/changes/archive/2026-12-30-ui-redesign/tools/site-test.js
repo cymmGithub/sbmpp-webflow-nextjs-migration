@@ -226,6 +226,31 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   }
 
   if (part === 'pages') {
+    /* From 1000 px the dot and the year of an entry stand level with the photo next to the axis. A dot is a ::before, so its place comes from its computed style. */
+    const timeline = async (name, engine, options, widths) => {
+      const p = await open({ ...calm, ...options }, undefined, engine); await p.setViewportSize({ width: widths[0], height: 900 }); await p.goto(URL_ + '/historia'); await wait(900);
+      for (const width of widths) {
+        await p.setViewportSize({ width, height: 900 }); await wait(300);
+        const r = await p.evaluate(() => {
+          const shown = (e) => e.checkVisibility({ checkOpacity: true, opacityProperty: true }), text = (e) => { const range = document.createRange(); range.selectNodeContents(e); return range.getBoundingClientRect(); }, line = document.querySelector('[class*=Timeline_axis]').getBoundingClientRect(), axis = line.left + line.width / 2, middle = (b) => b.top + b.height / 2;
+          const years = (a) => [...a.querySelectorAll('*')].filter((e) => !e.childElementCount && /^\d{4}$/.test(e.textContent) && shown(e)).map(text);
+          const dots = (a) => [...a.querySelectorAll('*')].filter(shown).flatMap((e) => { const s = getComputedStyle(e, '::before'); if (s.content === 'none' || s.borderRadius !== '50%') return []; const b = e.getBoundingClientRect(), n = (k) => parseFloat(s[k]); return [{ left: b.left + n('left') + n('marginLeft'), top: b.top + n('top') + n('marginTop'), width: n('width'), height: n('height') }]; });
+          const faults = [], worst = { dot: 0, year: 0, axis: 0, gap: 999 }; let sides = '';
+          for (const a of document.querySelectorAll('article:has(h2)')) {
+            const name = a.querySelector('h2').textContent, y = years(a), d = dots(a), far = (b) => Math.min(Math.abs(b.left - axis), Math.abs(b.right - axis)), photo = [...a.querySelectorAll('img')].map((e) => e.getBoundingClientRect()).sort((b, c) => far(b) - far(c))[0], right = photo.left > axis; sides += right ? 'R' : 'L';
+            if (y.length !== 1 || d.length !== 1) { faults.push(`${name}: ${y.length} years, ${d.length} dots`); continue; }
+            const off = { dot: Math.abs(middle(d[0]) - middle(photo)), year: Math.abs(middle(y[0]) - middle(photo)), axis: Math.abs(d[0].left + d[0].width / 2 - axis) }, gap = right ? photo.left - y[0].right : y[0].left - photo.right, room = right ? y[0].left - axis : axis - y[0].right;
+            for (const k in off) worst[k] = Math.max(worst[k], +off[k].toFixed(1)); worst.gap = Math.min(worst.gap, Math.round(gap));
+            if (!(off.dot <= 4 && off.year <= 4 && off.axis <= 1 && gap > 2 && room > 10)) faults.push(`${name}: ` + JSON.stringify({ ...off, gap, room }, (k, v) => (typeof v === 'number' ? Math.round(v) : v)));
+          }
+          const boxes = [...[...document.querySelectorAll('article h3, article p, article blockquote, article img')].map((e) => ({ t: (e.textContent || e.alt).slice(0, 20), r: e.getBoundingClientRect() })), ...[...document.querySelectorAll('article:has(h2)')].flatMap((a) => years(a).map((r) => ({ t: a.querySelector('h2').textContent, r })))];
+          boxes.forEach((a, i) => boxes.slice(i + 1).forEach((b) => { const x = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left), y = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top); if (x > 2 && y > 2) faults.push(a.t + ' / ' + b.t); }));
+          return { sides, worst, faults };
+        });
+        console.log(`  timeline ${name} ${width} px, most px from the middle of the photo and from the axis, least px between a year and a photo:`, JSON.stringify(r.worst), r.sides); check(!r.faults.length && /^R(RL)+R?$/.test(r.sides), `timeline on computers, ${name} ${width} px`, { n: r.faults.length, first: r.faults.slice(0, 4) });
+      }
+      await p.context().close();
+    };
     await Promise.all([
       (async () => {
         const p = await open({ hasTouch: true, isMobile: true }); await go(p, 'historia'); const year = () => p.evaluate(() => +document.querySelector('#mapa p[aria-hidden]').textContent);
@@ -244,7 +269,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
       })(),
       (async () => {
         const p = await open({ ...calm, viewport: { width: 1440, height: 900 } }); await go(p, 'historia');
-        const r = await p.evaluate(() => { const boxes = [...document.querySelectorAll('article h2 span, article h3, article p, article blockquote, article img')].map((e) => ({ t: (e.textContent || e.alt).slice(0, 20), r: e.getBoundingClientRect() })); const hits = []; boxes.forEach((a, i) => boxes.slice(i + 1).forEach((b) => { const x = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left), y = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top); if (x > 2 && y > 2) hits.push(a.t + ' / ' + b.t); })); const years = [...document.querySelectorAll('article h2 span')].map((e) => e.getBoundingClientRect().left < innerWidth / 2 ? 'L' : 'R').join(''); const other = [...document.querySelectorAll('article')].filter((a) => a.querySelector('h2')).every((a) => (a.querySelector('h2 span').getBoundingClientRect().left < innerWidth / 2) !== (a.querySelector('img').getBoundingClientRect().left < innerWidth / 2)); return { hits: hits.slice(0, 4), years, other }; }); check(!r.hits.length && r.other && /^L?(LR)+L?R?$/.test(r.years.replace(/^LL/, 'L')), 'timeline on computers', r); console.log('  years on the sides:', r.years); check(!p.asked.some((u) => /ryc-(lewa|prawa)/.test(u)), 'computers load no engraving for phones');
+        check(!p.asked.some((u) => /ryc-(lewa|prawa)/.test(u)), 'computers load no engraving for phones');
+        await p.click('a[href="#r1960"]'); await wait(300); const year = await p.evaluate(() => { const r = document.querySelector('article:has(#r1960) [class*=mark]').getBoundingClientRect(); return [Math.round(r.top + r.height / 2), Math.round(document.querySelector('header').getBoundingClientRect().bottom), innerHeight]; }); check(year[0] - 20 >= year[1] && year[0] + 20 <= year[2], 'link to the year 1960', year);
       })(),
       (async () => {
         const p = await open(calm); await go(p, 'dokumenty'); const shown = () => p.evaluate(() => [...document.querySelectorAll('main li h3 a')].filter((e) => e.checkVisibility()).map((e) => e.firstChild.textContent.replace(/\s/g, ' '))); const search = async (q) => { await p.fill('#szukaj', q); await wait(80); return shown(); };
@@ -258,6 +284,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
         check(!p.faults.length, 'errors on all pages', p.faults);
       })(),
     ]);
+    const others = [await firefox.launch(), await webkit.launch()], all = [1000, 1440, 1838];
+    await Promise.all([timeline('Chrome', browser, {}, all), timeline('Firefox', others[0], {}, all), timeline('WebKit', others[1], {}, all), timeline('Chrome without JavaScript', browser, { javaScriptEnabled: false }, all)]); await Promise.all(others.map((b) => b.close()));
   }
 
   if (part === 'defaults') {
@@ -279,6 +307,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
       const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
       while (walker.nextNode()) {
         const n = walker.currentNode, e = n.parentElement; if (!n.data.trim() || e.closest('script,style,.visually-hidden,.skip-link,[class*=honeypot]') || !e.checkVisibility() || (top && !top.contains(e))) continue;
+        /* On computers the h2 of a year is only for screen readers. The same year is visible next to the photo. */
+        if (e.matches('h2') && getComputedStyle(e).opacity === '0' && [...e.parentElement.querySelectorAll('[aria-hidden]')].some((x) => x.textContent === e.textContent && x.checkVisibility())) continue;
         const s = getComputedStyle(e), svg = e.closest('svg'); let back = null;
         if (svg) { const box = e.previousElementSibling; back = s.stroke === 'none' && box ? parse(getComputedStyle(box).fill).slice(0, 3) : parse(s.stroke).slice(0, 3); } else { const layers = []; for (let x = e; x; x = x.parentElement) { const b = parse(getComputedStyle(x).backgroundColor); if (b[3]) layers.push(b); if (b[3] === 1) break; } back = layers.reverse().reduce((under, l) => over(l, under), [255, 255, 255]); }
         const color = parse(svg ? s.fill : s.color); let shade = 1; for (let x = e; x; x = x.parentElement) shade *= +getComputedStyle(x).opacity; color[3] *= shade; const front = over(color, back), a = lum(front), b = lum(back), ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
