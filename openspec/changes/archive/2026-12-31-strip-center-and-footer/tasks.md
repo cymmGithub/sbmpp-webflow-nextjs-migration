@@ -19,4 +19,4 @@ Owner: worker `ui` (branch `change/strip-center-and-footer`). See design.md for 
 
 ## 4. Release
 
-- [ ] 4.1 The coordinator reviews, merges and releases the change
+- [x] 4.1 The coordinator reviews, merges and releases the change. Live since 2026-12-31. The part `houses` had 77 good checks and 0 faults before the release

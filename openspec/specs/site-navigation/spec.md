@@ -52,11 +52,15 @@ From 1000 px every page SHALL have a beige strip above the header with the offic
 - **THEN** the strip shows "Czynne dziś do 15:00" with 81 532 84 43, "Pogotowie od 15:00" with 81 744 23 45, and the number 993
 
 ### Requirement: The footer has the address and every page
-The footer SHALL be on every page and SHALL show the name of the cooperative, the address, the office number, `sekretariat@sbmpp.lublin.pl` and `zarzad@sbmpp.lublin.pl` as links, links to all pages, the note about the jubilee and the link to the author of the site.
+The footer SHALL be on every page and SHALL show the name of the cooperative, the address, the office number, `sekretariat@sbmpp.lublin.pl` and `zarzad@sbmpp.lublin.pl` as links, links to all pages and the note about the jubilee. The footer SHALL NOT have a link to the author of the site.
 
 #### Scenario: Resident zone
 - **WHEN** `/strefa-mieszkanca` is loaded
 - **THEN** the footer is visible there too
+
+#### Scenario: Note about the jubilee
+- **WHEN** a visitor reads the last line of the footer
+- **THEN** it says "Strona została wykonana z okazji Jubileuszu 100-lecia Spółdzielni. © SBMPP." and has no link
 
 ### Requirement: The first link skips to the content
 The first element that takes the keyboard focus on every page SHALL be the link "Przejdź do treści". It SHALL become visible with the focus, and SHALL move the visitor to the main content.
