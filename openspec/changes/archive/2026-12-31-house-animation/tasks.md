@@ -15,4 +15,4 @@ Owner: worker `ui` (branch `change/house-animation`). See design.md for file own
 
 ## 3. Release
 
-- [ ] 3.1 The coordinator reviews, merges and releases the change
+- [x] 3.1 The coordinator reviews, merges and releases the change. Live since 2026-12-31. After the release 10 pages in two screen sizes and the animation in Chrome, Firefox and WebKit showed no faults
