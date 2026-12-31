@@ -27,14 +27,7 @@ export function Footer() {
           ))}
         </nav>
         <p className={styles.note}>
-          {nb("Strona została wykonana z okazji Jubileuszu 100-lecia Spółdzielni. © SBMPP. ")}
-          <a
-            href="https://www.linkedin.com/in/przemyslawswiercz/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Autor strony
-          </a>
+          {nb("Strona została wykonana z okazji Jubileuszu 100-lecia Spółdzielni. © SBMPP.")}
         </p>
       </div>
     </footer>

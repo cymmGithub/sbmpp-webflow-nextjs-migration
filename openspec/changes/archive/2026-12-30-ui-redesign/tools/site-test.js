@@ -166,7 +166,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
       const tape = document.querySelector('[class*=tape]'), slides = [...tape.children], seen = window.seen = { frames: [], wrong: [], run: true }, colored = new Set(), start = performance.now();
       const step = (now) => {
         if (!seen.run) return; const at = slides.findIndex((e) => /active/i.test(e.className));
-        const houses = slides.map((s, i) => { const f = s.querySelector('[data-paint]'); if (!f) return null; const photo = getComputedStyle(f.querySelector('img')), canvas = f.querySelector('canvas'); return { i, state: f.dataset.paint, sepia: f.hasAttribute('data-sepia'), photo: +photo.opacity, tone: photo.filter === 'none' ? 0 : +photo.filter.match(/sepia\(([\d.]+)/)[1], canvas: canvas ? +getComputedStyle(canvas).opacity : null, size: s.getBoundingClientRect().width / s.offsetWidth }; });
+        const houses = slides.map((s, i) => { const f = s.querySelector('[data-paint]'); if (!f) return null; const photo = getComputedStyle(f.querySelector('img')), canvas = f.querySelector('canvas'); return { i, state: f.dataset.paint, sepia: f.hasAttribute('data-sepia'), photo: +photo.opacity, tone: photo.filter === 'none' ? 0 : +photo.filter.match(/sepia\(([\d.]+)/)[1], canvas: canvas ? +getComputedStyle(canvas).opacity : null, size: f.getBoundingClientRect().width / f.offsetWidth }; });
         for (const h of houses) if (h) { if (h.state === 'done' && !h.sepia) colored.add(h.i); if (h.state === 'painting' && h.i !== at) seen.wrong.push(`${h.i} paints, ${at} is current`); if (!colored.has(h.i) && h.photo > 0.05 && h.tone < 0.9) seen.wrong.push(`${h.i} flashes, sepia ${h.tone}`); if (h.photo < 0.05 && h.tone >= 0.9) colored.delete(h.i); }
         seen.frames.push({ t: now - start, at, now: houses[at], before: houses[at - 1] }); requestAnimationFrame(step);
       }; requestAnimationFrame(step);
@@ -181,7 +181,27 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
         const p = await open(options, undefined, engine); await go(p, path); if (!path) await toTape(p); if (selector.startsWith('#mapa')) { await p.evaluate(() => document.querySelector('#mapa').scrollIntoView({ behavior: 'instant' })); await p.click('text=Kalinowszczyzna 66 >> nth=-1'); }
         const r = await lines(p, p.locator(selector).first()); check(r.inside > 2 && r.outside <= 0.05, `lines outside of the photo, ${name} /${path} ${device} ${selector}`, r); worst[name] = [Math.min(worst[name]?.[0] ?? 99, r.inside), Math.max(worst[name]?.[1] ?? 0, r.outside)]; await p.context().close();
       }))); };
+    /* How far the current house is from the middle after a step, in each frame. The strip "stops" when it scrolls at most 1 px in 80 ms.
+       The browser corrects a wrong position at any time from 0.6 to 2.1 s, so the box that it centers is compared too.
+       One page at a time, because a second page takes time from the processor. */
+    const middle = async (name, engine) => { for (const [device, options] of [['phone', {}], ['computer', computer]]) {
+      const p = await open(options, undefined, engine); await go(p, ''); await toTape(p); await wait(2600); const result = {};
+      const boxes = await p.evaluate(() => { const tape = document.querySelector('[class*=tape]'), left = tape.getBoundingClientRect().left - tape.scrollLeft; return Math.round(Math.max(...[...tape.children].map((e) => { const r = e.getBoundingClientRect(); return Math.abs(r.left + r.width / 2 - left - e.offsetLeft - e.offsetWidth / 2); }))); }); check(boxes <= 1, `the browser centers the full box of each house, ${name} ${device}`, boxes + ' px');
+      const follow = () => p.evaluate(() => { const tape = document.querySelector('[class*=tape]'), slides = [...tape.children], find = () => slides.findIndex((e) => /active/i.test(e.className)), before = find(), log = window.offsets = []; let start = 0;
+        for (const type of ['keydown', 'click']) addEventListener(type, () => { start ||= performance.now(); }, { capture: true, once: true });
+        const step = () => { const now = performance.now(); if (start && now - start > 2500) { window.followed = true; return; } const at = find(); if (start && at !== before) { const r = slides[at].firstElementChild.getBoundingClientRect(), t = tape.getBoundingClientRect(); log.push([now - start, r.left + r.width / 2 - t.left - t.width / 2, tape.scrollLeft]); } requestAnimationFrame(step); }; window.followed = false; requestAnimationFrame(step); });
+      const next = () => p.evaluate(() => { const slides = [...document.querySelector('[class*=tape]').children], r = slides[slides.findIndex((e) => /active/i.test(e.className)) + 1].firstElementChild.getBoundingClientRect(); return [r.left + 20, r.top + r.height / 2]; });
+      await p.focus('input[type=range]');
+      for (const [step, act] of [['right key', () => p.keyboard.press('ArrowRight')], ['left key', () => p.keyboard.press('ArrowLeft')], ['tap', async () => p.mouse.click(...await next())]]) {
+        await follow(); await act(); await p.waitForFunction(() => window.followed);
+        result[step] = await p.evaluate(() => { const log = window.offsets, stop = log.findIndex(([t, , x], i) => { const end = log.findIndex((f) => f[0] >= t + 80); return end > 0 && log.slice(i, end + 1).every((f) => Math.abs(f[2] - x) <= 1); }), late = log.filter((x) => x[0] >= 900).map((x) => Math.abs(x[1]));
+          return { off: late.length ? Math.round(Math.max(...late)) : null, stop: stop < 0 ? null : Math.round(log[stop][0]), later: stop < 0 ? null : Math.round(Math.max(...log.slice(stop).map((x) => Math.abs(x[2] - log[stop][2])))) }; });
+        const { off, later } = result[step]; check(off !== null && off <= 4 && later !== null && later <= 4, `the house stays in the middle, ${name} ${device} ${step}`, result[step]);
+      }
+      console.log(`  px beside the middle from 0.9 s on, ms until the strip stops, px that it scrolls later, ${name} ${device}:`, JSON.stringify(result)); await p.context().close();
+    } };
     const worst = {}, others = [await firefox.launch(), await webkit.launch()];
+    await middle('Chrome', browser); await middle('Firefox', others[0]); await middle('WebKit', others[1]);
     await Promise.all([edges('Chrome', browser), edges('Firefox', others[0]), edges('WebKit', others[1])]); await Promise.all(others.map((b) => b.close())); console.log('  percent of the frame with lines, least inside and most outside of the photo:', JSON.stringify(worst));
 
     await Promise.all([['phone', phone], ['computer', computer]].map(([device, options]) =>
