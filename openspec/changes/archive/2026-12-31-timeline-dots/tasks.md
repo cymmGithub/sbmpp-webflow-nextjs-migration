@@ -18,4 +18,4 @@ Owner: worker `ui` (branch `change/timeline-dots`). See design.md for file owner
 
 ## 4. Release
 
-- [ ] 4.1 The coordinator reviews, merges and releases the change
+- [x] 4.1 The coordinator reviews, merges and releases the change. Live since 2026-12-31. On the live page the dots are at most 1.4 px from the middle of their photos in Chrome, Firefox and WebKit
