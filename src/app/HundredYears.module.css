@@ -41,6 +41,10 @@
   flex: 0 0 var(--slide);
   scroll-snap-align: center;
   cursor: inherit;
+}
+
+/* The content has the scale, not the button: the browser centers the box after its transform */
+.slide > * {
   transform: scale(0.66);
   transform-origin: 0 60%;
   transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -54,11 +58,11 @@
   --edge: url("/images/farba/farba-3.webp");
 }
 
-.earlier {
+.earlier > * {
   transform-origin: 100% 60%;
 }
 
-.active {
+.active > * {
   transform: none;
 }
 
@@ -225,11 +229,11 @@
     font-size: 2.2rem;
   }
 
-  .slide {
+  .slide > * {
     transform: scale(0.5);
   }
 
-  .slide.active {
+  .slide.active > * {
     transform: none;
   }
 

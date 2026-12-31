@@ -87,6 +87,7 @@ Nad zawiadomieniem jest nowa ramka ze skrótem: kiedy, gdzie, gdzie są dokument
 |---|---|---|---|
 | 40 | Lublin 2026 | Usunięte | Rok w stopce się dezaktualizuje |
 | 41 | Strona której szukasz nie istnieje | Strona, której szukasz, nie istnieje | Brakowało przecinków |
+| 42 | Zdanie o Jubileuszu 100-lecia było linkiem do autora strony | To samo zdanie bez linku | Decyzja z 31 grudnia 2026 r. Słowa się nie zmieniły |
 
 ## 2. Nazwy dokumentów, które dodaliśmy
 
@@ -147,7 +148,6 @@ Wersje PDF zrobił program z plików DOC i ODT. Porównaliśmy słowa 18 plików
 - Kontakt, pod zdjęciem: „Szukaj tego domu. Biuro Spółdzielni jest w środku.”
 - Formularz, przy pustych polach: „Wpisz imię i nazwisko.”, „Wpisz adres e-mail, na przykład jan.kowalski@poczta.pl.”, „Wpisz temat wiadomości.”, „Napisz, w jakiej sprawie się kontaktujesz.”
 - Ogłoszenia, karta z datą zgromadzenia: „Zawiadomienie o Walnym Zgromadzeniu członków Spółdzielni.”, a po nim miejsce z zawiadomienia.
-- Stopka: „Autor strony”. Wcześniej linkiem do autora było całe zdanie o Jubileuszu 100-lecia. Samo zdanie się nie zmieniło.
 - Biuro, w każdej części strony: „Czynne dziś do 15:00” albo „Nieczynne, otwieramy jutro o 7:00”. Zdanie wynika z godzin pracy i z ustawowych dni wolnych.
 
 Zdania pod paskiem z domami skracają podpisy ze strony Historia i nie dodają nowych faktów.
